@@ -13,7 +13,7 @@ namespace source2sdk
 {
     namespace client
     {
-        // Enumerator count: 3
+        // Enumerator count: 4
         // Alignment: 4
         // Size: 0x_
         enum class ERoshanSpawnPhase : std::uint32_t
@@ -21,6 +21,7 @@ namespace source2sdk
             ROSHAN_SPAWN_PHASE_ALIVE = 0x0,
             ROSHAN_SPAWN_PHASE_BASE_TIMER = 0x1,
             ROSHAN_SPAWN_PHASE_VARIABLE_TIMER = 0x2,
+            ROSHAN_SPAWN_PHASE_AEGIS_HELD = 0x3,
         };
     };
 };
