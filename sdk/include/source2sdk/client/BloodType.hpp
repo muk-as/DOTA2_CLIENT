@@ -13,11 +13,12 @@ namespace source2sdk
 {
     namespace client
     {
-        // Enumerator count: 4
+        // Enumerator count: 5
         // Alignment: 4
         // Size: 0x_
         enum class BloodType : std::uint32_t
         {
+            Unspecified = 0xfffffffe,
             None = 0xffffffff,
             ColorRed = 0x0,
             ColorYellow = 0x1,

@@ -13,7 +13,7 @@ namespace source2sdk
 {
     namespace client
     {
-        // Enumerator count: 15
+        // Enumerator count: 16
         // Alignment: 4
         // Size: 0x_
         enum class EBaseGameEvents : std::uint32_t
@@ -33,6 +33,7 @@ namespace source2sdk
             GE_SosStopSoundEventHash = 0xd4,
             GE_ClothStiffenAnimEvent = 0xd5,
             GE_ClothEffectAnimEvent = 0xd6,
+            GE_MoveWorldDecalsEvent = 0xd7,
         };
     };
 };
