@@ -13,7 +13,7 @@ namespace source2sdk
 {
     namespace client
     {
-        // Enumerator count: 118
+        // Enumerator count: 119
         // Alignment: 4
         // Size: 0x_
         enum class DOTA_CHAT_MESSAGE : std::uint32_t
@@ -136,6 +136,7 @@ namespace source2sdk
             CHAT_MESSAGE_STONE_OF_RECALL_USED = 0x7c,
             CHAT_MESSAGE_DEITY_BLESSING = 0x7d,
             CHAT_MESSAGE_SMOKE_ACTIVATED = 0x7e,
+            CHAT_MESSAGE_HORN_OF_BATTLE_USED = 0x80,
         };
     };
 };

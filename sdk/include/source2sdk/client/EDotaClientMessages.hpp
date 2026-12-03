@@ -13,7 +13,7 @@ namespace source2sdk
 {
     namespace client
     {
-        // Enumerator count: 128
+        // Enumerator count: 129
         // Alignment: 4
         // Size: 0x_
         enum class EDotaClientMessages : std::uint32_t
@@ -146,6 +146,7 @@ namespace source2sdk
             DOTA_CM_ChooseAghanimUpgrade = 0x340,
             DOTA_CM_ChooseAbilityImbue = 0x341,
             DOTA_CM_NetworkStats = 0x342,
+            DOTA_CM_BrewmasterAssignScepterItem = 0x343,
         };
     };
 };

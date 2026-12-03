@@ -13,7 +13,7 @@ namespace source2sdk
 {
     namespace client
     {
-        // Enumerator count: 132
+        // Enumerator count: 135
         // Alignment: 4
         // Size: 0x_
         enum class EEventPointAuditAction : std::uint32_t
@@ -149,7 +149,10 @@ namespace source2sdk
             eEventAudit_OverworldFortuneRequest = 0x86,
             eEventAudit_OverworldFortunePermanentReward = 0x87,
             eEventAudit_OverworldFortuneTellerStoryNodeReward = 0x88,
-            eEventAudit_Count = 0x89,
+            eEventAudit_DarkCarnivalBlessingLevelPurchase = 0x89,
+            eEventAudit_DarkCarnivalHeroUnlock = 0x8a,
+            eEventAudit_DarkCarnivalAchievementUnlock = 0x8b,
+            eEventAudit_Count = 0x8c,
         };
     };
 };

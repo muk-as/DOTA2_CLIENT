@@ -13,7 +13,7 @@ namespace source2sdk
 {
     namespace client
     {
-        // Enumerator count: 7
+        // Enumerator count: 8
         // Alignment: 4
         // Size: 0x_
         enum class DOTAProjectileAttachment_t : std::uint32_t
@@ -24,7 +24,8 @@ namespace source2sdk
             DOTA_PROJECTILE_ATTACHMENT_HITLOCATION = 0x3,
             DOTA_PROJECTILE_ATTACHMENT_ATTACK_3 = 0x4,
             DOTA_PROJECTILE_ATTACHMENT_ATTACK_4 = 0x5,
-            DOTA_PROJECTILE_ATTACHMENT_LAST = 0x6,
+            DOTA_PROJECTILE_ATTACHMENT_WEAPON = 0x6,
+            DOTA_PROJECTILE_ATTACHMENT_LAST = 0x7,
         };
     };
 };

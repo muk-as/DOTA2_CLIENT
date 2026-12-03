@@ -13,12 +13,11 @@ namespace source2sdk
 {
     namespace client
     {
-        // Enumerator count: 17
+        // Enumerator count: 16
         // Alignment: 8
         // Size: 0x_
         enum class InputBitMask_t : std::uint64_t
         {
-            // MEnumeratorIsNotAFlag
             IN_NONE = 0x0,
             IN_ATTACK = 0x1,
             IN_JUMP = 0x2,
@@ -34,8 +33,6 @@ namespace source2sdk
             IN_RELOAD = 0x2000,
             IN_SPEED = 0x10000,
             IN_JOYAUTOSPRINT = 0x20000,
-            // MEnumeratorIsNotAFlag
-            IN_FIRST_MOD_SPECIFIC_BIT = 0x100000000,
             IN_QUERY = 0x100000000,
         };
     };
