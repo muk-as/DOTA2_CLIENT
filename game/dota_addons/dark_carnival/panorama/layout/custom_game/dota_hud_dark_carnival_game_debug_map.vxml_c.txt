@@ -1,0 +1,55 @@
+<!-- xml reconstructed by Source 2 Viewer 0.0.0.0 - https://valveresourceformat.github.io -->
+<root>
+	<styles>
+		<include src="s2r://panorama/styles/dotastyles.vcss" />
+		<include src="s2r://panorama/styles/hudstyles.vcss" />
+		<include src="s2r://panorama/styles/custom_game/dota_hud_dark_carnival_game_debug_map.vcss" />
+	</styles>
+	<snippets>
+		<snippet name="MapRow">
+			<Panel class="MapRow" />
+		</snippet>
+		<snippet name="MapCell">
+			<Panel class="MapCell">
+				<Label class="CellLabel" text="{s:cell_label}" />
+				<Label class="CellCoord" text="{s:cell_coord}" />
+				<Panel class="Doorway" />
+				<Panel id="South" class="Edge South" />
+				<Panel id="East" class="Edge East" />
+				<Panel id="North" class="Edge North" />
+				<Panel id="West" class="Edge West" />
+			</Panel>
+		</snippet>
+	</snippets>
+	<DOTADarkCarnivalGameDebugMap hittest="true">
+		<Panel class="DevDebug" hittest="false">
+			<Panel class="TopBottomFlow">
+				<Panel class="LeftRightFlow">
+					<Label text="Seed" />
+					<Label text="from convar" id="NoteFromConvar" />
+				</Panel>
+				<TextEntry id="SeedTextEntry" textmode="numeric" />
+			</Panel>
+			<Label text="{s:retry_status}" />
+			<Button onactivate="DOTADarkCarnivalDebugMapGenerate()">
+				<Label text="Generate (with retries)" />
+			</Button>
+			<Button onactivate="DOTADarkCarnivalDebugMapGenerateOnce()">
+				<Label text="Generate once" />
+			</Button>
+			<Button onactivate="DOTADarkCarnivalDebugMapReset()">
+				<Label text="Reset" />
+			</Button>
+			<Button onactivate="DOTADarkCarnivalDebugMapAddZone()">
+				<Label text="Add zone" />
+			</Button>
+			<Button onactivate="DOTADarkCarnivalDebugMapGenerateNextRound()">
+				<Label text="Generate next round" />
+			</Button>
+			<ToggleButton onactivate="DOTADarkCarnivalDebugMapShowCoordinates()">
+				<Label text="Show coordinates" />
+			</ToggleButton>
+		</Panel>
+		<Panel id="MapContainer" />
+	</DOTADarkCarnivalGameDebugMap>
+</root>

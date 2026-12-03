@@ -34,6 +34,7 @@
 21IVConCommDataReceived
 22CSchemaInstallCallback
 22CStreamingResourceData
+22IAddonListChangeNotify
 23CKV3ResourceBlockHelper
 23CKV3ResourceTypeManagerILy418564367478EE
 23CKV3ResourceTypeManagerILy500152235126EE
@@ -43,6 +44,7 @@
 23CResourceSystemProfiler
 23IRD_ResourceExtrefUtils
 23IResourceSystemProfiler
+24CAddonListChangeListener
 24CTestResourceTypeManager
 25CAsyncResourceDataRequest
 25CConCommandMemberAccessorI23CResourceSystemProfilerE
@@ -86,6 +88,7 @@
 5ims cb] [% 5ims async cb] [% 5i / %10s] %s\n
 5ims cb] [% 5ims async cb] [% 5i / %10s] TOTAL\n
 7bad_function_callE
+8Hct1\bH
 8[A^A
 9D\n\bu\vH
 A#4$L
@@ -101,8 +104,8 @@ APPSYSTEM: In ConnectInterfaces(), s_nRegistrationCount is %d!\n
 ARARARARAp\bRARAp\bRA\\0
 ARARBRBRARAp8p
 ASAp\bRA
-AUASCRAp\bXB`0B\\AWARA`bAp
-AUBZAUAp
+AUASBRAp\bXB`0B\\AWARA`bAp
+AUBZAUASAp
 AVSH9w
 AWAVATS
 AWAVATS@8w0}8I
@@ -120,6 +123,7 @@ AWAVAUATSPA
 AWAVAUATSPD
 AWAVAUATSPE
 AWAVAUATSPH
+AWAVAUATSPHc
 AWAVAUATSPI
 AWAVAUATSPL
 AWAVAUATSPLc
@@ -185,6 +189,7 @@ CTSQueue corruption
 CTSQueue: Misaligned queue\n
 CTSQueue::Node_t *CTSQueue<CResourceManifest *, false>::Push(CTSQueue::Node_t *) [T = CResourceManifest *, bTestOptimizer = false
 CTSQueue::Node_t *CTSQueue<const ResourceBindingBase_t *, false>::Push(CTSQueue::Node_t *) [T = const ResourceBindingBase_t *, bTestOptimizer = false
+CUtlDict::IndexType_t CUtlDict<CResourceSystem::ResourceDigestEntry_t>::Insert(const char *) [T = CResourceSystem::ResourceDigestEntry_t, L = CDefFastCaselessStringLess
 CUtlLeanVectorImpl::IndexType_t CUtlLeanVectorImpl<CUtlLeanVectorBase<CUtlHashMap<unsigned long long, int>::HashBucket_t>, CUtlHashMap<unsigned long long, int>::HashBucket_t>::AddMultipleToTail(CUtlLeanVectorImpl::IndexIntType_t) [B = CUtlLeanVectorBase<CUtlHashMap<unsigned long long, int>::HashBucket_t>, T = CUtlHashMap<unsigned long long, int>::HashBucket_t, I = int
 CUtlLinkedList overflow! (exhausted index range)\n
 CUtlString
@@ -219,6 +224,7 @@ DISABLED
 Deleting empty loading resource\n
 DemoUpconverterVersion001
 Double-save to Member '%s
+E F94 ttB
 ENABLED
 ERROR: %s resource %016llX is the wrong resource type!\n
 ERROR: %s resource %016llX requested but not resident. (Missing from from a manifest?)\n
@@ -328,10 +334,14 @@ FIELD_WORLD_GROUP_ID
 FIELD_xxxAvail1
 FIELD_xxxAvail2
 F\bHcH\bH9
+F\bJcL8
+F\bJc\f8H
 Failed loading resource "%s" (%s)\n
 Failed to apply FLC data to resource '%s': %s\n
 Failed to find or register resource "%s" for external reference: referring resource is %s\n
 Failed to load resource "%s" and ExitOnResourceLoadFailure was set and it's not in badresources_whitelist.txt\n\tUse '-allow_missing_resources' to ignore
+Failed to read resource digest: %s (err: %s)\n
+Failed to save resource digest %s (err: %s)\n
 Failed to save unsupported class
 Feedback
 FileSystem
@@ -342,8 +352,11 @@ FontManager_001
 ForceSynchronizationAndBlockUntilManifestLoaded
 Forcing all resource loads to fail: "%s"\n
 Forgot to remove resource type manager for type %s!\n
+Found existing value when inserting into dict - replacing existing value with new value. If this is intended behavior, use InsertOrReplace. If leaving existing values alone is intended, use InsertIfNotFound
 FourQuaternions
 G\bHcG\bH
+G\bNc4(I
+G\bNct
 GameResourceServiceClientV001
 GameResourceServiceServerV001
 GameUIService_001
@@ -358,6 +371,8 @@ GetResourceStatus( resourceName ) == RESOURCE_STATUS_RESIDENT
 GpI;@p
 Gradient
 H91tZH
+H9wHu\afA
+H;D$hL
 H;Jp|z
 H;Jp}3I
 H;Jp}\tI
@@ -387,7 +402,6 @@ HostStateMgr001
 HpH;Kp}+L
 HpH;Np
 I9D9\bu
-I9GHu\afA
 I;[p}FL
 IKV3TransferInterface_ResourceLoad
 IKV3TransferInterface_ResourceSave
@@ -398,6 +412,7 @@ IPulseSystem_001
 IcF\bH
 IcG\bI9
 Ic\\$8H
+Ic\f$H
 Idle (ResourceSystemSleep
 Inert VModuleMetadata
 InfoForResourceTypeCAnimData
@@ -471,6 +486,7 @@ LOG_GENERAL
 Leaked reference to ERROR resource for type %s!\n
 Leaked resource: Refcount %s for %s%s resource "%s" (%016llX).  This may result in a crash.\n
 List loaded resources matching a substring
+Loaded %d resource digests for %s in %.3f seconds.\n
 LocalServerClientAccess001
 Localize_001
 Log time spent in Allocate for all resource types
@@ -478,7 +494,7 @@ LoggingSystem_IsChannelEnabled
 LoggingSystem_Log
 LoggingSystem_RegisterLoggingChannel
 LoggingSystem_SetChannelVerbosity
-M9&t\eM9n\b
+M9&t\eI9^\b
 M9d\rXu
 M9|\r`u
 MATCHFRAMEWORK_001
@@ -531,6 +547,7 @@ NetworkServerService_001
 NetworkService_001
 NetworkSystemVersion001
 No DATA block for resource\n
+No resource digest found for '%s'\n
 NoiseOscillatorDef_t
 NoiseStreamDef_t
 NoiseStreamModifier_t
@@ -538,12 +555,14 @@ NoiseStreamTurbulence_t
 NoiseStreamType_t
 O)*P8=7
 OpH;Zp
+P Hǃ 6
+P Hǃ(9
+P HǃX9
 P Hǃ\b
-P Hǃ\b8
 P Hǃp
 P@@PP
-P@Mc~8M
-PP                                            @@@P@P0000@P@P0000@P
+PHMc~8M
+PP                                            @P@P0000@P@P0000@P
 PP@0@P
 PP`p@0
 PackedAABB_t
@@ -563,6 +582,7 @@ Plat_NonFatalErrorFunc
 Plat_NotifyOSAppIsNotHung
 Plat_RelativeTicks
 Plat_TickDiffMilliSecF
+Plat_TickDiffSecF
 Plat_USTime
 Pointers cannot be used as numeric values
 PostProcessingSystem_001
@@ -588,6 +608,7 @@ Reentrant call to CResourceSystem::FrameUpdate()!\n
 RegisterConCommand: Unknown error registering con command "%s"!\n
 RegisterConVar: Unknown error registering convar "%s"!\n
 Release
+Removed %d orphaned resource digests.\n
 RenderDevice003
 RenderDeviceMgr001
 RenderHardwareConfig002
@@ -606,17 +627,21 @@ ResourceHandleUtils001
 ResourceId_t
 ResourceManifestRegistry001
 ResourceSystem
+ResourceSystem/EnableResourceDigests
 ResourceSystem/ExitOnResourceLoadFailure
 ResourceSystem/SpewBlockingLoads
 ResourceSystem013
 ResourceSystemWaitingForFutureWork
-SASASASASASASASB
+SASASASASASASASBRAp\bRA
 SAWAWAp\bRARBp
-SAp\bRAWBp\bRAXAp\bUBWBRA`gAVA\\AXASASASASASBSAp\bRARA[ARARAp\bRARARARARA
+SAp\bRARA[ARARAp\bRARARARARA
+SAp\bRAXBp\bRAXAp\bUBXBRA`mAVA\\AXASASASASASAp
+SAp\bSBp
 SNSt3__11
 STATUS_ABORTED: Request canceled
 STATUS_PENDING: Request still pending
 STATUS_UNDEFINED: Internal filesystem error
+Saved %d resource digests in %.3f seconds.\n
 SceneSystem_002
 SceneUtils_001
 SchemaSystem_001
@@ -626,6 +651,7 @@ SerializedEntitiesVersion001
 SeriousWarning
 ServerToolsInfo_001
 Simplex
+Skipping saving resource digest because search path changed\n
 Sleeping
 SmartPropsSystem_001
 SoundOpSystem001
@@ -655,7 +681,6 @@ System/Library/Frameworks/Foundation.framework/Versions/C/Foundation
 T$(HcD
 TestScriptMgr001
 TextLayout_001
-ThreadGetCurrentId
 ThreadGetCurrentProcessId
 ThreadNanoSleep
 ThreadSleep
@@ -671,6 +696,7 @@ Tried to load resource reference '%s' from a value without a resource reference 
 Tried to release UGC that hasn't been referenced: %lld\n
 UAp\bRA
 UNKNOWN VALUE
+Unable to ensure resource digest up to date outside of content builder or tools mode!\n
 UnregisterNamedManifest called, but we are not shutting down!!!\n
 Unsupported KV3 basic type '%s' (%d
 Unsupported version %d for resource '%s' (Expected %d)\n
@@ -714,6 +740,7 @@ V_StringToBool
 V_StringToFloat64
 V_StringToInt32
 V_StringToInt64
+V_StringToUint32
 V_UInt64ToString_Unsafe
 V_UnqualifiedFileName
 V_atoi
@@ -743,6 +770,7 @@ XAp\bRARAp\bRASARAp\bRA
 XpH;Jp
 YpH;Zp
 YpI;Xp}:L
+Z13SaveKV3ToFileRK7KV3ID_tS1_PK10KeyValues3P10CUtlStringPKcS8_j
 Z14V_stristr_fastPKcS0
 Z17LoggingSystem_Logi17LoggingSeverity_t5ColorPKcz
 Z17LoggingSystem_Logi17LoggingSeverity_tPK17LoggingMetaData_t5ColorPKcz
@@ -786,6 +814,8 @@ ZN13CBufferString12SetExtensionEPKcb
 ZN13CBufferString13AppendFormatVEPKcP13__va_list_tag
 ZN13CBufferString13FixupPathNameEc
 ZN13CBufferString14StripExtensionEb
+ZN13CBufferString15ComposeFileNameEPKcS1_c
+ZN13CBufferString18StripTrailingSlashEv
 ZN13CBufferString5PurgeEi
 ZN13CBufferString6InsertEiPKcib
 ZN13CBufferString8MoveFromERS
@@ -866,6 +896,7 @@ b[A^A
 b\f@A\tD
 badresources_whitelist.txt
 biased 0.001 100
+binary
 binary blob: %u bytes
 binary_blob
 blockpooloffset_t CUtlMemoryBlockAllocator<char>::Alloc(uint) [T = char, Alloc_t = CMemAllocAllocator
@@ -888,7 +919,6 @@ cxa_throw
 d\n ~mA
 double
 dyld_stub_binder
-eA`(Fp
 e\v\f\rNSt3__110__function6__baseIFbiiEEE
 econitemvrr
 efffff
@@ -912,6 +942,7 @@ generic
 generic_data_type
 gxx_personality_v0
 h\bLc0t)E
+iA`(Fp
 include
 int CUtlMemoryBlockAllocator<UtlLinkedListElem_t<CLoadingResource *, unsigned short>>::AddPage(uint) [T = UtlLinkedListElem_t<CLoadingResource *, unsigned short>, Alloc_t = CMemAllocAllocator
 int CUtlMemoryBlockAllocator<UtlLinkedListElem_t<CStreamingResourceData *, unsigned short>>::AddPage(uint) [T = UtlLinkedListElem_t<CStreamingResourceData *, unsigned short>, Alloc_t = CMemAllocAllocator
@@ -921,7 +952,7 @@ int CUtlSortVector<const ResourceBindingBase_t *>::Find(const TKey &) const [T =
 int CUtlSortVector<const ResourceBindingBase_t *>::Insert(const T &) [T = const ResourceBindingBase_t *, LessFunc = CUtlSortVectorDefaultLess<const ResourceBindingBase_t *>, BaseVector = CUtlVector<const ResourceBindingBase_t
 invalid
 item->m_cookie == BindingAllocator_t::ITEM_COOKIE_ALLOC
-itemdefs
+itemdefsV\a
 la_symbol_ptr
 libresourcesystem.dylib
 loader_path
@@ -986,19 +1017,21 @@ pH;xp}?H
 pH;xp}Y
 pH;yp}FH9
 p\bRBRBRBRBRBRBRBp p p
-p\b^Bp\bRA
 p\bp\b[BRBRBRBRBRBRBRBRBRBRBRBRBRBRB`9ARA\\BVBUAZBWAp\bWARAWARARARARAR
 panorama_image
 pointer
 pthis->HandleUtils_Deref( ch )->m_ResourceId == key
 pthis->StaticDeref( ch, true ) == nullptr
 public/tier0/tslist.h
+public/tier0/utldict.h
 public/tier0/utlsortvector.h
 qpH;rp}\tI
 radr://5614542
 raise
+readonly_resource_digest.vrd
 refcount % 4d
 removed
+resource
 resource_leaks
 resource_leaks %s
 resource_leaks <resource_name>: Show resource leaks for the named resource
@@ -1061,7 +1094,9 @@ t#ffffff
 t$fff
 t%fffff
 t'ffff
+t(fff
 t-Lc(M
+t-ffff
 t/fff
 t7H97u
 t\tL9+u
@@ -1082,6 +1117,7 @@ vXA9v },L
 v\r[A
 vanmgrphvcd
 vcompmatvgcxdatavsmart
+version
 virtual ResourceHandle_t CResourceSystem::BlockingLoadResourceByNameIntoJustInTimeManifest(const CResourceName &, const char
 virtual ResourceHandle_t CResourceSystem::FindOrRegisterResourceByName_Internal(const CResourceName &, bool
 virtual void CResourceSystem::InstallTestFilesystem(IResourceCompileFileSystemInterface
@@ -1109,6 +1145,7 @@ vptest
 vpulse
 vsndevtsvsndstckvsnd
 wXA9w
+w\nǃ09
 w\nǃx
 x != %x
 zpH;pp

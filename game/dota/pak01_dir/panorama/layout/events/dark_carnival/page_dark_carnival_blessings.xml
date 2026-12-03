@@ -1,0 +1,165 @@
+<!-- xml reconstructed by Source 2 Viewer 0.0.0.0 - https://valveresourceformat.github.io -->
+<root>
+	<styles>
+		<include src="s2r://panorama/styles/dotastyles.vcss" />
+		<include src="s2r://panorama/styles/dashboard_page_shared.vcss" />
+		<include src="s2r://panorama/styles/events/dark_carnival/dark_carnival_shared.vcss" />
+		<include src="s2r://panorama/styles/events/dark_carnival/dark_carnival_blessings.vcss" />
+		<include src="s2r://panorama/styles/events/dark_carnival/page_dark_carnival_blessings.vcss" />
+	</styles>
+	<snippets>
+		<snippet name="HeroUnlockRow">
+			<Button class="HeroUnlockRow">
+				<DOTAHeroImage id="HeroImage" class="HeroUnlockImage" heroimagestyle="landscape" scaling="stretch-to-cover-preserve-aspect" />
+				<Image class="HeroUnlockAwaitingIcon" src="s2r://panorama/images/control_icons/question_mark_png.vtex" scaling="stretch-to-fit-preserve-aspect" />
+				<Image class="HeroUnlockLock" src="s2r://panorama/images/control_icons/24px/lock.vsvg" scaling="stretch-to-fit-preserve-aspect" />
+				<Panel class="HeroUnlockCostTooltip" onmouseover="UIShowTextTooltip( #DOTA_DarkCarnivalBlessings_UnlockHeroConfirmTitle )" onmouseout="UIHideTextTooltip()" />
+				<Panel class="HeroUnlockAwaitingTooltip" onmouseover="UIShowTextTooltip( #DOTA_DarkCarnivalBlessings_HeroRevealedIn )" onmouseout="UIHideTextTooltip()" />
+			</Button>
+		</snippet>
+		<snippet name="AchievementRow">
+			<Button class="AchievementRow">
+				<Panel class="AchievementClaimBackground" hittest="false" />
+				<Panel class="AchievementInfoContainer">
+					<Label html="true" class="AchievementDescription" text="{s:achievement_description}" />
+					<Panel class="AchievementFutureInfoContainer AchievementRevealedIn">
+						<Image class="AchievementTimerIcon" src="s2r://panorama/images/control_icons/24px/timer.vsvg" scaling="stretch-to-fit-preserve-aspect" />
+						<Label class="AchievementFutureDescription" text="#DOTA_DarkCarnivalBlessings_HeroRevealedIn" />
+					</Panel>
+					<Panel id="AchievementStatusRow" class="AchievementStatusRow">
+						<Label class="AchievementProgress LabelSmall" text="#DOTA_DarkCarnivalBlessings_AchievementProgress" />
+						<Image class="AchievementInfoIcon" src="s2r://panorama/images/control_icons/24px/info.vsvg" scaling="stretch-to-fit-preserve-aspect" />
+						<Panel class="AchievementCompleteContainer">
+							<Image class="AchievementCompleteIcon" src="s2r://panorama/images/control_icons/24px/check_fancy.vsvg" scaling="stretch-to-fit-preserve-aspect" />
+							<Label class="AchievementComplete LabelSmall" text="#DOTA_DarkCarnivalBlessings_AchievementComplete" />
+						</Panel>
+					</Panel>
+					<TextButton id="ClaimButton" class="AchievementClaimButton" text="#DOTA_DarkCarnivalBlessings_AchievementClaim" />
+				</Panel>
+				<Panel id="AchievementRewardContainer" class="AchievementRewardContainer">
+					<DOTADarkCarnivalReward id="AchievementReward" class="AchievementReward" hittest="false" />
+					<DOTAEmoticon id="AchievementRewardEmoticon" class="AchievementRewardEmoticon" hittest="false" />
+					<Image id="AchievementRewardSpray" class="AchievementRewardSpray" scaling="stretch-to-fit-preserve-aspect" hittest="false" />
+					<Image id="AchievementRewardTrophy" class="AchievementRewardTrophy" scaling="stretch-to-fit-preserve-aspect" hittest="false" />
+					<Image class="AchievementRewardHiddenIcon" src="s2r://panorama/images/control_icons/question_mark_png.vtex" scaling="stretch-to-fit-preserve-aspect" hittest="false" />
+					<DOTAPreviewAudioButton id="AchievementRewardAudio" class="AchievementRewardAudio Round" />
+					<Label class="AchievementRewardQuantity" text="{d:reward_quantity}x" hittest="false" />
+				</Panel>
+			</Button>
+		</snippet>
+	</snippets>
+	<DOTADarkCarnivalBlessingsPage play-button-default="PLAY_TAB_SECTION_CUSTOM_GAMES" class="DashboardPage DBDarkCarnivalBlessings" oncancel="DOTANavigateBack()">
+		<Panel class="LoadingScreenBackground" hittest="false" />
+		<Panel class="TempParticleBackground" hittest="false" />
+		<DOTAParticleScenePanel class="SparkFX" squarePixels="true" hittest="false" particleName="particles/events/dark_carnival/dark_carnival_dashboard_ash_a.vpcf" particleonly="true" cameraOrigin="0 0 0" lookAt="0 0 0" fov="90" />
+		<Panel class="NavigationTabsBackground" hittest="false">
+			<Panel class="NavigationTabsBackgroundCircleBlur" hittest="false" />
+			<Panel class="NavigationTabsBackgroundCircle" hittest="false" />
+			<Panel class="NavigationTabsBackgroundCircleTexture" hittest="false" />
+		</Panel>
+		<DOTAParticleScenePanel class="SmokeFX" hittest="false" particleName="particles/ui/battle_pass/ui_bp_2022_diretide_home_background.vpcf" require-composition-layer="true" renderdeferred="true" particleonly="false" startActive="true" cameraOrigin="200 0 0" lookAt="0 0 0" fov="60" squarePixels="true" />
+		<DOTAParticleScenePanel class="TopRightGodRays" hittest="false" particleName="particles/ui/ui_loadout_preview_simple.vpcf" particleonly="false" startActive="true" cameraOrigin="200 0 0" lookAt="0 0 0" fov="50" />
+		<DOTAUIEconSetPreview class="CogliacciModel" rotation="20" zoom="100" itemdef="37180" drawbackground="false" displaymode="loadout" environment="full_body_loadout" require-composition-layer="true" suppress-intro-effects="true" />
+		<Image class="Curtain Left" scaling="stretch-to-fit-preserve-aspect" hittest="false" />
+		<Image class="Curtain Right" scaling="stretch-to-fit-preserve-aspect" hittest="false" />
+		<Panel class="BlessingsView" hittest="false">
+			<Panel class="BlessingsMiddleColumn" hittest="false">
+				<Label class="UpgradeGridTitle TitleLarge" text="#DOTA_Dark_Carnival_Tabs_PVE" />
+				<DOTADarkCarnivalBlessings id="DarkCarnivalBlessings" eventid="EVENT_ID_DARK_CARNIVAL" hittest="false" />
+			</Panel>
+			<Panel class="BlessingsLeftColumn" hittest="false">
+				<Panel class="WoodBackgroundContainer" hittest="false" hittestchildren="false">
+					<Image class="WoodBackgroundImage" />
+					<Panel class="WoodBackgroundBorder" />
+				</Panel>
+				<Panel class="TopWidgetContainer">
+					<Panel class="CurrencyContainer">
+						<Panel class="BlessingCurrencyIcon" />
+						<Panel class="CurrencyInfo">
+							<Panel class="CurrencyInfoLabelContainer">
+								<Label class="BodyLarge CurrencyCount" text="#DOTA_DarkCarnivalBlessings_Tickets" />
+								<Panel class="InfoIcon" onmouseover="UIShowTextTooltip( &apos;#DOTA_DarkCarnivalBlessings_Currency_Tooltip&apos; )" onmouseout="UIHideTextTooltip()" />
+							</Panel>
+							<Label class="BodySmall CurrencyLabel" text="#DOTA_DarkCarnivalBlessings_CogsAvailable" />
+						</Panel>
+					</Panel>
+					<DOTADarkCarnivalAscensionBadge id="PlayerAscensionBadge" class="PlayerAscensionContainer" />
+				</Panel>
+				<Panel class="PlayerProfile">
+					<Panel class="PlayerProfileName">
+						<DOTAAvatarImage class="PlayerAvatar" accountid="local" />
+						<DOTAUserName class="PlayerName" accountid="local" />
+					</Panel>
+					<Panel class="LastMatchDetails" onactivate="DotaDarkCarnivalBlessingsShowLastMatch()">
+						<DOTAHeroImage id="LastMatchHero" class="LastMatchHero" heroimagestyle="icon" />
+						<Label class="WinText" text="#DOTA_DarkCarnivalBlessings_Win" />
+						<Label class="LossText" text="#DOTA_DarkCarnivalBlessings_Loss" />
+						<Panel class="FillWidth" />
+						<Label class="LastMatchLabel LabelSmall" text="#DOTA_DarkCarnivalBlessings_LastMatch" />
+						<Image class="ArrowIcon" src="s2r://panorama/images/control_icons/24px/chevron_fancy_right.vsvg" scaling="stretch-to-fit-preserve-aspect" />
+					</Panel>
+					<Label class="NoMatchText" text="#DOTA_DarkCarnivalBlessings_NoLastMatch" />
+				</Panel>
+				<Panel class="BlessingsCard PlayerCard">
+					<Panel class="InnerPanelBackground">
+						<Panel class="InnerPanelBackgroundInner" />
+					</Panel>
+					<Panel class="BlessingsCardContent">
+						<DOTAAvatarImage class="PlayerAvatar" accountid="local" />
+						<DOTAUserName class="PlayerName" accountid="local" />
+					</Panel>
+				</Panel>
+				<Panel class="BlessingsCard LastMatch">
+					<Panel class="InnerPanelBackground">
+						<Panel class="InnerPanelBackgroundInner" />
+					</Panel>
+					<Panel class="BlessingsCardContent">
+						<Label class="ColumnTitle LabelMedium" text="#DOTA_DarkCarnivalBlessings_LastMatch" />
+						<Panel class="LastMatchDetailsContainer">
+							<Panel class="LastMatchDetails" onactivate="DotaDarkCarnivalBlessingsShowLastMatch()">
+								<DOTAHeroImage id="LastMatchHero" class="LastMatchHero" heroimagestyle="icon" />
+								<Label class="WinText" text="#DOTA_DarkCarnivalBlessings_Win" />
+								<Label class="LossText" text="#DOTA_DarkCarnivalBlessings_Loss" />
+								<Image class="ArrowIcon" src="s2r://panorama/images/control_icons/24px/chevron_fancy_right.vsvg" scaling="stretch-to-fit-preserve-aspect" />
+							</Panel>
+						</Panel>
+						<Label class="NoMatchText" text="#DOTA_DarkCarnivalBlessings_NoLastMatch" />
+					</Panel>
+					<DOTADarkCarnivalButton class="ViewHistoryButton" text="#DOTA_DarkCarnivalBlessings_ViewHistory" onactivate="" />
+				</Panel>
+				<Panel class="BlessingsCard UnlockedHeroes">
+					<Panel class="InnerPanelBackground">
+						<Panel class="InnerPanelBackgroundInner" />
+					</Panel>
+					<Panel class="BlessingsCardContent">
+						<Label class="ColumnTitle LabelMedium" text="#DOTA_DarkCarnivalBlessings_UnlockedHeroes" />
+						<Label html="true" class="BodySmall UnlockHeroesDescription" text="#DOTA_DarkCarnivalBlessings_UnlockHeroGeneral" />
+						<Panel class="HeroUnlockList" id="HeroUnlockList" />
+					</Panel>
+				</Panel>
+				<Panel class="BlessingsCard AchievementSection">
+					<Panel class="InnerPanelBackground">
+						<Panel class="InnerPanelBackgroundInner" />
+					</Panel>
+					<Panel class="BlessingsCardContent">
+						<Label class="ColumnTitle LabelMedium" text="#DOTA_DarkCarnivalBlessings_Achievements" />
+						<Panel id="AchievementList" class="AchievementList" />
+						<ToggleButton id="AchievementsHideCompleted" class="HideCompletedAchievements" text="#DOTA_DarkCarnivalBlessings_HideCompletedAchievements" onactivate="DotaDarkCarnivalAchievementFilterChanged()" />
+					</Panel>
+				</Panel>
+			</Panel>
+			<Panel class="CallToActionContainer">
+				<Panel class="BoxContainer">
+					<Panel class="CTABackground" />
+					<Panel class="CTATexture" />
+					<Panel class="CTAHighlight" />
+					<Panel class="CTAOutline" />
+				</Panel>
+				<Image class="CTAIcon" src="s2r://panorama/images/events/dark_carnival/overworld/encounter_pve_png.vtex" scaling="stretch-to-fit-preserve-aspect" />
+				<Label class="CTALabel LabelLarge" text="#DOTA_Dark_Carnival_EnterTheMidway" />
+				<Panel class="CallToActionArrow" />
+			</Panel>
+		</Panel>
+		<DOTADarkCarnivalBlessingTutorials id="BlessingTutorials" hittest="false" />
+	</DOTADarkCarnivalBlessingsPage>
+</root>

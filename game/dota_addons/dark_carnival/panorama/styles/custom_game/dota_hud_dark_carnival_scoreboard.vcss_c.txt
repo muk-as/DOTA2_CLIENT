@@ -1,0 +1,858 @@
+/* Prettified by Source 2 Viewer 0.0.0.0 - https://valveresourceformat.github.io */
+
+@define goldGradient: gradient( linear, 0% 50%, 0% 65%, from( #FFD34E ), to( #CE9B42 ) );
+@define goldLight: #FFDFB7;
+@define rowHeight: 56px;
+DOTADarkCarnivalScoreboard
+{
+	width: 100%;
+	height: 100%;
+	visibility: collapse;
+}
+
+DOTADarkCarnivalScoreboard.ScoreboardVisible
+{
+	visibility: visible;
+}
+
+.ScoreboardContainer
+{
+	horizontal-align: center;
+	margin-top: 136px;
+	opacity: 0;
+	transform: translateY( -12px );
+	transition-property: opacity, transform;
+	transition-duration: 0.12s;
+	transition-timing-function: ease-out;
+}
+
+.ScoreboardContents
+{
+	padding: 18px 22px;
+	flow-children: down;
+}
+
+.ScoreboardVisible .ScoreboardContainer
+{
+	opacity: 1;
+	transform: none;
+}
+
+.ScoreboardBackground
+{
+	ignore-parent-flow: true;
+	width: 100%;
+	height: 100%;
+	border-image-source: url("s2r://panorama/images/events/dark_carnival/pve/hud/inner_panel_border_darker_png.vtex");
+	border-width: 10px;
+	border-image-slice: 20px;
+}
+
+.ScoreboardBackground .ScoreboardBackgroundInner
+{
+	width: 100%;
+	height: 100%;
+	background-color: rgba( 0, 0, 0, 0.7 );
+}
+
+.ScoreboardSectionTitle
+{
+	font-family: titleFont;
+	font-size: 18px;
+	letter-spacing: 2px;
+	text-transform: uppercase;
+	color: goldLight;
+	margin-bottom: 6px;
+}
+
+.RoundProgressSection
+{
+	width: 100%;
+	flow-children: down;
+	margin: 8px;
+}
+
+.RoundProgressBar
+{
+	width: 100%;
+	flow-children: right;
+}
+
+.RoundNode
+{
+	width: fill-parent-flow( 1.0 );
+	flow-children: right;
+}
+
+.RoundNode.FirstNode
+{
+	width: 56px;
+}
+
+.RoundNode.FirstNode .RoundConnector
+{
+	visibility: collapse;
+}
+
+.RoundConnector
+{
+	width: fill-parent-flow( 1.0 );
+	height: 2px;
+	margin-top: 22px;
+	border-radius: 2px;
+	background-color: gradient( linear, 0% 0%, 100% 0%, from( #ffffff00 ), color-stop( 0.1, #ffffff99 ), color-stop( 0.5, #ffffff ), color-stop( 0.9, #ffffff99 ), to( #ffffff00 ) );
+	wash-color: #5c5b74;
+}
+
+.RoundNode.Completed .RoundConnector
+{
+	wash-color: white;
+	opacity-brush: gradient( linear, 0% 0%, 0% 100%, from( winnerGreen ), to( winnerGreenLow ) );
+}
+
+.RoundNode.Current .RoundConnector
+{
+	wash-color: white;
+	opacity-brush: gradient( linear, 0% 0%, 0% 100%, from( #ffebcf ), to( #d2a86d ) );
+}
+
+.RoundNodeContents
+{
+	width: 56px;
+	flow-children: down;
+}
+
+.RoundNodeBody
+{
+	width: 44px;
+	height: 44px;
+	horizontal-align: center;
+	border-radius: 50%;
+	border: 2px solid black;
+	background-color: #1E1724;
+	transition-property: brightness, border, background-color;
+	transition-duration: 0.15s;
+}
+
+.RoundType_FinalBoss .RoundNodeBody
+{
+	width: 52px;
+	height: 52px;
+	margin-top: -4px;
+}
+
+.RoundNodeBody .RoundNodeCheck
+{
+	width: 20px;
+	height: 20px;
+	align: center center;
+	opacity-brush: gradient( linear, 0% 0%, 0% 100%, from( winnerGreen ), to( winnerGreenLow ) );
+	img-shadow: 0px 2px 12px black;
+	visibility: collapse;
+}
+
+.RoundNodeIcon
+{
+	width: 100%;
+	height: 100%;
+	background-size: cover;
+	background-position: center;
+}
+
+.RoundType_Normal .RoundNodeIcon
+{
+	background-image: url("s2r://panorama/images/events/dark_carnival/pve/icons/objective_icon_survive_png.vtex");
+}
+
+.RoundType_Side .RoundNodeIcon
+{
+	background-image: url("s2r://panorama/images/events/dark_carnival/pve/icons/objective_bonus_round_png.vtex");
+}
+
+.RoundType_Boss .RoundNodeIcon
+{
+	background-image: url("s2r://panorama/images/events/dark_carnival/pve/icons/objective_icon_boss_png.vtex");
+}
+
+.RoundType_FinalBoss .RoundNodeIcon
+{
+	background-image: url("s2r://panorama/images/events/dark_carnival/pve/icons/objective_final_boss_png.vtex");
+}
+
+.RoundNode.Current .RoundNodeBody
+{
+	border: 2px solid white;
+	border-brush: gradient( linear, 0% 0%, 0% 100%, from( white ), to( goldLight ) );
+	box-shadow: #ffac3f31 0px 0px 24px -2px;
+}
+
+.RoundNode.Completed .RoundNodeBody
+{
+	border: 2px solid #ffffff;
+	border-brush: gradient( linear, 0% 0%, 0% 100%, from( winnerGreen ), to( winnerGreenLow ) );
+}
+
+.RoundNode.Completed .RoundNodeCheck
+{
+	visibility: visible;
+}
+
+.RoundNode.Completed .RoundNodeIcon
+{
+	saturation: 0.1;
+	brightness: 0.2;
+	wash-color: rgb(232, 205, 255);
+}
+
+.RoundNodeNumber
+{
+	horizontal-align: center;
+	margin-top: 2px;
+	font-size: 18px;
+	font-weight: semi-bold;
+	color: #8f8ea58c;
+}
+
+.Completed .RoundNodeNumber
+{
+	color: gradient( linear, 0% 0%, 0% 100%, from( winnerGreen ), to( winnerGreenLow ) );
+	color: gradient( linear, 0% 0%, 0% 100%, from( #FFDFB7 ), to( #977656 ) );
+}
+
+.Current .RoundNodeNumber
+{
+	color: white;
+	text-shadow: #ffac3f4a 0px 0px 12px;
+}
+
+.RoundStars
+{
+	horizontal-align: center;
+	flow-children: right;
+	visibility: collapse;
+}
+
+.RoundNode.Scored .RoundStars
+{
+	visibility: visible;
+}
+
+.RoundStar
+{
+	width: 14px;
+	height: 14px;
+	background-size: contain;
+	background-repeat: no-repeat;
+	background-image: url("s2r://panorama/images/events/dark_carnival/pve/hud/completion_star_off_png.vtex");
+}
+
+.RoundStar.Earned
+{
+	background-image: url("s2r://panorama/images/events/dark_carnival/pve/hud/completion_star_on_png.vtex");
+}
+
+.PlayerColumn
+{
+	width: 330px;
+}
+
+.TalentColumn
+{
+	width: 64px;
+	visibility: collapse;
+}
+
+.LevelColumn
+{
+	width: 64px;
+}
+
+.GoldColumn
+{
+	width: 90px;
+}
+
+.LivesColumn
+{
+	width: 120px;
+}
+
+.DeathsColumn
+{
+	width: 80px;
+}
+
+.AbilityColumn
+{
+	width: 236px;
+}
+
+.SouvenirColumn
+{
+	width: 200px;
+}
+
+.ItemColumn
+{
+	width: 300px;
+}
+
+.TipColumn
+{
+	width: 110px;
+}
+
+.ReportColumn
+{
+	width: 90px;
+}
+
+DOTADarkCarnivalScoreboard:not(.ShowTipping) .TipColumn
+{
+	visibility: collapse;
+}
+
+.ScoreboardHeader
+{
+	flow-children: right;
+	padding-bottom: 4px;
+}
+
+.ScoreboardHeader Label
+{
+	font-size: 13px;
+	letter-spacing: 1px;
+	text-transform: uppercase;
+	text-align: center;
+	color: #9C8EA4;
+}
+
+.ScoreboardHeader .PlayerColumn
+{
+	text-align: left;
+	padding-left: 12px;
+}
+
+.PlayerListContainer
+{
+	flow-children: down;
+	padding: 12px 14px;
+	background-color: #120c18f6;
+	margin-top: 4px;
+	border: 1px solid rgba(205, 164, 233, 0.034);
+	border-brush: gradient( linear, 0% 0%, 0% 100%, from( #ffffff ), to( #b1b1b1 ) );
+}
+
+.PlayerList
+{
+	flow-children: down;
+}
+
+.ScoreboardPlayer
+{
+	height: fit-children;
+	min-height: rowHeight;
+	flow-children: right;
+	margin-top: 2px;
+	background-color: #d6b3ff05;
+}
+
+.ScoreboardPlayer.LocalPlayer
+{
+	background-color: #ffdaa708;
+	background-color: gradient( linear, 0% 0%, 100% 0%, from( #ffd07e12 ), to( #ffba7e08 ) );
+}
+
+.ScoreboardPlayer.Disconnected .PlayerColumn
+{
+	saturation: 0;
+	opacity: 0.6;
+}
+
+.ScoreboardPlayer.Dead .ScoreboardHeroImage
+{
+	saturation: 0;
+	brightness: 0.6;
+}
+
+.ScoreboardPlayer > Panel
+{
+	height: 100%;
+}
+
+.PlayerColumn
+{
+	flow-children: right;
+}
+
+#PlayerColor
+{
+	width: 4px;
+	height: 100%;
+}
+
+.ScoreboardAvatar
+{
+	width: 38px;
+	height: 38px;
+	vertical-align: center;
+	margin-left: 6px;
+}
+
+.ScoreboardHeroImage
+{
+	width: 80px;
+	height: 45px;
+	vertical-align: center;
+	margin-left: 6px;
+	border: 1px solid black;
+}
+
+.PlayerAndHeroName
+{
+	width: fill-parent-flow( 1.0 );
+	vertical-align: center;
+	margin-left: 8px;
+	flow-children: down;
+}
+
+.PlayerNameLabel
+{
+	font-size: 16px;
+	color: white;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.HeroNameLabel
+{
+	font-size: 13px;
+	color: #9C8EA4;
+	text-transform: uppercase;
+	letter-spacing: 1px;
+}
+
+#TalentTree
+{
+	align: center center;
+	ui-scale: 70%;
+}
+
+#HeroXP
+{
+	width: 48px;
+	height: 48px;
+	align: center center;
+}
+
+#HeroXP #LevelLabel,#HeroXP #CircularXPProgress
+{
+	align: center center;
+	margin: 0px;
+}
+
+.GoldColumn
+{
+	flow-children: right;
+}
+
+.GoldColumn .GoldIcon
+{
+	width: 20px;
+	height: 20px;
+	vertical-align: center;
+	margin-left: 10px;
+	margin-right: 4px;
+	margin-top: -3px;
+}
+
+.GoldColumn .GoldLabel
+{
+	vertical-align: center;
+	font-size: 17px;
+	color: goldGradient;
+	font-weight: semi-bold;
+	text-shadow: 0px 2px 8px black;
+}
+
+.DeathsLabel
+{
+	align: center center;
+	font-size: 16px;
+	color: whitesmoke;
+	text-shadow: 0px 2px 8px black;
+}
+
+.LivesHearts
+{
+	align: center center;
+	flow-children: right-wrap;
+	max-width: 116px;
+}
+
+.ScoreboardLifeHeart
+{
+	width: 22px;
+	height: 22px;
+	margin: 0px -2px;
+	background-size: contain;
+	background-repeat: no-repeat;
+	background-image: url("s2r://panorama/images/events/dark_carnival/pve/icons/lives_png.vtex");
+}
+
+.ScoreboardLifeHeart.Missing
+{
+	background-image: url("s2r://panorama/images/events/dark_carnival/pve/icons/lives_empty_png.vtex");
+}
+
+.TipColumn
+{
+	flow-children: down;
+}
+
+.TipColumn #TipsAvailable,.TipColumn #TipsCooldown
+{
+	horizontal-align: center;
+	font-size: 13px;
+	color: #9C8EA4;
+	visibility: collapse;
+}
+
+.LocalPlayer #TipsAvailable,.LocalPlayer.TippingOnCooldown #TipsCooldown
+{
+	visibility: visible;
+}
+
+.LocalPlayer #TipsAvailable
+{
+	margin-top: 10px;
+}
+
+#TipButton
+{
+	align: center center;
+	flow-children: right;
+	min-width: 60px;
+	padding: 2px 6px;
+	border-radius: 3px;
+	background-color: gradient( linear, 0% 0%, 0% 100%, from( #5E4A2A ), to( #3A2C18 ) );
+	border: 1px solid #CE9B4280;
+}
+
+#TipButton:hover:enabled
+{
+	brightness: 1.5;
+}
+
+#TipButton:disabled
+{
+	saturation: 0;
+	opacity: 0.5;
+}
+
+#TipButton Label
+{
+	font-size: 13px;
+	letter-spacing: 1px;
+	text-transform: uppercase;
+	color: goldLight;
+	vertical-align: center;
+}
+
+#TipButton #TipIcon
+{
+	width: 16px;
+	height: 16px;
+	margin-right: 4px;
+	vertical-align: center;
+	background-image: url("s2r://panorama/images/dota_plus/currency_icon_png.vtex");
+	background-size: contain;
+	background-repeat: no-repeat;
+}
+
+.LocalPlayer #TipButton
+{
+	visibility: collapse;
+}
+
+.IconList
+{
+	vertical-align: center;
+	flow-children: right;
+	horizontal-align: center;
+}
+
+.SouvenirColumn .IconList
+{
+	flow-children: right-wrap;
+	max-width: 196px;
+}
+
+.ScoreboardPlayer > .AbilityColumn
+{
+	height: fit-children;
+	vertical-align: center;
+	padding: 4px 0px;
+}
+
+.AbilityColumn .IconList
+{
+	flow-children: right-wrap;
+	max-width: 232px;
+}
+
+.NoSouvenirs .SouvenirColumn
+{
+	opacity: 0.3;
+}
+
+.ScoreboardIcon
+{
+	margin: 1px 2px;
+}
+
+.ScoreboardAbility
+{
+	width: 34px;
+	height: 34px;
+}
+
+.ScoreboardAbility DOTAAbilityImage
+{
+	width: 100%;
+	height: 100%;
+	border: 1px solid #00000080;
+}
+
+.ScoreboardAbility.NotLearned DOTAAbilityImage
+{
+	saturation: 0;
+	brightness: 0.4;
+}
+
+.ScoreboardSouvenir
+{
+	width: 30px;
+	height: 30px;
+	vertical-align: middle;
+}
+
+.ScoreboardSouvenir DOTAAbilityImage
+{
+	width: 100%;
+	height: 100%;
+	border-radius: 50%;
+	border: 1px solid #CE9B4280;
+}
+
+.ScoreboardIconLevel
+{
+	horizontal-align: right;
+	vertical-align: bottom;
+	min-width: 13px;
+	padding: 0px 2px;
+	font-size: 11px;
+	font-weight: bold;
+	text-align: center;
+	color: #FFF1C8;
+	background-color: #000000c0;
+}
+
+.ScoreboardAbility.NotLearned .ScoreboardIconLevel
+{
+	visibility: collapse;
+}
+
+.ScoreboardItem
+{
+	width: 40px;
+	height: 30px;
+	background-color: #00000080;
+}
+
+.ScoreboardItem DOTAItemImage
+{
+	width: 100%;
+	height: 100%;
+}
+
+.ScoreboardItem.EmptySlot DOTAItemImage
+{
+	visibility: collapse;
+}
+
+.ScoreboardAffixSockets
+{
+	horizontal-align: left;
+	vertical-align: bottom;
+	width: 20px;
+	padding-left: 2px;
+	flow-children: up;
+	overflow: noclip;
+}
+
+.ScoreboardAffixSocket
+{
+	width: 10px;
+	height: 10px;
+}
+
+.ScoreboardAffixSocket .AffixSocketBackground,.ScoreboardAffixSocket .AffixSocketFill
+{
+	width: 100%;
+	height: 100%;
+	background-size: contain;
+	background-repeat: no-repeat;
+}
+
+.ScoreboardAffixSocket .AffixSocketBackground
+{
+	background-image: url("s2r://panorama/images/events/dark_carnival/icons/affix_border_png.vtex");
+}
+
+.ScoreboardAffixSocket .AffixSocketFill
+{
+	background-image: url("s2r://panorama/images/events/dark_carnival/icons/item_affix_socket_png.vtex");
+	brightness: 2;
+}
+
+.ScoreboardAffixSocket.Common .AffixSocketFill
+{
+	background-image: url("s2r://panorama/images/events/dark_carnival/icons/item_affix_common_png.vtex");
+}
+
+.ScoreboardAffixSocket.Uncommon .AffixSocketFill
+{
+	background-image: url("s2r://panorama/images/events/dark_carnival/icons/item_affix_uncommon_png.vtex");
+}
+
+.ScoreboardAffixSocket.Rare .AffixSocketFill
+{
+	background-image: url("s2r://panorama/images/events/dark_carnival/icons/item_affix_rare_png.vtex");
+}
+
+.ScoreboardAffixSocket.Legendary .AffixSocketFill
+{
+	background-image: url("s2r://panorama/images/events/dark_carnival/icons/item_affix_legendary_png.vtex");
+}
+
+.ScoreboardAffixSocket.Ancient .AffixSocketFill
+{
+	background-image: url("s2r://panorama/images/events/dark_carnival/icons/item_affix_legendary_png.vtex");
+	hue-rotation: -25deg;
+}
+
+.ScoreboardAffixSocket.Divine .AffixSocketFill
+{
+	background-image: url("s2r://panorama/images/events/dark_carnival/icons/item_affix_legendary_png.vtex");
+	hue-rotation: 135deg;
+}
+
+.ScoreboardAffixSocket.Immortal .AffixSocketFill
+{
+	background-image: url("s2r://panorama/images/events/dark_carnival/icons/item_affix_legendary_png.vtex");
+	hue-rotation: -140deg;
+}
+
+.ScoreboardAffixSocket.Eldritch .AffixSocketFill
+{
+	background-image: url("s2r://panorama/images/events/dark_carnival/icons/item_affix_common_png.vtex");
+	hue-rotation: -120deg;
+}
+
+.ScoreboardAffixSocket.EldritchAugment .AffixSocketBackground
+{
+	wash-color: red;
+	brightness: 4;
+}
+
+.ScoreboardAffixSocket:nth-child(2)
+{
+	transform: translateX(7px) translateY(6px);
+}
+
+.ScoreboardAffixSocket:nth-child(3)
+{
+	transform: translateY(12px);
+}
+
+.ScoreboardAffixSocket:nth-child(4)
+{
+	transform: translateX(7px) translateY(18px);
+}
+
+.ScoreboardAffixSocket:nth-child(5)
+{
+	transform: translateY(24px);
+}
+
+.ScoreboardAffixSocket:nth-child(6)
+{
+	transform: translateX(7px) translateY(30px);
+}
+
+.ScoreboardAffixSocket:nth-child(7)
+{
+	transform: translateY(36px);
+}
+
+.ScoreboardAffixSocket:nth-child(8)
+{
+	transform: translateX(7px) translateY(42px);
+}
+
+.ItemColumn
+{
+	flow-children: right;
+}
+
+.ReportColumn
+{
+	flow-children: right;
+}
+
+#PlayerMuteButton
+{
+	vertical-align: center;
+	margin-left: 10px;
+	tooltip-position: left;
+	context-menu-position: left;
+}
+
+#PlayerMuteButton.Hidden
+{
+	opacity: 0.35;
+	saturation: 0;
+}
+
+#ReportButton
+{
+	width: 28px;
+	height: 28px;
+	vertical-align: center;
+	margin-left: 8px;
+	border-radius: 50%;
+	background-color: gradient( linear, 0% 0%, 0% 100%, from( #d12525 ), to( #720606 ) );
+	box-shadow: #00000090 0px 0px 4px 0px;
+	background-image: url("s2r://panorama/images/conduct/report_flag_basic_png.vtex");
+	background-size: 11px 14px;
+	background-repeat: no-repeat;
+	background-position: center;
+}
+
+#ReportButton:hover:enabled
+{
+	brightness: 2.0;
+}
+
+#ReportButton:disabled
+{
+	saturation: 0;
+	opacity: 0.35;
+}
+
+.LocalPlayer #PlayerMuteButton,.LocalPlayer #ReportButton
+{
+	visibility: collapse;
+}
+

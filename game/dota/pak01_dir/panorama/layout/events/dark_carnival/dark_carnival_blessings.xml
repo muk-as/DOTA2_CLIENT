@@ -1,0 +1,96 @@
+<!-- xml reconstructed by Source 2 Viewer 0.0.0.0 - https://valveresourceformat.github.io -->
+<root>
+	<styles>
+		<include src="s2r://panorama/styles/dotastyles.vcss" />
+		<include src="s2r://panorama/styles/events/dark_carnival/dark_carnival_shared.vcss" />
+		<include src="s2r://panorama/styles/events/dark_carnival/dark_carnival_blessings.vcss" />
+	</styles>
+	<snippets>
+		<snippet name="UpgradeRow">
+			<Panel class="UpgradeRow" hittest="false">
+				<Panel class="UpgradeRowBackground" hittest="false" />
+				<Label class="RowTitle LabelMedium" text="{s:upgrade_row_name}" />
+			</Panel>
+		</snippet>
+		<snippet name="Node">
+			<Panel class="Node" hittest="false">
+				<Panel class="NodeBackgroundGlow" />
+				<Image class="NodeBackgroundImage" scaling="stretch-to-cover-preserve-aspect" />
+				<Panel class="NodeBackground" />
+				<Panel class="NodeIconPanel" id="IconPanel">
+					<Image class="NodeIcon" id="Icon" scaling="stretch-to-cover-preserve-aspect" texturewidth="32px" textureheight="32px" />
+				</Panel>
+				<Label class="NodeInstanceCost" text="{d:instance_cost}" hittest="false" />
+				<Panel class="NodeInfoAnchor" hittest="false" hittestchildren="false">
+					<Panel class="NodeInfo">
+						<Label class="NodeName" text="{s:blessing_name}" />
+						<Panel class="NodeCostRow">
+							<Label text="#DOTA_DarkCarnivalBlessing_NodeCostTotal" />
+							<Label class="NodeCost" text="{d:route_cost}" />
+						</Panel>
+					</Panel>
+				</Panel>
+			</Panel>
+		</snippet>
+		<snippet name="NodeConnector">
+			<Panel class="NodeConnector" hittest="false" />
+		</snippet>
+		<snippet name="ConnectorSpacer">
+			<Panel class="NodeConnector ConnectorSpacer" hittest="false" />
+		</snippet>
+		<snippet name="CostHeaderGroup">
+			<Panel class="CostHeaderGroup">
+				<Panel class="CostHeaderSlots" id="Slots" />
+				<Label class="CostHeaderLabel" text="#DOTA_DarkCarnivalBlessings_PtsHeader" />
+			</Panel>
+		</snippet>
+		<snippet name="CostHeaderSlot">
+			<Panel class="CostHeaderSlot" />
+		</snippet>
+	</snippets>
+	<DOTADarkCarnivalBlessings class="Blessings">
+		<Label class="BlessingsIntroduction" text="#DOTA_DarkCarnivalBlessings_UpgradesHelp" />
+		<Panel class="BlessingsContent">
+			<Panel class="UpgradeGrid">
+				<Panel class="CostHeader" id="CostHeader" />
+				<Panel class="UpgradeRows" id="Rows" hittest="false" />
+			</Panel>
+			<Panel class="ActionsContainer">
+				<Panel class="PointsActions">
+					<Label class="PointsAvailableValue PointsColor" text="{d:blessing_points_available}" />
+					<Label class="PointsColor" text="#DOTA_DarkCarnivalBlessings_PtsRemaining" />
+					<TextButton id="ResetButton" class="ResetButton" text="#DOTA_DarkCarnivalBlessings_Reset" onmouseover="UIShowTextTooltip( #DOTA_DarkCarnivalBlessings_Reset_Tooltip )" onmouseout="UIHideTextTooltip()" onactivate="DotaDarkCarnivalBlessingsReset()" />
+				</Panel>
+				<Panel class="UpgradeActions">
+					<Panel class="UpgradeActionsContent">
+						<Panel class="PurchaseLevelSection NextLevelOnly">
+							<Label class="UpgradesDescription" text="#DOTA_DarkCarnivalBlessings_IncreaseMaxHelp" />
+							<Panel class="LevelPreview">
+								<Panel class="LevelPreviewValues">
+									<Label class="MaxLevelValue PointsColor" text="#DOTA_DarkCarnivalBlessings_CurrentMax" />
+									<Panel class="MaxLevelArrow PointsImageColor" />
+									<Label class="MaxLevelValue PointsColor" text="#DOTA_DarkCarnivalBlessings_NextMax" />
+								</Panel>
+							</Panel>
+							<Button id="BuyLevelButton" class="BuyLevelButton" onactivate="DotaDarkCarnivalBlessingsPurchaseLevel()">
+								<Panel class="ButtonContents">
+									<Label class="BuyLevelTitle LabelMedium" text="#DOTA_DarkCarnivalBlessings_IncreaseMax" />
+									<Panel class="CurrencyContainer">
+										<Panel class="BlessingCurrencyIcon" />
+										<Label class="BodySmall IncreaseCostLabel" text="#DOTA_DarkCarnivalBlessings_IncreaseMaxCostValue" />
+									</Panel>
+								</Panel>
+							</Button>
+						</Panel>
+						<Label class="BlessingLevelMaxLabel PointsColor" text="#DOTA_DarkCarnivalBlessings_MaxLevelReached" />
+						<Panel class="TicketsAvailableRow">
+							<Panel class="BlessingCurrencyIcon" />
+							<Label class="BodySmall" text="#DOTA_DarkCarnivalBlessings_TicketsAvailable" />
+							<Panel class="InfoIcon" onmouseover="UIShowTextTooltip( &apos;#DOTA_DarkCarnivalBlessings_CurrencyPoints_Tooltip&apos; )" onmouseout="UIHideTextTooltip()" />
+						</Panel>
+					</Panel>
+				</Panel>
+			</Panel>
+		</Panel>
+	</DOTADarkCarnivalBlessings>
+</root>

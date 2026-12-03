@@ -1,0 +1,133 @@
+<!-- xml reconstructed by Source 2 Viewer 0.0.0.0 - https://valveresourceformat.github.io -->
+<root>
+	<styles>
+		<include src="s2r://panorama/styles/dotastyles.vcss" />
+		<include src="s2r://panorama/styles/hudstyles.vcss" />
+		<include src="s2r://panorama/styles/custom_game/dota_hud_dark_carnival_scoreboard.vcss" />
+	</styles>
+	<snippets>
+		<snippet name="ScoreboardRoundNode">
+			<Panel class="RoundNode">
+				<Panel class="RoundConnector" hittest="false" />
+				<Panel class="RoundNodeContents">
+					<Panel class="RoundNodeBody">
+						<Panel class="RoundNodeIcon" hittest="false" />
+						<Image class="RoundNodeCheck" src="s2r://panorama/images/control_icons/24px/check_fancy.vsvg" scaling="stretch-to-fit-preserve-aspect" hittest="false" />
+					</Panel>
+					<Label class="RoundNodeNumber" text="{d:round_number}" hittest="false" />
+					<Panel id="RoundStars" class="RoundStars" hittest="false" />
+				</Panel>
+			</Panel>
+		</snippet>
+		<snippet name="ScoreboardRoundStar">
+			<Panel class="RoundStar" />
+		</snippet>
+		<snippet name="ScoreboardLifeHeart">
+			<Panel class="ScoreboardLifeHeart" />
+		</snippet>
+		<snippet name="ScoreboardAbility">
+			<Panel class="ScoreboardIcon ScoreboardAbility">
+				<DOTAAbilityImage id="AbilityImage" scaling="stretch-to-cover-preserve-aspect" />
+				<Label class="ScoreboardIconLevel" text="{d:ability_level}" hittest="false" />
+			</Panel>
+		</snippet>
+		<snippet name="ScoreboardSouvenir">
+			<Panel class="ScoreboardIcon ScoreboardSouvenir">
+				<DOTAAbilityImage id="SouvenirImage" scaling="stretch-to-cover-preserve-aspect" />
+			</Panel>
+		</snippet>
+		<snippet name="ScoreboardItem">
+			<Panel class="ScoreboardIcon ScoreboardItem">
+				<DOTAItemImage id="ItemImage" scaling="stretch-to-cover-preserve-aspect" />
+				<Panel id="AffixSockets" class="ScoreboardAffixSockets" hittest="false" />
+			</Panel>
+		</snippet>
+		<snippet name="ScoreboardAffixSocket">
+			<Panel class="ScoreboardAffixSocket">
+				<Panel class="AffixSocketBackground" />
+				<Panel class="AffixSocketFill" />
+			</Panel>
+		</snippet>
+		<snippet name="ScoreboardPlayer">
+			<Panel class="ScoreboardPlayer">
+				<Panel class="PlayerColumn">
+					<Panel id="PlayerColor" />
+					<DOTAAvatarImage id="AvatarImage" class="ScoreboardAvatar" />
+					<DOTAHeroImage id="HeroImage" class="ScoreboardHeroImage" heroimagestyle="landscape" scaling="stretch-to-cover-preserve-aspect" />
+					<Panel id="PlayerAndHeroName" class="PlayerAndHeroName">
+						<Label class="PlayerNameLabel" text="{g:dota_player_name:nc:nh:player_id}" html="true" />
+						<Label class="HeroNameLabel" text="{g:dota_hero_name:hero_id}" />
+					</Panel>
+				</Panel>
+				<Panel class="TalentColumn">
+					<DOTAHudTalentDisplay id="TalentTree" />
+				</Panel>
+				<Panel class="LevelColumn">
+					<DOTAXP id="HeroXP" />
+				</Panel>
+				<Panel class="GoldColumn">
+					<Image class="GoldIcon" src="s2r://panorama/images/hud/reborn/gold_large_png.vtex" scaling="stretch-to-fit-preserve-aspect" />
+					<Label class="GoldLabel MonoNumbersFont" text="{d:gold}" />
+				</Panel>
+				<Panel class="LivesColumn">
+					<Panel id="LivesHearts" class="LivesHearts" />
+				</Panel>
+				<Panel class="DeathsColumn">
+					<Label class="DeathsLabel MonoNumbersFont" text="{d:deaths}" />
+				</Panel>
+				<Panel class="AbilityColumn">
+					<Panel id="AbilityList" class="IconList" />
+				</Panel>
+				<Panel class="SouvenirColumn">
+					<Panel id="SouvenirList" class="IconList" />
+				</Panel>
+				<Panel class="ItemColumn">
+					<Panel id="ItemList" class="IconList" />
+				</Panel>
+				<Panel class="TipColumn">
+					<Label id="TipsAvailable" text="#DOTA_Scoreboard_TipsAvailable" />
+					<Label id="TipsCooldown" class="MonoNumbersFont" text="#DOTA_Scoreboard_TipCooldown" />
+					<Button id="TipButton" onactivate="DOTAPlayerTip()">
+						<Panel id="TipIcon" hittest="false" />
+						<Label text="{s:tip_name}" hittest="false" />
+					</Button>
+				</Panel>
+				<Panel class="ReportColumn">
+					<DOTAPlayerMuteButton id="PlayerMuteButton" />
+					<Button id="ReportButton" onactivate="DOTADarkCarnivalScoreboardReportPlayer()" onmouseover="UIShowTextTooltip( #DOTA_PlayerReportPopup_InGameButton_Tooltip )" onmouseout="UIHideTextTooltip()" />
+				</Panel>
+			</Panel>
+		</snippet>
+	</snippets>
+	<DOTADarkCarnivalScoreboard hittest="false">
+		<Panel class="ScoreboardContainer">
+			<Panel class="ScoreboardBackground" hittest="false">
+				<Panel class="ScoreboardBackgroundInner" />
+			</Panel>
+			<Panel class="ScoreboardBackground" hittest="false">
+				<Panel class="ScoreboardBackgroundInner" />
+			</Panel>
+			<Panel class="ScoreboardContents">
+				<Panel class="RoundProgressSection">
+					<Panel id="RoundProgressBar" class="RoundProgressBar" />
+				</Panel>
+				<Panel class="PlayerListContainer">
+					<Panel class="ScoreboardHeader">
+						<Label class="PlayerColumn" text="#DarkCarnival_Scoreboard_Header_Hero" />
+						<Label class="TalentColumn" text="#DOTA_Scoreboard_Header_TalentTree" />
+						<Label class="LevelColumn" text="#DOTA_Scoreboard_Header_Lvl" />
+						<Label class="GoldColumn" text="#DOTA_Scoreboard_Header_Gold" />
+						<Label class="LivesColumn" text="#DarkCarnival_Scoreboard_Header_Lives" />
+						<Label class="DeathsColumn" text="#DarkCarnival_PostGame_Deaths" />
+						<Label class="AbilityColumn" text="#DarkCarnival_Scoreboard_Header_Abilities" />
+						<Label class="SouvenirColumn" text="#DarkCarnival_Scoreboard_Header_Souvenirs" />
+						<Label class="ItemColumn" text="#DarkCarnival_Scoreboard_Header_Items" />
+						<Label class="TipColumn" text="#DOTA_Scoreboard_Tipping" />
+						<Label class="ReportColumn" text="#DOTA_Scoreboard_Report" />
+					</Panel>
+					<Panel id="PlayerList" class="PlayerList" />
+				</Panel>
+			</Panel>
+		</Panel>
+	</DOTADarkCarnivalScoreboard>
+</root>

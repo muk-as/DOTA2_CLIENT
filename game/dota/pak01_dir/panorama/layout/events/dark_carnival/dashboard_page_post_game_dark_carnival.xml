@@ -1,0 +1,244 @@
+<!-- xml reconstructed by Source 2 Viewer 0.0.0.0 - https://valveresourceformat.github.io -->
+<root>
+	<styles>
+		<include src="s2r://panorama/styles/dotastyles.vcss" />
+		<include src="s2r://panorama/styles/events/dark_carnival/dashboard_page_post_game_dark_carnival.vcss" />
+	</styles>
+	<snippets>
+		<snippet name="PostGameAffix">
+			<Panel class="PostGameAffix" hittest="false">
+				<Panel class="AffixSocketBackground" hittest="false" />
+				<Panel class="AffixSocketFill" hittest="false" />
+			</Panel>
+		</snippet>
+		<snippet name="PostGameItem">
+			<Panel class="PostGameItem">
+				<Panel class="SouvenirIconBackground" />
+				<Image id="ItemImage" class="ItemImage" scaling="stretch-to-fit-preserve-aspect" />
+				<Panel id="AffixList" class="AffixList" hittest="false" />
+			</Panel>
+		</snippet>
+		<snippet name="PostGamePermanentBuff">
+			<Panel class="PostGamePermanentBuff">
+				<Image id="PermanentBuffImage" class="PermanentBuffImage" scaling="stretch-to-fit-preserve-aspect" />
+				<Label class="PermanentBuffStackCount MonoNumbersFont" text="{d:stack_count}" hittest="false" />
+			</Panel>
+		</snippet>
+		<snippet name="PostGameHeroAbility">
+			<Panel class="PostGameHeroAbility">
+				<Image id="AbilityImage" class="HeroAbilityImage" scaling="stretch-to-fit-preserve-aspect" />
+				<Label class="HeroAbilityLevel MonoNumbersFont" text="{d:ability_level}" />
+			</Panel>
+		</snippet>
+		<snippet name="PostGameAccolade">
+			<Panel class="PostGameAccolade">
+				<Panel class="AccoladeIcon" />
+			</Panel>
+		</snippet>
+		<snippet name="PostGameHeroCard">
+			<Panel class="PostGameHeroCard">
+				<Panel id="PlayerColor" class="PlayerColor" />
+				<Panel class="LocalPlayerTopLight" />
+				<Panel class="HeroModelContainer">
+					<Panel class="HeroShadow" />
+					<DOTAScenePanel id="HeroModel" class="HeroModel" drawbackground="0" antialias="true" activity-modifier="PostGameIdle" particleonly="false" />
+				</Panel>
+				<Panel class="HeroCardBody">
+					<DOTAPostGameDarkCarnivalAccoladeCarousel id="AccoladeCarousel" class="AccoladeCarousel">
+						<Label id="AccoladeTitle" class="AccoladeTitle" text="{s:accolade_title}" />
+						<Panel id="AccoladeTrack" class="AccoladeTrack" />
+					</DOTAPostGameDarkCarnivalAccoladeCarousel>
+					<Panel class="HeroNameRow">
+						<Label class="HeroLevelLabel MonoNumbersFont" text="{d:hero_level}" />
+						<Label class="HeroName" text="{s:hero_name}" />
+					</Panel>
+					<Panel class="PlayerNameRow">
+						<Panel class="HeroBlessingPoints">
+							<Panel class="HeroBlessingPointsCog" />
+							<Label class="HeroBlessingPointsValue MonoNumbersFont" text="{d:active_blessing_points}" />
+						</Panel>
+						<DOTAUserName id="PlayerName" class="HeroCardPlayerName" />
+					</Panel>
+					<Panel class="HeroCardStats">
+						<Panel id="DamageStat" class="HeroStat Damage HasDetails">
+							<Label class="HeroStatLabel" text="#DarkCarnival_PostGame_DamageDealt" />
+							<Image class="HeroStatInfoIcon" src="s2r://panorama/images/control_icons/icon_info_png.vtex" scaling="stretch-to-fit-preserve-aspect" />
+							<Label class="HeroStatValue" text="{d:damage}" />
+						</Panel>
+						<Panel id="KillsStat" class="HeroStat Kills HasDetails">
+							<Label class="HeroStatLabel" text="#DarkCarnival_PostGame_Kills" />
+							<Image class="HeroStatInfoIcon" src="s2r://panorama/images/control_icons/icon_info_png.vtex" scaling="stretch-to-fit-preserve-aspect" />
+							<Label class="HeroStatValue" text="{d:kills}" />
+						</Panel>
+						<Panel id="BossDamageStat" class="HeroStat BossDamage">
+							<Label class="HeroStatLabel" text="#DarkCarnival_PostGame_BossDamage" />
+							<Image class="HeroStatInfoIcon" src="s2r://panorama/images/control_icons/icon_info_png.vtex" scaling="stretch-to-fit-preserve-aspect" />
+							<Label class="HeroStatValue" text="{d:boss_damage}" />
+						</Panel>
+						<Panel id="HealingStat" class="HeroStat Healing HasDetails">
+							<Label class="HeroStatLabel" text="#DarkCarnival_PostGame_HealingDealt" />
+							<Image class="HeroStatInfoIcon" src="s2r://panorama/images/control_icons/icon_info_png.vtex" scaling="stretch-to-fit-preserve-aspect" />
+							<Label class="HeroStatValue" text="{d:healing}" />
+						</Panel>
+						<Panel class="HeroStat DamageTaken">
+							<Label class="HeroStatLabel" text="#DarkCarnival_PostGame_DamageTaken" />
+							<Label class="HeroStatValue" text="{d:damage_taken}" />
+						</Panel>
+						<Panel class="HeroStat Deaths">
+							<Label class="HeroStatLabel" text="#DarkCarnival_PostGame_Deaths" />
+							<Label class="HeroStatValue" text="{d:deaths}" />
+						</Panel>
+					</Panel>
+					<Panel class="ItemSectionHeaderContainer AbilitySection">
+						<Panel class="Dash Left" />
+						<Label class="ItemSectionHeader" text="#DarkCarnival_PostGame_Abilities" />
+						<Panel class="Dash Right" />
+					</Panel>
+					<Panel id="HeroAbilityList" class="HeroAbilityList" />
+					<Panel class="ItemSectionHeaderContainer">
+						<Panel class="Dash Left" />
+						<Label class="ItemSectionHeader" text="#DarkCarnival_PostGame_Items" />
+						<Panel class="Dash Right" />
+					</Panel>
+					<Panel class="InventoryRow">
+						<Panel class="AghsStatus">
+							<Panel id="AghsStatusScepter" class="AghsStatusScepter" />
+							<Panel id="AghsStatusShard" class="AghsStatusShard" />
+						</Panel>
+						<Panel class="InventoryColumn">
+							<Panel id="ItemList" class="ItemList Inventory" />
+							<Panel id="BackpackList" class="ItemList Backpack" />
+						</Panel>
+					</Panel>
+					<Panel class="ItemSectionHeaderContainer">
+						<Panel class="Dash Left" />
+						<Label class="ItemSectionHeader" text="#DarkCarnival_PostGame_Souvenirs" />
+						<Panel class="Dash Right" />
+					</Panel>
+					<Panel id="SouvenirList" class="ItemList Souvenirs" />
+					<Label class="ItemSectionEmpty Souvenirs" text="#DarkCarnival_PostGame_NoSouvenirs" />
+					<Panel class="ItemSectionHeaderContainer PermanentBuffs">
+						<Panel class="Dash Left" />
+						<Label class="ItemSectionHeader" text="#DarkCarnival_PostGame_PermanentBuffs" />
+						<Panel class="Dash Right" />
+					</Panel>
+					<Panel id="PermanentBuffList" class="ItemList PermanentBuffs" />
+				</Panel>
+			</Panel>
+		</snippet>
+		<snippet name="PostGameRoundStar">
+			<Panel class="PostGameRoundStar" />
+		</snippet>
+		<snippet name="PostGameRoundRow">
+			<Panel class="PostGameRoundRow">
+				<Image id="EncounterIcon" class="EncounterIcon" scaling="stretch-to-fit-preserve-aspect" />
+				<Label class="RoundNumber" text="{d:round_number}" />
+				<Panel class="EncounterContainer EncounterName">
+					<Label text="{s:encounter_name}" />
+				</Panel>
+				<Panel class="RoundStarsColumn">
+					<Panel id="Stars" class="RoundStars" />
+				</Panel>
+				<Panel class="RoundGoldColumn">
+					<Panel class="RoundGoldIcon" />
+					<Label class="RoundGold" text="{d:gold_earned}" />
+				</Panel>
+				<Panel class="ObjectiveColumn">
+					<Panel id="Objective" class="ObjectiveSummary">
+						<Panel class="ObjectiveIcon" />
+						<Panel class="ObjectiveResult" />
+					</Panel>
+					<Image id="ObjectiveReward" class="ObjectiveReward" scaling="stretch-to-fit-preserve-aspect" />
+					<DOTADarkCarnivalAugmentImage id="ObjectiveRewardAugment" class="ObjectiveRewardAugment" />
+				</Panel>
+			</Panel>
+		</snippet>
+	</snippets>
+	<DOTAPostGameDarkCarnival>
+		<Panel class="PostGameContents">
+			<Panel class="RoundSummaryBackground" hittest="false" hittestchildren="false">
+				<Image class="RoundSummaryBackgroundImage" />
+				<DOTAParticleScenePanel class="SparkFX" squarePixels="true" hittest="false" particleName="particles/events/dark_carnival/dark_carnival_dashboard_ash_a.vpcf" particleonly="true" cameraOrigin="0 0 0" lookAt="0 0 0" fov="90" />
+				<DOTAParticleScenePanel class="TopRightGodRays" hittest="false" particleName="particles/ui/ui_loadout_preview_simple.vpcf" particleonly="false" startActive="true" cameraOrigin="200 0 0" lookAt="0 0 0" fov="50" />
+				<DOTAUIEconSetPreview class="CogliacciModel" rotation="20" zoom="100" itemdef="37180" drawbackground="false" displaymode="loadout" environment="full_body_loadout" require-composition-layer="true" suppress-intro-effects="true" />
+			</Panel>
+			<Image class="Curtain Left" src="s2r://panorama/images/events/dark_carnival/overworld/curtain_png.vtex" scaling="stretch-to-fit-preserve-aspect" hittest="false" />
+			<Panel class="RoundSummary">
+				<Panel class="RoundSummaryContents">
+					<Panel class="GameSummary">
+						<Panel class="OutcomeContainer">
+							<Image class="OutcomeSplash" />
+							<Label class="Outcome Shadow" text="{s:outcome}" />
+							<Label class="Outcome" text="{s:outcome}" />
+						</Panel>
+						<Panel class="GameDuration">
+							<Label class="LabelSmall" text="#DarkCarnival_PostGame_Duration" />
+							<Label class="GameValue" text="#DarkCarnival_PostGame_DurationValue" />
+						</Panel>
+						<Panel class="GameAscension">
+							<DOTADarkCarnivalAscensionBadge id="AscensionBadge" tooltiptype="none" />
+						</Panel>
+					</Panel>
+					<Panel class="GameSummaryStat Tickets">
+						<Image class="TicketIcon" src="s2r://panorama/images/events/dark_carnival/pve/icons/cogs_icon_png.vtex" scaling="stretch-to-fit-preserve-aspect" onmouseover="UIShowTextTooltip( &apos;#DOTA_DarkCarnivalBlessings_CurrencyPostgame_Tooltip&apos; )" onmouseout="UIHideTextTooltip()" />
+						<Label class="GameSummaryValue" html="true" text="#DarkCarnival_PostGame_TicketsEarned" />
+					</Panel>
+					<Panel class="RopeTitleContainer">
+						<Panel class="RopeTile" />
+						<Label class="SectionHeader" text="#DarkCarnival_PostGame_RoundSummary" />
+						<Panel class="BannerGromment Left" />
+						<Panel class="BannerGromment Right" />
+					</Panel>
+					<Panel class="RoundHeaderRow">
+						<Label class="RoundHeaderCell RoundNumber" text="#DarkCarnival_PostGame_RoundColumn" />
+						<Label class="RoundHeaderCell EncounterName" text="#DarkCarnival_PostGame_EncounterColumn" />
+						<Label class="RoundHeaderCell RoundStarsColumn" text="#DarkCarnival_PostGame_StarsColumn" />
+						<Label class="RoundHeaderCell RoundGoldColumn" text="#DarkCarnival_PostGame_GoldColumn" />
+						<Label class="RoundHeaderCell ObjectiveColumn" text="#DarkCarnival_PostGame_ObjectiveColumn" />
+					</Panel>
+					<Panel id="RoundRows" class="RoundRows" />
+					<Panel class="MatchFooter">
+						<Panel class="MatchIDContainer">
+							<Label class="MatchIDLabel" text="#dota_page_match_details_header_match_id" />
+							<Label class="MatchIDValue" text="{s:match_id}" allowtextselection="true" acceptsfocus="true" />
+						</Panel>
+						<Panel class="ReplayStatus ReplayUnknown">
+							<Label text="#dota_page_match_details_replay_existence_unknown" />
+						</Panel>
+						<Panel class="ReplayStatus ReplayCDNFound">
+							<Button class="ButtonPrimary Small LightGrey" onactivate="DOTADownloadReplay()">
+								<Label text="#dota_page_match_details_replay_existence_cdn_found" />
+							</Button>
+						</Panel>
+						<Panel class="ReplayStatus ReplayDownloading">
+							<Label text="#dota_page_match_details_replay_existence_downloading" />
+						</Panel>
+						<Panel class="ReplayStatus ReplayDecompressing">
+							<Label text="#dota_page_match_details_replay_existence_decompressing" />
+						</Panel>
+						<Panel class="ReplayStatus ReplayDiskFound">
+							<Button class="ButtonPrimary Small LightGrey" onactivate="DOTAWatchReplay( false )">
+								<Label text="#dota_page_match_details_replay_existence_disk_found_replay" />
+							</Button>
+						</Panel>
+						<Panel class="ReplayStatus ReplayWrongEngine">
+							<Label text="#dota_page_match_details_replay_existence_wrong_engine" />
+						</Panel>
+						<Panel class="ReplayStatus ReplayNotExpected">
+							<Label text="#dota_page_post_game_replay_not_expected" />
+						</Panel>
+					</Panel>
+				</Panel>
+			</Panel>
+			<Panel class="HeroSummary">
+				<Panel class="HeroSummaryBackground">
+					<Panel class="HeroSummaryBackgroundImage" />
+				</Panel>
+				<Panel id="HeroCards" class="HeroCards" />
+			</Panel>
+		</Panel>
+		<Button id="LeaveMatchButton" class="ButtonPrimary" onactivate="DOTAPostGameLeave()" onmouseover="UIShowTextTooltip( #dota_page_match_details_leave )" onmouseout="UIHideTextTooltip()">
+			<Image src="s2r://panorama/images/control_icons/24px/x_close.vsvg" />
+		</Button>
+	</DOTAPostGameDarkCarnival>
+</root>

@@ -1,0 +1,403 @@
+<!-- xml reconstructed by Source 2 Viewer 0.0.0.0 - https://valveresourceformat.github.io -->
+<root>
+	<styles>
+		<include src="s2r://panorama/styles/dotastyles.vcss" />
+		<include src="s2r://panorama/styles/hudstyles.vcss" />
+		<include src="s2r://panorama/styles/custom_game/dota_hud_dark_carnival_game_mode_hud.vcss" />
+	</styles>
+	<scripts>
+		<include src="s2r://panorama/scripts/util.vts" />
+		<include src="s2r://panorama/scripts/sequence_actions.vts" />
+		<include src="s2r://panorama/scripts/hud/dota_hud_dark_carnival_game_mode_hud.vts" />
+	</scripts>
+	<snippets>
+		<snippet name="PlayerPortrait">
+			<Panel class="PlayerPortrait">
+				<Panel class="PlayerPortraitContainer">
+					<DOTAHeroImage id="HeroImage" heroimagestyle="landscape" />
+					<ProgressBar id="HeroHealth" />
+					<Image class="PlayerPortraitBorder" src="s2r://panorama/images/events/dark_carnival/pve/masks/portrait_mask_inverted_png.vtex" scaling="stretch-to-fit-preserve-aspect" />
+					<Panel class="DisconnectIcon" hittest="false" />
+					<Label class="RespawnTimer" text="{d:respawn_seconds}" hittest="false" />
+					<Panel id="PlayerColor" class="PlayerColor" />
+				</Panel>
+				<Panel id="LivesHearts" class="PlayerLives" />
+			</Panel>
+		</snippet>
+		<snippet name="LifeHeart">
+			<Panel class="LifeHeart">
+				<Image class="LivesIcon" />
+			</Panel>
+		</snippet>
+		<snippet name="ReadyPlayerIcon">
+			<Panel class="ReadyPlayerIcon">
+				<DOTAHeroImage id="HeroIcon" heroimagestyle="icon" scaling="stretch-to-fit-preserve-aspect" />
+			</Panel>
+		</snippet>
+		<snippet name="Notification">
+			<Panel class="Notification">
+				<Panel class="NotificationBackground">
+					<Panel class="NotificationBackgroundTexture" />
+				</Panel>
+				<Panel class="RopeTile Bottom" />
+				<Panel class="RopeTile Top" />
+				<Panel class="BannerGromment Bottom" />
+				<Panel class="BannerGromment Top" />
+				<Image class="LivesIcon" src="s2r://panorama/images/events/dark_carnival/pve/icons/lives_png.vtex" scaling="stretch-to-fit-preserve-aspect" />
+				<Panel class="OptionalObjectiveNotificationTitle">
+					<Label class="OptionalObjectiveTitle" text="#DarkCarnival_Hud_OptionalObjectiveTitle" />
+				</Panel>
+				<Panel class="NotificationLabelContainer">
+					<Label class="NotificationLabel" text="{s:notification}" />
+					<Label class="NotificationDescription" text="{s:notification_description}" />
+				</Panel>
+			</Panel>
+		</snippet>
+		<snippet name="NotificationRoundStarting">
+			<Panel class="RoundStartingNotification" hittest="false">
+				<Panel class="StageSignRope" hittest="false" />
+				<Panel class="StageSignContainer" hittest="false">
+					<Image class="StageSignBackground" src="s2r://panorama/images/events/dark_carnival/pve/hud/stage_sign_png.vtex" scaling="stretch-to-fit-preserve-aspect" />
+					<Panel class="StageSignText" hittest="false">
+						<Label class="StageSignNumber LabelLarge" text="#DarkCarnival_Notification_RoundNumber" />
+						<Label class="StageSignName TitleMedium" text="{s:round_name}" />
+					</Panel>
+				</Panel>
+			</Panel>
+		</snippet>
+		<snippet name="NotificationEliteSpawned">
+			<Panel class="Notification EliteSpawnedNotification">
+				<Label class="NotificationLabel EliteSpawned" text="#DarkCarnival_Notification_EliteSpawned" />
+				<Label class="NotificationLabel EliteName" text="#DarkCarnival_Notification_EliteName" />
+			</Panel>
+		</snippet>
+		<snippet name="EventRoundPanel">
+			<Panel class="EventRoundPanel">
+				<Panel class="InnerPanelBackground">
+					<Panel class="InnerPanelBackgroundInner" />
+				</Panel>
+				<Panel class="EventRoundTitleComtainer">
+					<Panel class="EventRoundTitleBannerImage" />
+					<Label class="EventRoundTitle LabelLarge" text="{s:event_round_name}" />
+				</Panel>
+				<Label class="EventRoundObjective" html="true" text="{s:event_objective}" />
+				<Label class="EventRoundSubtext" text="#DarkCarnival_EventRound_SharedGold" />
+				<Panel class="EventRoundSection EventRoundScoring">
+					<Panel class="EventRoundSectionTitleContainer">
+						<Panel class="RopeTile" />
+						<Label class="EventRoundSectionTitle" text="#DarkCarnival_EventRound_HowToScore" />
+						<Panel class="BannerGromment Left" />
+						<Panel class="BannerGromment Right" />
+					</Panel>
+					<Panel id="EventRoundScoreRows" />
+				</Panel>
+				<Panel class="EventRoundSection EventRoundScoreboard">
+					<Panel class="EventRoundSectionTitleContainer">
+						<Panel class="RopeTile" />
+						<Label class="EventRoundSectionTitle" text="#DarkCarnival_EventRound_Scoreboard" />
+						<Panel class="BannerGromment Left" />
+						<Panel class="BannerGromment Right" />
+					</Panel>
+					<Panel id="EventRoundPlayerList" />
+					<Panel class="EventRoundTeamTotal">
+						<Label class="EventRoundTeamTotalLabel" text="#DarkCarnival_EventRound_TeamTotal" />
+						<Label class="EventRoundGold ShowGoldIcon" text="{d:team_gold}" />
+					</Panel>
+				</Panel>
+			</Panel>
+		</snippet>
+		<snippet name="EventRoundScoreRow">
+			<Panel class="EventRoundScoreRow">
+				<Label class="EventRoundScoreItem" text="{s:score_item}" />
+				<Label class="EventRoundGold ShowGoldIcon" text="{d:score_gold}" />
+			</Panel>
+		</snippet>
+		<snippet name="EventRoundPlayer">
+			<Panel class="EventRoundPlayerRow">
+				<Panel class="EventRoundPlayerFlag" />
+				<Label class="EventRoundPlayerRank" text="{d:player_rank}" />
+				<DOTAHeroImage id="HeroIcon" heroimagestyle="icon" />
+				<Label class="EventRoundPlayerName" text="{s:player_name}" />
+				<Label class="EventRoundGold" text="{d:player_gold}" />
+			</Panel>
+		</snippet>
+		<snippet name="StageObjective">
+			<Panel class="StageObjective">
+				<Panel class="StageObjectiveIconContainer">
+					<Panel class="StageObjectiveIconBackground" />
+					<Panel class="StageObjectiveIcon" />
+					<Image class="StageObjectiveCompletedIcon" src="s2r://panorama/images/control_icons/24px/check_fancy.vsvg" hittest="false" scaling="stretch-to-fit-preserve-aspect" />
+					<Image class="StageObjectiveFailedIcon" src="s2r://panorama/images/control_icons/24px/x_close.vsvg" hittest="false" scaling="stretch-to-fit-preserve-aspect" />
+				</Panel>
+				<Label class="StageObjectiveLabel BodySmall" text="{s:objective}" />
+			</Panel>
+		</snippet>
+		<snippet name="SouvenirIcon">
+			<Panel class="SouvenirIcon">
+				<Panel class="SouvenirIconBackground" />
+				<DOTAAbilityImage class="SouvenirImage" id="SouvenirImage" showtooltip="true" scaling="stretch-to-cover-preserve-aspect" />
+				<Panel class="SouvenirCooldown" hittest="false">
+					<Panel class="SouvenirCooldownOverlay" id="SouvenirCooldownOverlay" hittest="false" />
+					<Label class="SouvenirCooldownTimer MonoNumbersFont" text="{d:souvenir_cooldown}" hittest="false" />
+				</Panel>
+				<Panel class="SouvenirIconDropTarget" />
+				<Label class="SouvenirLevel" text="{d:souvenir_level}" />
+			</Panel>
+		</snippet>
+		<snippet name="RoundSummaryContainer">
+			<Panel class="RoundSummaryContainer">
+				<Image class="RoundSummaryGears Top" src="s2r://panorama/images/events/dark_carnival/pve/hud/popup_gears_simple_png.vtex" hittest="false" scaling="stretch-to-fit-preserve-aspect" />
+				<Panel class="RoundSummaryBackground">
+					<Panel class="RoundSummaryBackgroundImage" />
+					<Panel class="RoundSummaryBackgroundTexture" />
+					<Panel class="BackgroundPatternContainer" hittest="false" hittestchildren="false">
+						<Image class="BackgroundPattern" src="s2r://panorama/images/events/dark_carnival/minigames/menu_background_rays_png.vtex" scaling="stretch-to-fit-preserve-aspect" />
+					</Panel>
+					<Panel class="RoundSummaryBorder" />
+				</Panel>
+				<Panel class="RoundSummaryTitleComtainer">
+					<Panel class="RoundSummaryBannerImage" />
+					<Label class="RoundSummaryStage" text="#DOTA_DarkCarnival_StageComplete" />
+				</Panel>
+				<Panel class="RoundSummaryContents">
+					<Panel class="RoundSummaryTitle" id="RoundSummaryTitle">
+						<Label class="RoundSummaryTitle" text="{s:round_name}" />
+					</Panel>
+					<Panel id="MainRowsContainer" class="SummaryRowsContainer" />
+					<Panel id="BonusSection">
+						<Panel class="InnerPanelBackground">
+							<Panel class="InnerPanelBackgroundInner" />
+						</Panel>
+						<Label id="BonusRewardsTitle" class="BonusRewardsTitle LabelMedium Hidden" text="#DOTA_DarkCarnival_BonusRewards" />
+						<Panel id="BonusRowsContainer" class="SummaryRowsContainer" />
+					</Panel>
+					<Panel id="RewardsContainer" class="Hidden">
+						<Label class="RewardContainerTitle" text="#DOTA_DarkCarnival_RoundTotalGold" />
+						<Panel class="RewardAmountsRow">
+							<Panel class="GoldRewardsContainer">
+								<Image class="CurrencyIcon Gold" src="s2r://panorama/images/hud/reborn/gold_large_png.vtex" scaling="stretch-to-fit-preserve-aspect" />
+								<Label class="GoldText" text="{d:round_total_gold}" />
+							</Panel>
+							<Panel class="GoldRewardsContainer TicketRewardsContainer" onmouseover="DOTAShowTextTooltip( #DOTA_DarkCarnival_CogsTooltip )" onmouseout="DOTAHideTextTooltip()">
+								<Image class="CurrencyIcon Ticket" src="s2r://panorama/images/events/dark_carnival/pve/icons/cogs_icon_png.vtex" scaling="stretch-to-fit-preserve-aspect" />
+								<Label class="GoldText TicketText" text="{d:tickets_earned}" />
+							</Panel>
+						</Panel>
+					</Panel>
+				</Panel>
+				<Image class="SmallCog" src="s2r://panorama/images/events/dark_carnival/pve/hud/cog_png.vtex" hittest="false" scaling="stretch-to-fit-preserve-aspect" />
+				<Image class="RoundSummaryGears Bottom" src="s2r://panorama/images/events/dark_carnival/pve/hud/popup_gears_simple_png.vtex" hittest="false" scaling="stretch-to-fit-preserve-aspect" />
+			</Panel>
+		</snippet>
+		<snippet name="SummaryRow">
+			<Panel class="SummaryRow Hidden">
+				<Label class="SummaryRowTitle" text="{s:row_name}:" />
+				<Label class="SummaryRowQuantity" text="{d:row_quantity}" />
+				<Panel id="RowStars" class="SummaryRowStars" />
+				<Panel class="SummaryRowAmount">
+					<Image class="CurrencyIcon Gold" src="s2r://panorama/images/hud/reborn/gold_large_png.vtex" scaling="stretch-to-fit-preserve-aspect" />
+					<Label class="AmountText GoldText" text="{d:row_amount}" />
+				</Panel>
+			</Panel>
+		</snippet>
+		<snippet name="SummaryStar">
+			<Panel class="SummaryStar" />
+		</snippet>
+		<snippet name="LevelWonStar">
+			<Panel class="LevelWonStar">
+				<Panel class="StarImage" />
+				<Panel id="StarImageFilled" class="StarImageFilled" />
+			</Panel>
+		</snippet>
+		<snippet name="RoundProgress">
+			<Panel class="RoundProgress" hittest="false" hittestchildren="false">
+				<Label text="{s:progress_name}" />
+				<Label class="RoundProgressEliteTitle" text="{s:progress_elite_title}" />
+				<Panel class="RoundProgressBarContainer">
+					<Panel class="RoundProgressBarBackground" />
+					<ProgressBar id="RoundProgressDamageBar" />
+					<ProgressBar id="RoundProgressBar" />
+					<Panel id="RoundProgressThresholds" class="RoundProgressThresholds" />
+					<Panel class="RoundProgressBarForground" />
+				</Panel>
+				<Panel class="BossStaggerBarContainer" id="BossStaggerBarContainer">
+					<Panel class="BossStaggerBarBackground" />
+					<ProgressBar id="BossStaggerBar" />
+					<Panel class="BossStaggerBarForground" />
+					<Label class="BossStaggerBarLabel" text="#DarkCarnival_Hud_Stagger" hittest="false" />
+				</Panel>
+			</Panel>
+		</snippet>
+		<snippet name="RoundProgressThreshold">
+			<Panel class="RoundProgressThreshold">
+				<Panel class="RoundProgressThresholdLine" />
+				<Panel class="RoundProgressThresholdStar" />
+			</Panel>
+		</snippet>
+		<snippet name="StolenItemIndicator">
+			<Panel class="StolenItemIndicator" hittest="false">
+				<Panel id="StolenItems" class="StolenItems" hittest="false" />
+			</Panel>
+		</snippet>
+		<snippet name="BossOverheadMeter">
+			<Panel class="BossOverheadMeter" hittest="false">
+				<Panel id="BossOverheadMeterBarContainer" class="BossOverheadMeterBarContainer" hittest="false">
+					<Panel class="BossOverheadMeterBackground" hittest="false" />
+					<ProgressBar id="BossOverheadMeterBar" hittest="false" />
+					<Panel class="BossOverheadMeterForground" hittest="false" />
+				</Panel>
+				<Label class="BossOverheadMeterLabel StaggerLabel" text="#DarkCarnival_Hud_Stagger" hittest="false" />
+				<Label class="BossOverheadMeterLabel RageLabel" text="#DarkCarnival_Hud_Rage" hittest="false" />
+			</Panel>
+		</snippet>
+		<snippet name="StolenItemIcon">
+			<Panel class="StolenItemIcon" hittest="false">
+				<DOTAItemImage id="ItemImage" hittest="false" />
+			</Panel>
+		</snippet>
+	</snippets>
+	<DOTADarkCarnivalGameHud hittest="false">
+		<Panel id="BossOverheadMeterContainer" class="BossOverheadMeterContainer" hittest="false" hittestchildren="false" />
+		<Panel id="StolenItemContainer" class="StolenItemContainer" hittest="false" hittestchildren="false" />
+		<Panel class="ObjectivesContainer" hittest="false">
+			<Panel id="StageObjectivesContainer" class="StageObjectivesContainer" hittest="false">
+				<Label class="LabelMedium StageObjectivesTitle" text="#DarkCarnival_StageObjectives_Title" />
+				<Panel id="StageObjectiveList" class="StageObjectiveList" />
+			</Panel>
+			<Panel id="OptionalObjectivesContainer" class="OptionalObjectivesContainer" hittest="false">
+				<Label class="LabelMedium StageObjectivesTitle" text="#DarkCarnival_OptionalObjectives_Title" />
+				<Panel id="OptionalObjectiveList" class="StageObjectiveList" />
+				<DOTADarkCarnivalGameModeOptionalObjective id="OptionalObjective" />
+			</Panel>
+		</Panel>
+		<Panel id="EventSnippetContainer" hittest="false" />
+		<DOTADarkCarnivalGameModeEventNPCDialog id="EventNPCDialog" />
+		<Panel id="NotificationContainer" hittest="false" />
+		<Panel id="PlayerWarningContainer" hittest="false" hittestchildren="false" />
+		<Panel id="RoundInfoContainer" class="RoundInfoContainer">
+			<Panel id="RoundProgressContainer" class="RoundProgressContainer" hittest="false" />
+		</Panel>
+		<Panel id="RoundReward">
+			<Label text="#DarkCarnival_RoundReward_StageComplete" />
+			<Label text="#DarkCarnival_RoundReward_EnemiesDefeated" />
+			<Label text="#DarkCarnival_RoundReward_XPReward" />
+			<Label text="#DarkCarnival_RoundReward_GoldReward" />
+			<Label text="#DarkCarnival_RoundReward_XPRewardPct" />
+			<Label text="#DarkCarnival_RoundReward_GoldRewardPct" />
+		</Panel>
+		<Panel class="RoundSummaryOuterContainer Hidden" id="RoundSummaryOuterContainer">
+			<Panel id="RoundSummary" />
+			<Panel id="ControlPanelSlideThumbContainer" require-composition-layer="true">
+				<Button id="ControlPanelSlideThumb" acceptsjoyfocus="true" onactivate="ToggleRoundSummary()">
+					<Panel class="RightArrowButtonIcon" />
+				</Button>
+			</Panel>
+		</Panel>
+		<Panel class="SouvenirContainer">
+			<Panel class="SouvenirLabelContainer">
+				<Panel class="Dash Left" />
+				<Label text="#DarkCarnival_Hud_Souvenirs" class="SouvenirLabel" />
+				<Panel class="InfoIcon" onmouseover="UIShowTextTooltip( #DarkCarnival_Hud_SouvenirsTooltip )" onmouseout="UIHideTextTooltip()" />
+				<Panel class="Dash Right" />
+			</Panel>
+			<Panel class="SouvenirList" id="SouvenirList" />
+		</Panel>
+		<Panel id="Currency">
+			<Image class="CurrencyBackground" src="s2r://panorama/images/events/dark_carnival/pve/hud/gold_ui_background_shorter_png.vtex" hittest="false" scaling="stretch-to-fit-preserve-aspect" />
+			<Panel class="CurrencyContents">
+				<Panel class="ShopButtonBorder" onactivate="DOTADarkCarnivalToggleShop()" />
+				<Panel class="CurrencyType" hittest="false" hittestchildren="false">
+					<Image class="CurrencyIcon Gold" src="s2r://panorama/images/hud/reborn/gold_large_png.vtex" scaling="stretch-to-fit-preserve-aspect" />
+					<Label class="GoldText" text="{d:player_gold}" />
+				</Panel>
+			</Panel>
+		</Panel>
+		<DOTADarkCarnivalShop id="FunhouseShop" oncancel="DOTADarkCarnivalCloseShop()" />
+		<Panel id="AutoReviveNotice">
+			<Panel class="AutoReviveBackground">
+				<Panel class="AutoReviveBackgroundTexture" />
+				<Panel class="RopeTile Bottom" />
+				<Panel class="RopeTile Top" />
+			</Panel>
+			<Panel class="AutoReviveBody">
+				<Label class="AutoReviveTitle" text="#DarkCarnival_AutoRevive_Title" />
+				<Panel class="CenterAlign LeftRightFlow">
+					<Image class="HeartIcon" src="s2r://panorama/images/events/dark_carnival/pve/icons/lives_png.vtex" scaling="stretch-to-fit-preserve-aspect" />
+					<Label class="GoldLabel" text="-{d:auto_revive_gold}" />
+					<Image class="CurrencyIcon Gold" src="s2r://panorama/images/hud/reborn/gold_large_png.vtex" scaling="stretch-to-fit-preserve-aspect" />
+				</Panel>
+				<Label class="AutoReviveLabel" text="#DarkCarnival_AutoRevive_Description" />
+			</Panel>
+			<DOTADarkCarnivalButton class="AutoReviveDismissButton UltraWide" text="#DarkCarnival_AutoRevive_Dismiss" html="true" onactivate="DOTADarkCarnivalDismissAutoReviveNotice()" />
+		</Panel>
+		<Panel id="RevivePrompt" hittest="false">
+			<Panel class="RevivePromptRow">
+				<Panel class="KeyImage">
+					<Label text="{s:revive_hotkey}" />
+				</Panel>
+				<Label class="RevivePromptText" text="#DarkCarnival_RevivePrompt" />
+			</Panel>
+		</Panel>
+		<Panel class="PlayerPortraitsContainer" hittest="false">
+			<Image class="DarkCarnivalPortraitsBackground" src="s2r://panorama/images/events/dark_carnival/pve/hud/portraits_background_png.vtex" hittest="false" scaling="stretch-to-fit-preserve-aspect" />
+			<Panel class="DashboardButtons">
+				<Button id="DashboardButton" class="DashboardButton" onactivate="DOTAHUDShowDashboard()" onmouseover="UIShowTextTooltip( #DOTA_HUD_BackToDashboard )" onmouseout="UIHideTextTooltip()" />
+				<Button id="SettingsRebornButton" class="DashboardButton" onactivate="DOTAShowSettingsRebornPopup()" onmouseover="UIShowTextTooltip( #DOTA_HUD_Settings )" onmouseout="UIHideTextTooltip()" />
+				<Button id="ToggleScoreboardButton" class="DashboardButton" onactivate="DOTAHUDToggleScoreboard()" onmouseover="UIShowTextTooltip( #DOTA_HUD_Scoreboard )" onmouseout="UIHideTextTooltip()" />
+			</Panel>
+			<Panel id="PlayerPortraits" />
+		</Panel>
+		<Panel class="AscensionLevelContainer" hittest="false">
+			<Panel class="AscensionLevelBackground" />
+			<DOTADarkCarnivalAscensionBadge id="AscensionLevelBadge" class="AscensionLevelBadge Small" badgetype="small" tooltiptype="none" />
+			<Panel class="AscensionLabelContainer">
+				<Label text="{s:ascension_name}" class="AscensionLabel LabelMedium Shadow" />
+				<Label text="{s:ascension_name}" class="AscensionLabel LabelMedium" />
+			</Panel>
+		</Panel>
+		<Panel id="OverlayMapContainer" require_composition_layer="true" hittest="false">
+			<Image class="OverlayMapBackground" src="s2r://panorama/images/events/dark_carnival/pve/hud/dark_carnival_minimap_background_psd.vtex" scaling="stretch-to-fit-preserve-aspect" hittest="false" />
+			<Panel class="OverlayMapForground" hittest="false" />
+			<Panel id="dark_carnival_minimap_face" hittest="false" />
+			<Panel id="dark_carnival_minimap_stars" hittest="false" />
+			<Panel class="OverlayMapGear" id="dark_carnival_minimap_gear_r1" hittest="false" />
+			<Panel class="OverlayMapGear" id="dark_carnival_minimap_gear_l1" hittest="false" />
+			<Panel class="OverlayMapGearSmall" id="dark_carnival_minimap_gear_r2" hittest="false" />
+			<Panel class="OverlayMapGearSmall" id="dark_carnival_minimap_gear_l2" hittest="false" />
+			<DOTAHUDOverlayMap id="OverlayMap" fixedoffsetenabled="true" minfowopacity="1.0" minheightgroupbrightness="1.0" maxfowopacity="1.0" maptexture="materials/overviews/center_plateau.vtex" mapscale="6" acceptsinput="true" mapscroll="false" require_composition_layer="true" />
+			<Panel class="MinimapCurtains" hittest="false">
+				<Movie class="MinimapCurtains" id="MinimapCurtainsOpen" src="file://{resources}/videos/events/dark_carnival/hud/curtain_map_open_01.webm" controls="none" repeat="false" autoplay="off" disableaudio="true" hittest="false" />
+				<Movie class="MinimapCurtains" id="MinimapCurtainsClose" src="file://{resources}/videos/events/dark_carnival/hud/curtain_map_close_01.webm" controls="none" repeat="false" autoplay="off" disableaudio="true" hittest="false" />
+			</Panel>
+			<Image class="OverlayMapCurtain LeftCurtain" src="s2r://panorama/images/interface/minimap_curtain_psd.vtex" scaling="stretch" hittest="false" />
+			<Image class="OverlayMapCurtain RightCurtain" src="s2r://panorama/images/interface/minimap_curtain_psd.vtex" scaling="stretch" hittest="false" />
+			<Panel class="OverlayMapFrame" hittest="false" />
+		</Panel>
+		<DOTADarkCarnivalItemAffixViewer id="ItemAffixViewer" />
+		<DOTADarkCarnivalInventoryAugmentViewer id="InventoryAugmentViewer" />
+		<DOTADarkCarnivalInventoryAugmentGrid id="InventoryAugmentGrid" />
+		<Panel id="TopBar" class="TopBar" hittest="false">
+			<DOTAParticleScenePanel id="EscapeFX" hittest="false" particleName="particles/events/dark_carnival/midway_topbar_escape.vpcf" cameraOrigin="0 -50 300" lookAt="0 -50 0" fov="50" cameraRoll="-90" squarePixels="true" />
+			<Image class="TopBarBackground" src="s2r://panorama/images/events/dark_carnival/pve/hud/dark_carnival_topbar_background_png.vtex" scaling="stretch-to-fit-preserve-aspect" hittest="false" />
+			<Movie class="TopBarCurtains" id="TopBarCurtainsOpen" src="file://{resources}/videos/events/dark_carnival/hud/curtain_top_open_01.webm" controls="none" repeat="false" autoplay="off" disableaudio="true" hittest="false" />
+			<Movie class="TopBarCurtains" id="TopBarCurtainsClose" src="file://{resources}/videos/events/dark_carnival/hud/curtain_top_close_01.webm" controls="none" repeat="false" autoplay="off" disableaudio="true" hittest="false" />
+			<Label id="TopBarRoundNumber" class="LabelMedium" text="#DOTA_DarkCarnival_RoundInfoNumber" hittest="false" />
+			<Label id="UpNextLabel" class="LabelMedium" text="#DarkCarnival_UpNext" hittest="false" />
+			<Panel id="TopBarTimerContainer" class="TopBarTimerContainer" hittest="false" hittestchildren="false">
+				<Label class="TopBarTimer Glow" text="{s:phase_time_left}" />
+				<Label class="TopBarTimer" text="{s:phase_time_left}" />
+				<Label class="TopBarEscape" text="#DarkCarnival_TopBar_Escape" />
+			</Panel>
+			<Panel id="TopBarLevelWonStars" class="TopBarLevelWonStars" hittest="false" hittestchildren="false">
+				<Image class="TopBarStarsBackground" src="s2r://panorama/images/events/dark_carnival/pve/hud/dark_carnival_stars_background_png.vtex" scaling="stretch-to-fit-preserve-aspect" />
+				<Panel id="LevelWonStars" class="LevelWonStars" />
+			</Panel>
+		</Panel>
+		<DOTADarkCarnivalDirectionalArrow id="AirlockArrow" hittest="false" />
+		<Panel id="DirectionHintArrows" hittest="false" />
+		<DOTADarkCarnivalTutorials id="Tutorials" hittest="false" />
+		<DOTADarkCarnivalHowToPlay id="HowToPlay" />
+		<DOTADarkCarnivalScoreboard id="DarkCarnivalScoreboard" />
+		<Panel id="GameStartFade" hittest="false" />
+	</DOTADarkCarnivalGameHud>
+</root>

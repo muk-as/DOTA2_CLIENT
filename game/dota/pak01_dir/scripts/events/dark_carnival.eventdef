@@ -21,8 +21,16 @@
 	"grants_rewards_for_coop_bot_matches"		"1"
 	   
 	"effects_item_def"		"34482"
+
+	"dark_carnival_pve_trophy"	"114"
 	
 	"dashboard_background_panel_path" "file://{resources}/layout/events/dark_carnival/background_dark_carnival.xml"
+
+	"event_game_definition"					"dark_carnival"
+	"event_game_requires_ownership" 	"0"
+	"event_game_first_custom_action"		"12000"
+	"event_game_last_custom_action"			"13999"
+	"event_game_difficulty_unlock_action"	"13000"
 
 	"game_secondary_abilities"
 	{
@@ -34,7 +42,7 @@
 	"event_level"
 	{
 		"show_battle_level"		"1"
-		"event_level_action"	"nodes_unlocked_act_1"
+		"event_level_action"	"nodes_unlocked_act_2"
 		"badge_tiers"
 		{
 			"1"
@@ -45,19 +53,19 @@
 			}
 			"2"
 			{
-				"event_level"	"38"
+				"event_level"	"20"
 				"tier_class"	"EventTierSilver"
 				"tier_badge"	"file://{images}/badges/dark_carnival_badge_silver.png"
 			}
 			"3"
 			{
-				"event_level"	"65"
+				"event_level"	"40"
 				"tier_class"	"EventTierGold"
 				"tier_badge"	"file://{images}/badges/dark_carnival_badge_gold.png"
 			}
 			"4"
 			{
-				"event_level"	"100"
+				"event_level"	"66"
 				"tier_class"	"EventTierPlatinum"
 				"tier_badge"	"file://{images}/badges/dark_carnival_badge_gold.png"
 			}
@@ -86,6 +94,18 @@
 			"season_quests"
 			{
 				"season_quests_action_prefix"	"act1_"
+			}
+		}
+		"chapter2"
+		{
+			"season_id"						"2"
+			"season_loc_name"				"#DOTA_DarkCarnival_Act2Title"
+			"season_start_time"				"2026-12-02 11:00 AM"
+			"season_end_time"				"2027-03-10 04:00 PM"
+			"season_overworld_id"			"12"
+			"season_quests"
+			{
+				"season_quests_action_prefix"	"act2_"
 			}
 		}
 	}
@@ -128,6 +148,30 @@
 				}
 			}
 		}
+		"emoticon_rewards_act2a"
+		{
+			"reward_list"
+			{
+				"emoticon_actions"
+				{
+					"action_min"	"1600"
+					"action_max"	"1604"
+					"weight"		"1"
+				}
+			}
+		}
+		"emoticon_rewards_act2b"
+		{
+			"reward_list"
+			{
+				"emoticon_actions"
+				{
+					"action_min"	"1605"
+					"action_max"	"1609"
+					"weight"		"1"
+				}
+			}
+		}
 	}
 	
 
@@ -147,13 +191,6 @@
 						{
 							"action"		"candy_shop_half_reroll"
 							"count"			"2"
-						}
-
-						"grant_periodic_action"
-						{
-							"action"			"fortune_teller_ticket"
-							"count"				"1"
-							"periodic_resource"	"dark_carnival_2026_daily_fortune_teller_ticket"
 						}
 					}
 				}
@@ -175,12 +212,6 @@
 							"action"		"candy_shop_half_reroll"
 							"count"			"1"
 						}
-						"grant_periodic_action"
-						{
-							"action"			"fortune_teller_ticket"
-							"count"				"1"
-							"periodic_resource"	"dark_carnival_2026_daily_fortune_teller_ticket"
-						}
 					}
 				}
 			}
@@ -190,84 +221,24 @@
 		{
 			"action_id"					"2"
 			"max_grants"				"999999"
-			"rewards"
-			{
-				"1+1n"
-				{
-					"grants"
-					{
-						"grant_periodic_action"
-						{
-							"action"			"fortune_teller_ticket"
-							"count"				"1"
-							"periodic_resource"	"dark_carnival_2026_daily_fortune_teller_ticket"
-						}
-					}
-				}
-			}
 		}
 
 		"lose_turbo_matches"
 		{
 			"action_id"					"3"
 			"max_grants"				"999999"
-			"rewards"
-			{
-				"1+1n"
-				{
-					"grants"
-					{
-						"grant_periodic_action"
-						{
-							"action"			"fortune_teller_ticket"
-							"count"				"1"
-							"periodic_resource"	"dark_carnival_2026_daily_fortune_teller_ticket"
-						}
-					}
-				}
-			}
 		}
 
 		"win_bot_matches"
 		{
 			"action_id"		"5"
 			"max_grants"	"999999"
-			"rewards"
-			{
-				"1 + 1n"
-				{
-					"grants"
-					{
-						"grant_periodic_action"
-						{
-							"action"			"fortune_teller_ticket"
-							"count"				"1"
-							"periodic_resource"	"dark_carnival_2026_daily_fortune_teller_ticket"
-						}
-					}
-				}
-			}
 		}
 		
 		"lose_bot_matches"
 		{
 			"action_id"					"6"
 			"max_grants"				"999999"
-			"rewards"
-			{
-				"1 + 1n"
-				{
-					"grants"
-					{
-						"grant_periodic_action"
-						{
-							"action"			"fortune_teller_ticket"
-							"count"				"1"
-							"periodic_resource"	"dark_carnival_2026_daily_fortune_teller_ticket"
-						}
-					}
-				}
-			}
 		}
 
 		"secret_rooms_pack"
@@ -327,6 +298,32 @@
 						"grant_premium_points"       "3" // 3 Oracle Seeing Stones
 
 						// "grant_item" "31200" // Dark Carnival Treasure 1
+					}
+				}
+			}
+		}
+		
+		"store_purchase_candy_pack"
+		{
+			"action_id"		"32"
+			"required_item_def"		"34459" // Dark Carnival Candy Pack
+
+			"rewards"
+			{
+				"1 + 1n"
+				{
+					"grants"
+					{
+						"grant_consumable_item_charges" 	
+						{
+							"item_def"		"36254" // Dark Carnival Candy Sack
+							"quantity"		"35"
+						}
+						"grant_candy_shop_reroll_charges"
+						{
+							"charges"			"10"
+							"ignore_maximum"	"1"
+						}
 					}
 				}
 			}
@@ -534,6 +531,47 @@
 					"grants"
 					{
 						"grant_action_list"	"emoticon_rewards_act1b"
+					}
+				}
+			}
+		}
+		
+		"map_reward_act2_seeing_stone"
+		{
+			"action_id"		"116"
+			"max_grants"	"1000"
+			"rewards"
+			{
+				"1 + 1n"
+				{
+					"reward_class"	"OracleCoin"
+					"grants"
+					{
+						"grant_action_custom"
+						{
+							"action"		"seeing_stone_currency_grant"
+							"count"			"1"
+						}
+					}
+				}
+			}
+		}
+		"map_reward_act2_seeing_stone_large"
+		{
+			"action_id"		"117"
+			"max_grants"	"1000"
+			"rewards"
+			{
+				"1 + 1n"
+				{
+					"reward_class"	"OracleCoin"
+					"grants"
+					{
+						"grant_action_custom"
+						{
+							"action"		"seeing_stone_currency_grant"
+							"count"			"5"
+						}
 					}
 				}
 			}
@@ -987,6 +1025,151 @@
 				}
 			}
 		}
+
+		// Act 2 Story Showcase Decorations
+		"candy_and_showcase_decoration_crazy_bex_slark"
+		{
+			"action_id"					"315"
+			"max_grants"	"1"
+			"rewards"
+			{
+				"1"
+				{
+					"reward_class"	"CandySack"
+					"grants"
+					{
+						"grant_consumable_item_charges"
+						{
+							"item_def"	"36254" // Dark Carnival Candy Sack
+							"quantity"	"3"
+						}
+						"grant_item"	"37214" // Crazy Bex - Story Showcase Decoration
+						"grant_item"	"37233" // Crazy Slark - Story Showcase Decoration
+					}
+				}
+			}
+		}
+		"candy_and_showcase_decoration_clockwerk"
+		{
+			"action_id"					"316"
+			"max_grants"	"1"
+			"rewards"
+			{
+				"1"
+				{
+					"reward_class"	"CandySack"
+					"grants"
+					{
+						"grant_consumable_item_charges"
+						{
+							"item_def"	"36254" // Dark Carnival Candy Sack
+							"quantity"	"3"
+						}
+						"grant_item"	"37219" // Clockwerk Actually - Story Showcase Decoration
+						"grant_item"	"37220" // Clockwerk Arms Up - Story Showcase Decoration
+					}
+				}
+			}
+		}
+		"emoticon_and_showcase_decoration_queen_of_pain_underlord"
+		{
+			"action_id"					"317"
+			"max_grants"	"1"
+			"rewards"
+			{
+				"1"
+				{
+					"reward_class"	"Bauble"
+					"grants"
+					{
+						"grant_action_list"	"emoticon_rewards_act2a"
+						"grant_item"	"37231" // Queen of Pain - Story Showcase Decoration
+						"grant_item"	"37242" // Queen of Pain Summon - Story Showcase Decoration
+						"grant_item"	"37239" // Underlord - Story Showcase Decoration
+					}
+				}
+			}
+		}
+		"candy_and_showcase_decoration_aghanim_pudge"
+		{
+			"action_id"					"318"
+			"max_grants"	"1"
+			"rewards"
+			{
+				"1"
+				{
+					"reward_class"	"CandySack"
+					"grants"
+					{
+						"grant_consumable_item_charges"
+						{
+							"item_def"	"36254" // Dark Carnival Candy Sack
+							"quantity"	"3"
+						}
+						"grant_item"	"37209" // Aghanim Cool - Story Showcase Decoration
+						"grant_item"	"37210" // Aghanim Soup - Story Showcase Decoration
+						"grant_item"	"37230" // Pudge - Story Showcase Decoration
+					}
+				}
+			}
+		}
+		"candy_and_showcase_decoration_mortred"
+		{
+			"action_id"					"319"
+			"max_grants"	"1"
+			"rewards"
+			{
+				"1"
+				{
+					"reward_class"	"CandySack"
+					"grants"
+					{
+						"grant_consumable_item_charges"
+						{
+							"item_def"	"36254" // Dark Carnival Candy Sack
+							"quantity"	"3"
+						}
+						"grant_item"	"37229" // Mortred - Story Showcase Decoration
+					}
+				}
+			}
+		}
+		"emoticon_and_showcase_decoration_brewmaster_ringmaster"
+		{
+			"action_id"					"320"
+			"max_grants"	"1"
+			"rewards"
+			{
+				"1"
+				{
+					"reward_class"	"Bauble"
+					"grants"
+					{
+						"grant_action_list"	"emoticon_rewards_act2b"
+						"grant_item"	"37218" // Brewmaster - Story Showcase Decoration
+						"grant_item"	"37232" // Ringmaster Head - Story Showcase Decoration
+					}
+				}
+			}
+		}
+		"treasure_and_showcase_decoration_axe_lorenzo_hug"
+		{
+			"action_id"					"321"
+			"max_grants"	"1"
+			"rewards"
+			{
+				"1"
+				{
+					"reward_class"	"Treasure"
+					"grants"
+					{
+						"grant_item"	"31200" // Dark Carnival Treasure 1
+						"grant_item"	"37212" // Axe Lorenzo Hug 1 - Story Showcase Decoration
+						"grant_item"	"37213" // Axe Lorenzo Hug 2 - Story Showcase Decoration
+					}
+				}
+			}
+		}
 		
 		
 		"emoticon_rewards_act1a_1"
@@ -998,7 +1181,7 @@
 				{
 					"grants"
 					{
-						"grant_emoticon"		"421" 
+						"grant_emoticon"		"421" // bloodlust
 					}
 				}
 			}
@@ -1013,7 +1196,7 @@
 				{
 					"grants"
 					{
-						"grant_emoticon"		"423" 
+						"grant_emoticon"		"423" // surrender
 					}
 				}
 			}
@@ -1027,7 +1210,7 @@
 				{
 					"grants"
 					{
-						"grant_emoticon"		"424" 
+						"grant_emoticon"		"424" // snappy
 					}
 				}
 			}
@@ -1041,7 +1224,7 @@
 				{
 					"grants"
 					{
-						"grant_emoticon"		"425" 
+						"grant_emoticon"		"425" // too_old
 					}
 				}
 			}
@@ -1055,7 +1238,7 @@
 				{
 					"grants"
 					{
-						"grant_emoticon"		"426" 
+						"grant_emoticon"		"426" // winner
 					}
 				}
 			}
@@ -1782,6 +1965,27 @@
 			}
 		}
 		
+		"fortune_teller_ticket_match_act_1"
+		{
+			"action_id"		"1505"
+			"max_grants"	"999999"
+			"rewards"
+			{
+				"1 + 1n"
+				{
+					"grants"
+					{
+						"grant_periodic_action"
+						{
+							"action"			"fortune_teller_ticket"
+							"count"				"1"
+							"periodic_resource"	"dark_carnival_2026_daily_fortune_teller_ticket"
+						}
+					}
+				}
+			}
+		}
+		
 		"fortune_teller_receive_fortune"
 		{
 			"action_id"					"1501"
@@ -2362,7 +2566,7 @@
 					"reward_class"	"Bauble"
 					"grants"
 					{
-						"grant_emoticon"		"422" 
+						"grant_emoticon"		"422" // hypnosis
 					}
 				}
 			}
@@ -2636,7 +2840,7 @@
 				{
 					"grants"
 					{
-						"grant_emoticon"		"433" 
+						"grant_emoticon"		"433" // slark_squint
 					}
 				}
 			}
@@ -2883,7 +3087,7 @@
 				{
 					"grants"
 					{
-						"grant_emoticon"		"435" 
+						"grant_emoticon"		"435" // jester
 					}
 				}
 			}
@@ -3061,6 +3265,2241 @@
 							"quantity"           "12"
 						}
 					}	
+				}
+			}
+		}
+		"pve_mode_unlocked"
+		{
+			"action_id"					"7"
+			"max_grants"				"1"
+			"rewards"
+			{
+				"1"
+				{
+					"reward_class"	"Bauble"
+					"grants"
+					{
+						"grant_permanent_chat_wheel_messages"	"852" // dc_i_will_not_die_this_day
+					}
+				}
+			}
+		}
+
+		"secret_rooms_pack_act2"
+		{
+			"action_id"		"21"
+			"required_item_def"			"34420" // Dark Carnival Secret Room Pack II
+			"max_grants"	"1"
+
+			"rewards"
+			{
+				"1"
+				{
+					"grants"
+					{
+						"grant_item"		"36257" // Dark Carnival Terrain
+						"grant_item"		"37187" // Dark Carnival - Radiant Towers
+						"grant_item"		"37190" // Dark Carnival - Dire Towers
+						"grant_item"		"34471" // Dark Carnival - Ancient
+
+						"grant_overworld_tokens"
+						{
+							"overworld_id"		"12"
+							"tokens"
+							{
+								"12"	"1" // 1 Premium Token
+							}
+						}
+					}
+				}
+			}
+		}
+			
+		"opened_act2"
+		{
+			"action_id"					"2008"
+			"max_grants"				"1"
+			"always_claimable"			"1"
+				
+			"rewards"
+			{
+				"1"
+				{
+					"reward_class"	"Token"
+					"grants"
+					{
+						"grant_overworld_tokens"
+						{
+							"suppress_reward_popup"		"1"
+							"overworld_id"		"12" // Act 2
+							"tokens"
+							{
+								"13"		"1"		// 1 PVEUnlock Token
+								"15"		"1"		// 1 fortune teller unlock token
+							}
+						}
+					}
+				}
+			}
+		}
+		"dark_carnival_blessing_level"
+		{
+			// max_grants is the max blessing level; level costs are in scripts/events/dark_carnival/blessings.vdata
+			"action_id"					"12000"
+			"max_grants"				"80"
+			"must_own_event"			"0"
+		}
+		// hero unlock costs are in scripts/events/dark_carnival/blessings.vdata
+		"dark_carnival_hero_unlock_kez"
+		{
+			"action_id"					"12001"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+			"is_lobby_networked"		"1"
+		}
+		"dark_carnival_hero_unlock_muerta"
+		{
+			"action_id"					"12002"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+			"is_lobby_networked"		"1"
+		}
+		"dark_carnival_hero_unlock_mirana"
+		{
+			"action_id"					"12003"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+			"is_lobby_networked"		"1"
+		}
+		"dark_carnival_hero_unlock_troll_warlord"
+		{
+			"action_id"					"12004"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+			"is_lobby_networked"		"1"
+		}
+		"dark_carnival_hero_unlock_snapfire"
+		{
+			"action_id"					"12005"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+			"is_lobby_networked"		"1"
+		}
+		"dark_carnival_hero_unlock_techies"
+		{
+			"action_id"					"12006"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+			"is_lobby_networked"		"1"
+		}
+		"dark_carnival_hero_unlock_venomancer"
+		{
+			"action_id"					"12007"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+			"is_lobby_networked"		"1"
+		}
+		"dark_carnival_hero_unlock_invoker"
+		{
+			"action_id"					"12008"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+			"is_lobby_networked"		"1"
+		}
+		"dark_carnival_hero_unlock_marci"
+		{
+			"action_id"					"12009"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+			"is_lobby_networked"		"1"
+		}
+		"dark_carnival_hero_unlock_sniper"
+		{
+			"action_id"					"12010"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+			"is_lobby_networked"		"1"
+		}
+		"dark_carnival_hero_unlock_void_spirit"
+		{
+			"action_id"					"12011"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+			"is_lobby_networked"		"1"
+		}
+		"dark_carnival_hero_unlock_axe"
+		{
+			"action_id"					"12012"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+			"is_lobby_networked"		"1"
+		}
+		"dark_carnival_hero_unlock_largo"
+		{
+			"action_id"					"12013"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+			"is_lobby_networked"		"1"
+		}
+		"dark_carnival_hero_unlock_ursa"
+		{
+			"action_id"					"12014"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+			"is_lobby_networked"		"1"
+		}
+		"dark_carnival_hero_unlock_dazzle"
+		{
+			"action_id"					"12015"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+			"is_lobby_networked"		"1"
+		}
+		"dark_carnival_hero_unlock_spirit_breaker"
+		{
+			"action_id"					"12016"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+			"is_lobby_networked"		"1"
+		}
+		"dark_carnival_hero_unlock_arc_warden"
+		{
+			"action_id"					"12017"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+			"is_lobby_networked"		"1"
+		}
+		"dark_carnival_hero_unlock_oracle"
+		{
+			"action_id"					"12018"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+			"is_lobby_networked"		"1"
+		}
+		"dark_carnival_hero_unlock_keeper_of_the_light"
+		{
+			"action_id"					"12019"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+			"is_lobby_networked"		"1"
+		}
+		"dark_carnival_hero_unlock_windrunner"
+		{
+			"action_id"					"12020"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+			"is_lobby_networked"		"1"
+		}
+		"dark_carnival_hero_unlock_mars"
+		{
+			"action_id"					"12022"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+			"is_lobby_networked"		"1"
+		}
+		// action 12100 + N is granted while the blessing with ID N in scripts/events/dark_carnival/blessings.vdata is activated
+		"dark_carnival_blessing"
+		{
+			"action_id_range"			"12100 - 12599"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+		}
+		"dark_carnival_current_ascension_level"
+		{
+			"action_id"					"13000"
+			"max_grants"				"99999"
+			"must_own_event"			"0"
+		}
+		"dark_carnival_has_played_event_game"
+		{
+			"action_id"					"13001"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+			"is_lobby_networked"		"1"
+		}
+
+		"dark_carnival_ach_play_the_mode_reward"
+		{
+			"action_id"					"14000"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+			"claimable_if_prerequisites_satisfied"	"1"
+			"prerequisite_actions"
+			{
+				"dark_carnival_ach_play_the_mode_unlock"	"1"
+			}
+			"rewards"
+			{
+				"1"
+				{
+					"reward_class"	"CandySack"
+					"grants"
+					{
+						"grant_consumable_item_charges"
+						{
+							"item_def"			"36254" // Dark Carnival Candy Sack
+							"quantity"			"5"
+						}
+					}
+				}
+			}
+		}
+		"dark_carnival_ach_beat_ascension_0_reward"
+		{
+			"action_id"					"14001"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+			"claimable_if_prerequisites_satisfied"	"1"
+			"prerequisite_actions"
+			{
+				"dark_carnival_ach_beat_ascension_0_unlock"	"1"
+			}
+			"rewards"
+			{
+				"1"
+				{
+					"reward_class"	"HeroCosmeticReward"
+					"grants"
+					{
+						"grant_item"		"37180" // Cogliacci Bundle
+					}
+				}
+			}
+		}
+		"dark_carnival_ach_beat_ascension_1_reward"
+		{
+			"action_id"					"14002"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+			"claimable_if_prerequisites_satisfied"	"1"
+			"prerequisite_actions"
+			{
+				"dark_carnival_ach_beat_ascension_1_unlock"	"1"
+			}
+			"rewards"
+			{
+				"1"
+				{
+					"reward_class"	"Bauble"
+					"grants"
+					{
+						"grant_emoticon"		"450" // cogscream
+					}
+				}
+			}
+		}
+		"dark_carnival_ach_beat_ascension_2_reward"
+		{
+			"action_id"					"14003"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+			"claimable_if_prerequisites_satisfied"	"1"
+			"prerequisite_actions"
+			{
+				"dark_carnival_ach_beat_ascension_2_unlock"	"1"
+			}
+			"rewards"
+			{
+				"1"
+				{
+					"reward_class"	"Bauble"
+					"grants"
+					{
+						"grant_emoticon"		"449" // cogslander
+					}
+				}
+			}
+		}
+		"dark_carnival_ach_beat_ascension_3_reward"
+		{
+			"action_id"					"14004"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+			"claimable_if_prerequisites_satisfied"	"1"
+			"prerequisite_actions"
+			{
+				"dark_carnival_ach_beat_ascension_3_unlock"	"1"
+			}
+			"rewards"
+			{
+				"1"
+				{
+					"reward_class"	"Bauble"
+					"grants"
+					{
+						"grant_emoticon"		"455" // apexcog
+					}
+				}
+			}
+		}
+		"dark_carnival_ach_beat_ascension_4_reward"
+		{
+			"action_id"					"14005"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+			"claimable_if_prerequisites_satisfied"	"1"
+			"prerequisite_actions"
+			{
+				"dark_carnival_ach_beat_ascension_4_unlock"	"1"
+			}
+		}
+		"dark_carnival_ach_beat_ascension_5_reward"
+		{
+			"action_id"					"14006"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+			"claimable_if_prerequisites_satisfied"	"1"
+			"prerequisite_actions"
+			{
+				"dark_carnival_ach_beat_ascension_5_unlock"	"1"
+			}
+			"rewards"
+			{
+				"1"
+				{
+					"reward_class"	"Bauble"
+					"grants"
+					{
+						"grant_permanent_chat_wheel_messages"	"851" // dc_dont_pick_fights_with_a_god
+					}
+				}
+			}
+		}
+		"dark_carnival_ach_beat_ascension_3_all_heroes_reward"
+		{
+			"action_id"					"14007"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+			"claimable_if_prerequisites_satisfied"	"1"
+			"prerequisite_actions"
+			{
+				"dark_carnival_ach_beat_ascension_3_all_heroes_unlock"	"1"
+			}
+			"rewards"
+			{
+				"1"
+				{
+					"reward_class"	"Cosmetic"
+					"grants"
+					{
+						"grant_item"		"34397" // Baby Roshan Dark Carnival
+					}
+				}
+			}
+		}
+		"dark_carnival_ach_unlock_a_hero_reward"
+		{
+			"action_id"					"14009"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+			"claimable_if_prerequisites_satisfied"	"1"
+			"prerequisite_actions"
+			{
+				"dark_carnival_ach_unlock_a_hero_unlock"	"1"
+			}
+			"rewards"
+			{
+				"1"
+				{
+					"reward_class"	"Bauble"
+					"grants"
+					{
+						"grant_permanent_chat_wheel_messages"	"847" // dc_well_done_haha_i_love_it
+					}
+				}
+			}
+		}
+		"dark_carnival_ach_unlock_all_heroes_reward"
+		{
+			"action_id"					"14010"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+			"claimable_if_prerequisites_satisfied"	"1"
+			"prerequisite_actions"
+			{
+				"dark_carnival_ach_unlock_all_heroes_unlock"	"1"
+			}
+			"rewards"
+			{
+				"1"
+				{
+					"reward_class"	"Bauble"
+					"grants"
+					{
+						"grant_permanent_chat_wheel_messages"	"849" // dc_you_killed_me
+					}
+				}
+			}
+		}
+		"dark_carnival_ach_upgrade_points_1_reward"
+		{
+			"action_id"					"14011"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+			"claimable_if_prerequisites_satisfied"	"1"
+			"prerequisite_actions"
+			{
+				"dark_carnival_ach_upgrade_points_1_unlock"	"1"
+			}
+			"rewards"
+			{
+				"1"
+				{
+					"reward_class"	"Bauble"
+					"grants"
+					{
+						"grant_emoticon"		"453" // cogcool
+					}
+				}
+			}
+		}
+		"dark_carnival_ach_upgrade_points_40_reward"
+		{
+			"action_id"					"14012"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+			"claimable_if_prerequisites_satisfied"	"1"
+			"prerequisite_actions"
+			{
+				"dark_carnival_ach_upgrade_points_40_unlock"	"1"
+			}
+			"rewards"
+			{
+				"1"
+				{
+					"reward_class"	"Bauble"
+					"grants"
+					{
+						"grant_permanent_chat_wheel_messages"	"850" // dc_youre_doing_terribly
+					}
+				}
+			}
+		}
+		"dark_carnival_ach_upgrade_points_80_reward"
+		{
+			"action_id"					"14013"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+			"claimable_if_prerequisites_satisfied"	"1"
+			"prerequisite_actions"
+			{
+				"dark_carnival_ach_upgrade_points_80_unlock"	"1"
+			}
+			"rewards"
+			{
+				"1"
+				{
+					"reward_class"	"Cosmetic"
+					"grants"
+					{
+						"grant_item"		"31345" // Dark Carnival Ward
+					}
+				}
+			}
+		}
+		"dark_carnival_ach_discover_an_antique_reward"
+		{
+			"action_id"					"14014"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+			"claimable_if_prerequisites_satisfied"	"1"
+			"prerequisite_actions"
+			{
+				"dark_carnival_ach_discover_an_antique_unlock"	"1"
+			}
+			"rewards"
+			{
+				"1"
+				{
+					"reward_class"	"Bauble"
+					"grants"
+					{
+						"grant_emoticon"		"447" // cogliacci
+					}
+				}
+			}
+		}
+		"dark_carnival_ach_discover_all_antiques_reward"
+		{
+			"action_id"					"14015"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+			"claimable_if_prerequisites_satisfied"	"1"
+			"prerequisite_actions"
+			{
+				"dark_carnival_ach_discover_all_antiques_unlock"	"1"
+			}
+			"rewards"
+			{
+				"1"
+				{
+					"reward_class"	"CandySack"
+					"grants"
+					{
+						"grant_consumable_item_charges"
+						{
+							"item_def"			"36254" // Dark Carnival Candy Sack
+							"quantity"			"10"
+						}
+					}
+				}
+			}
+		}
+		"dark_carnival_ach_win_with_all_souvenirs_reward"
+		{
+			"action_id"					"14016"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+			"claimable_if_prerequisites_satisfied"	"1"
+			"prerequisite_actions"
+			{
+				"dark_carnival_ach_win_with_all_souvenirs_unlock"	"1"
+			}
+			"rewards"
+			{
+				"1"
+				{
+					"reward_class"	"CandySack"
+					"grants"
+					{
+						"grant_consumable_item_charges"
+						{
+							"item_def"			"36254" // Dark Carnival Candy Sack
+							"quantity"			"10"
+						}
+					}
+				}
+			}
+		}
+		"dark_carnival_ach_beat_ascension_3_no_lives_reward"
+		{
+			"action_id"					"14017"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+			"claimable_if_prerequisites_satisfied"	"1"
+			"prerequisite_actions"
+			{
+				"dark_carnival_ach_beat_ascension_3_no_lives_unlock"	"1"
+			}
+			"rewards"
+			{
+				"1"
+				{
+					"reward_class"	"CandySack"
+					"grants"
+					{
+						"grant_consumable_item_charges"
+						{
+							"item_def"			"36254" // Dark Carnival Candy Sack
+							"quantity"			"5"
+						}
+					}
+				}
+			}
+		}
+		"dark_carnival_ach_million_damage_reward"
+		{
+			"action_id"					"14018"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+			"claimable_if_prerequisites_satisfied"	"1"
+			"prerequisite_actions"
+			{
+				"dark_carnival_ach_million_damage_unlock"	"1"
+			}
+			"rewards"
+			{
+				"1"
+				{
+					"reward_class"	"Bauble"
+					"grants"
+					{
+						"grant_permanent_chat_wheel_messages"	"844" // dc_ringmaster_and_cogliacci
+					}
+				}
+			}
+		}
+		"dark_carnival_ach_three_stars_all_rooms_reward"
+		{
+			"action_id"					"14019"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+			"claimable_if_prerequisites_satisfied"	"1"
+			"prerequisite_actions"
+			{
+				"dark_carnival_ach_three_stars_all_rooms_unlock"	"1"
+			}
+			"rewards"
+			{
+				"1"
+				{
+					"reward_class"	"Bauble"
+					"grants"
+					{
+						"grant_emoticon"		"452" // cognash
+					}
+				}
+			}
+		}
+		"dark_carnival_ach_kill_10000_enemies_reward"
+		{
+			"action_id"					"14020"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+			"claimable_if_prerequisites_satisfied"	"1"
+			"prerequisite_actions"
+			{
+				"dark_carnival_ach_kill_10000_enemies_unlock"	"1"
+			}
+			"rewards"
+			{
+				"1"
+				{
+					"reward_class"	"Bauble"
+					"grants"
+					{
+						"grant_emoticon"		"448" // cogchamp
+					}
+				}
+			}
+		}
+		"dark_carnival_ach_ability_level_8_reward"
+		{
+			"action_id"					"14021"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+			"claimable_if_prerequisites_satisfied"	"1"
+			"prerequisite_actions"
+			{
+				"dark_carnival_ach_ability_level_8_unlock"	"1"
+			}
+			"rewards"
+			{
+				"1"
+				{
+					"reward_class"	"Bauble"
+					"grants"
+					{
+						"grant_permanent_chat_wheel_messages"	"843" // dc_tide
+					}
+				}
+			}
+		}
+		"dark_carnival_ach_all_achievements_reward"
+		{
+			"action_id"					"14022"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+			"claimable_if_prerequisites_satisfied"	"1"
+			"prerequisite_actions"
+			{
+				"dark_carnival_ach_all_achievements_unlock"	"1"
+			}
+			"rewards"
+			{
+				"1"
+				{
+					"reward_class"	"Trophy"
+					"grants"
+					{
+						"grant_trophy"
+						{
+							"trophy_id"			"dark_carnival_pve_trophy"
+							"trophy_score"		"add( 1 )"
+						}
+					}
+				}
+			}
+		}
+		"dark_carnival_ach_heal_1000000_reward"
+		{
+			"action_id"					"14023"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+			"claimable_if_prerequisites_satisfied"	"1"
+			"prerequisite_actions"
+			{
+				"dark_carnival_ach_heal_1000000_unlock"	"1"
+			}
+			"rewards"
+			{
+				"1"
+				{
+					"reward_class"	"Bauble"
+					"grants"
+					{
+						"grant_permanent_chat_wheel_messages"	"848" // dc_i_win
+					}
+				}
+			}
+		}
+		"dark_carnival_ach_earn_1000000_gold_reward"
+		{
+			"action_id"					"14024"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+			"claimable_if_prerequisites_satisfied"	"1"
+			"prerequisite_actions"
+			{
+				"dark_carnival_ach_earn_1000000_gold_unlock"	"1"
+			}
+			"rewards"
+			{
+				"1"
+				{
+					"reward_class"	"Bauble"
+					"grants"
+					{
+						"grant_permanent_chat_wheel_messages"	"845" // dc_slark_side
+					}
+				}
+			}
+		}
+		"dark_carnival_ach_egg_keeper_double_or_nothing_reward"
+		{
+			"action_id"					"14025"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+			"claimable_if_prerequisites_satisfied"	"1"
+			"prerequisite_actions"
+			{
+				"dark_carnival_ach_egg_keeper_double_or_nothing_unlock"	"1"
+			}
+			"rewards"
+			{
+				"1"
+				{
+					"reward_class"	"Bauble"
+					"grants"
+					{
+						"grant_emoticon"		"451" // cogseethe
+					}
+				}
+			}
+		}
+		"dark_carnival_ach_big_top_brawl_last_standing_reward"
+		{
+			"action_id"					"14026"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+			"claimable_if_prerequisites_satisfied"	"1"
+			"prerequisite_actions"
+			{
+				"dark_carnival_ach_big_top_brawl_last_standing_unlock"	"1"
+			}
+			"rewards"
+			{
+				"1"
+				{
+					"reward_class"	"Bauble"
+					"grants"
+					{
+						"grant_emoticon"		"454" // cog67
+					}
+				}
+			}
+		}
+		"dark_carnival_ach_beat_ascension_5"
+		{
+			"action_id"					"14105"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+		}
+		"dark_carnival_ach_beat_a3_hero_axe"
+		{
+			"action_id"					"14200"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+		}
+		"dark_carnival_ach_beat_a3_hero_crystal_maiden"
+		{
+			"action_id"					"14201"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+		}
+		"dark_carnival_ach_beat_a3_hero_dark_seer"
+		{
+			"action_id"					"14202"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+		}
+		"dark_carnival_ach_beat_a3_hero_gyrocopter"
+		{
+			"action_id"					"14203"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+		}
+		"dark_carnival_ach_beat_a3_hero_hoodwink"
+		{
+			"action_id"					"14204"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+		}
+		"dark_carnival_ach_beat_a3_hero_invoker"
+		{
+			"action_id"					"14205"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+		}
+		"dark_carnival_ach_beat_a3_hero_kez"
+		{
+			"action_id"					"14206"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+		}
+		"dark_carnival_ach_beat_a3_hero_kunkka"
+		{
+			"action_id"					"14207"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+		}
+		"dark_carnival_ach_beat_a3_hero_largo"
+		{
+			"action_id"					"14208"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+		}
+		"dark_carnival_ach_beat_a3_hero_legion_commander"
+		{
+			"action_id"					"14209"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+		}
+		"dark_carnival_ach_beat_a3_hero_lina"
+		{
+			"action_id"					"14210"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+		}
+		"dark_carnival_ach_beat_a3_hero_marci"
+		{
+			"action_id"					"14211"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+		}
+		"dark_carnival_ach_beat_a3_hero_mirana"
+		{
+			"action_id"					"14212"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+		}
+		"dark_carnival_ach_beat_a3_hero_muerta"
+		{
+			"action_id"					"14213"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+		}
+		"dark_carnival_ach_beat_a3_hero_shredder"
+		{
+			"action_id"					"14214"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+		}
+		"dark_carnival_ach_beat_a3_hero_snapfire"
+		{
+			"action_id"					"14215"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+		}
+		"dark_carnival_ach_beat_a3_hero_sniper"
+		{
+			"action_id"					"14216"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+		}
+		"dark_carnival_ach_beat_a3_hero_techies"
+		{
+			"action_id"					"14217"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+		}
+		"dark_carnival_ach_beat_a3_hero_troll_warlord"
+		{
+			"action_id"					"14218"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+		}
+		"dark_carnival_ach_beat_a3_hero_venomancer"
+		{
+			"action_id"					"14219"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+		}
+		"dark_carnival_ach_beat_a3_hero_void_spirit"
+		{
+			"action_id"					"14220"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+		}
+
+		"dark_carnival_ach_play_the_mode_unlock"
+		{
+			"action_id"					"14300"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+		}
+		"dark_carnival_ach_beat_ascension_0_unlock"
+		{
+			"action_id"					"14301"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+		}
+		"dark_carnival_ach_beat_ascension_1_unlock"
+		{
+			"action_id"					"14302"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+		}
+		"dark_carnival_ach_beat_ascension_2_unlock"
+		{
+			"action_id"					"14303"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+		}
+		"dark_carnival_ach_beat_ascension_3_unlock"
+		{
+			"action_id"					"14304"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+		}
+		"dark_carnival_ach_beat_ascension_4_unlock"
+		{
+			"action_id"					"14305"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+		}
+		"dark_carnival_ach_beat_ascension_5_unlock"
+		{
+			"action_id"					"14306"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+		}
+		"dark_carnival_ach_beat_ascension_3_all_heroes_unlock"
+		{
+			"action_id"					"14307"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+		}
+		"dark_carnival_ach_unlock_a_hero_unlock"
+		{
+			"action_id"					"14309"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+		}
+		"dark_carnival_ach_unlock_all_heroes_unlock"
+		{
+			"action_id"					"14310"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+		}
+		"dark_carnival_ach_upgrade_points_1_unlock"
+		{
+			"action_id"					"14311"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+		}
+		"dark_carnival_ach_upgrade_points_40_unlock"
+		{
+			"action_id"					"14312"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+		}
+		"dark_carnival_ach_upgrade_points_80_unlock"
+		{
+			"action_id"					"14313"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+		}
+		"dark_carnival_ach_discover_an_antique_unlock"
+		{
+			"action_id"					"14314"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+		}
+		"dark_carnival_ach_discover_all_antiques_unlock"
+		{
+			"action_id"					"14315"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+		}
+		"dark_carnival_ach_win_with_all_souvenirs_unlock"
+		{
+			"action_id"					"14316"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+		}
+		"dark_carnival_ach_beat_ascension_3_no_lives_unlock"
+		{
+			"action_id"					"14317"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+		}
+		"dark_carnival_ach_million_damage_unlock"
+		{
+			"action_id"					"14318"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+		}
+		"dark_carnival_ach_three_stars_all_rooms_unlock"
+		{
+			"action_id"					"14319"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+		}
+		"dark_carnival_ach_kill_10000_enemies_unlock"
+		{
+			"action_id"					"14320"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+		}
+		"dark_carnival_ach_ability_level_8_unlock"
+		{
+			"action_id"					"14321"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+		}
+		"dark_carnival_ach_all_achievements_unlock"
+		{
+			"action_id"					"14322"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+		}
+		"dark_carnival_ach_heal_1000000_unlock"
+		{
+			"action_id"					"14323"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+		}
+		"dark_carnival_ach_earn_1000000_gold_unlock"
+		{
+			"action_id"					"14324"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+		}
+		"dark_carnival_ach_egg_keeper_double_or_nothing_unlock"
+		{
+			"action_id"					"14325"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+		}
+		"dark_carnival_ach_big_top_brawl_last_standing_unlock"
+		{
+			"action_id"					"14326"
+			"max_grants"				"1"
+			"must_own_event"			"0"
+		}
+
+		"nodes_unlocked_act_2"
+		{
+			"action_id"		"41"
+			"max_grants"	"10000"
+			"friends_leaderboard"	"DarkCarnivalAct2NodesUnlocked"
+			"rewards"
+			{
+				"1 + 1n"
+				{
+					"grants"
+					{
+						"grant_points"	"1000"
+					}
+				}
+			}
+		}
+
+		"map_reward_store_coins_huge"
+		{
+			"action_id"		"113"
+			"max_grants"	"1000"
+			"rewards"
+			{
+				"1 + 1n"
+				{
+					"reward_class"	"StoreCoin"
+					"grants"
+					{
+						"grant_consumable_item_charges"
+						{
+							"item_def"	"36255" // Dark Carnival Store Coin
+							"quantity"	"10"
+						}
+					}
+				}
+			}
+		}
+
+		"map_reward_dark_carnival_act2a_emoticon"
+		{
+			"action_id"		"114"
+			"max_grants"	"5"
+			"rewards"
+			{
+				"1 + 1n"
+				{
+					"reward_class"	"Bauble"
+					"grants"
+					{
+						"grant_action_list"	"emoticon_rewards_act2a"
+					}
+				}
+			}
+		}
+
+		"map_reward_dark_carnival_act2b_emoticon"
+		{
+			"action_id"		"115"
+			"max_grants"	"5"
+			"rewards"
+			{
+				"1 + 1n"
+				{
+					"reward_class"	"Bauble"
+					"grants"
+					{
+						"grant_action_list"	"emoticon_rewards_act2b"
+					}
+				}
+			}
+		}
+
+		"map_reward_loading_screen_lich"
+		{
+			"action_id"		"205"
+			"max_grants"	"1"
+			"rewards"
+			{
+				"1"
+				{
+					"reward_class"	"Bauble"
+					"grants"
+					{
+						"grant_item"	"34434" // Dark Carnival Loading Screen Lich
+						"grant_item"	"37227" // Lina - Story Showcase Decoration
+						"grant_item"	"37221" // Crystal Maiden Grin - Story Showcase Decoration
+						"grant_item"	"37222" // Crystal Maiden Oh - Story Showcase Decoration
+						"grant_permanent_chat_wheel_messages"	"853" // dc_oh_its_not_that_bad
+					}
+				}
+			}
+		}
+		"map_reward_loading_screen_lifestealer"
+		{
+			"action_id"		"206"
+			"max_grants"	"1"
+			"rewards"
+			{
+				"1"
+				{
+					"reward_class"	"Bauble"
+					"grants"
+					{
+						"grant_item"	"34435" // Dark Carnival Loading Screen Lifestealer
+					}
+				}
+			}
+		}
+		"map_reward_loading_screen_pugna"
+		{
+			"action_id"		"207"
+			"max_grants"	"1"
+			"rewards"
+			{
+				"1"
+				{
+					"reward_class"	"Bauble"
+					"grants"
+					{
+						"grant_item"	"34439" // Dark Carnival Loading Screen Pugna
+					}
+				}
+			}
+		}
+		"map_reward_loading_screen_sven"
+		{
+			"action_id"		"208"
+			"max_grants"	"1"
+			"rewards"
+			{
+				"1"
+				{
+					"reward_class"	"Bauble"
+					"grants"
+					{
+						"grant_item"	"34440" // Dark Carnival Loading Screen Sven
+					}
+				}
+			}
+		}
+		"map_reward_loading_screen_tidehunter"
+		{
+			"action_id"		"209"
+			"max_grants"	"1"
+			"rewards"
+			{
+				"1"
+				{
+					"reward_class"	"Bauble"
+					"grants"
+					{
+						"grant_item"	"34441" // Dark Carnival Loading Screen Tidehunter
+						"grant_item"	"37225" // Baby Ezzelweth - Story Showcase Decoration
+						"grant_item"	"37228" // Meepo - Story Showcase Decoration
+					}
+				}
+			}
+		}
+			
+		"map_reward_act2_set_clinkz"
+		{
+			"action_id"					"1016"
+			"rewards"
+			{
+				"1"
+				{
+					"reward_class"	"CompletionSet"
+					"grants"
+					{
+						"grant_item"		"36231" // Clinkz - Dark Carnival
+					}
+				}
+			}
+		}
+		"map_reward_act2_set_antimage"
+		{
+			"action_id"					"1019"
+			"rewards"
+			{
+				"1"
+				{
+					"reward_class"	"CompletionSet"
+					"grants"
+					{
+						"grant_item"		"24949" // AM Carnival ghost
+					}
+				}
+			}
+		}
+
+
+		"emoticon_rewards_act2a_1"
+		{
+			"action_id"		"1600"
+			"rewards"
+			{
+				"1"
+				{
+					"grants"
+					{
+						"grant_emoticon"	"436" // dark_ringmaster
+					}
+				}
+			}
+		}
+		"emoticon_rewards_act2a_2"
+		{
+			"action_id"		"1601"
+			"rewards"
+			{
+				"1"
+				{
+					"grants"
+					{
+						"grant_emoticon"	"437" // quarry
+					}
+				}
+			}
+		}
+		"emoticon_rewards_act2a_3"
+		{
+			"action_id"		"1602"
+			"rewards"
+			{
+				"1"
+				{
+					"grants"
+					{
+						"grant_emoticon"	"438" // big_smile
+					}
+				}
+			}
+		}
+		"emoticon_rewards_act2a_4"
+		{
+			"action_id"		"1603"
+			"rewards"
+			{
+				"1"
+				{
+					"grants"
+					{
+						"grant_emoticon"	"439" // drink_oil
+					}
+				}
+			}
+		}
+		"emoticon_rewards_act2a_5"
+		{
+			"action_id"		"1604"
+			"rewards"
+			{
+				"1"
+				{
+					"grants"
+					{
+						"grant_emoticon"	"440" // skull
+					}
+				}
+			}
+		}
+		"emoticon_rewards_act2b_1"
+		{
+			"action_id"		"1605"
+			"rewards"
+			{
+				"1"
+				{
+					"grants"
+					{
+						"grant_emoticon"	"441" // calavera
+					}
+				}
+			}
+		}
+		"emoticon_rewards_act2b_2"
+		{
+			"action_id"		"1606"
+			"rewards"
+			{
+				"1"
+				{
+					"grants"
+					{
+						"grant_emoticon"	"442" // flower
+					}
+				}
+			}
+		}
+		"emoticon_rewards_act2b_3"
+		{
+			"action_id"		"1607"
+			"rewards"
+			{
+				"1"
+				{
+					"grants"
+					{
+						"grant_emoticon"	"443" // winkwonk
+					}
+				}
+			}
+		}
+		"emoticon_rewards_act2b_4"
+		{
+			"action_id"		"1608"
+			"rewards"
+			{
+				"1"
+				{
+					"grants"
+					{
+						"grant_emoticon"	"444" // concern
+					}
+				}
+			}
+		}
+		"emoticon_rewards_act2b_5"
+		{
+			"action_id"		"1609"
+			"rewards"
+			{
+				"1"
+				{
+					"grants"
+					{
+						"grant_emoticon"	"445" // hohohaha
+					}
+				}
+			}
+		}
+
+		"spray_act2_1"
+		{
+			"action_id"		"1700"
+			"rewards"
+			{
+				"1"
+				{
+					"reward_class"	"Bauble"
+					"grants"
+					{
+						"grant_chat_wheel_messages"	"833" // dc_lc_hoodwink
+					}
+				}
+			}
+		}
+		"spray_act2_2"
+		{
+			"action_id"		"1701"
+			"rewards"
+			{
+				"1"
+				{
+					"reward_class"	"Bauble"
+					"grants"
+					{
+						"grant_chat_wheel_messages"	"834" // dc_lc_cm
+					}
+				}
+			}
+		}
+		"spray_act2_3"
+		{
+			"action_id"		"1702"
+			"rewards"
+			{
+				"1"
+				{
+					"reward_class"	"Bauble"
+					"grants"
+					{
+						"grant_chat_wheel_messages"	"835" // dc_grindlplit
+					}
+				}
+			}
+		}
+		"spray_act2_4"
+		{
+			"action_id"		"1703"
+			"rewards"
+			{
+				"1"
+				{
+					"reward_class"	"Bauble"
+					"grants"
+					{
+						"grant_chat_wheel_messages"	"836" // dc_hoodwink_side
+					}
+				}
+			}
+		}
+		"spray_act2_5"
+		{
+			"action_id"		"1704"
+			"rewards"
+			{
+				"1"
+				{
+					"reward_class"	"Bauble"
+					"grants"
+					{
+						"grant_chat_wheel_messages"	"837" // dc_kotl_orb
+					}
+				}
+			}
+		}
+		"spray_act2_6"
+		{
+			"action_id"		"1705"
+			"rewards"
+			{
+				"1"
+				{
+					"reward_class"	"Bauble"
+					"grants"
+					{
+						"grant_chat_wheel_messages"	"838" // dc_bex_and_bog
+					}
+				}
+			}
+		}
+		"spray_act2_7"
+		{
+			"action_id"		"1706"
+			"rewards"
+			{
+				"1"
+				{
+					"reward_class"	"Bauble"
+					"grants"
+					{
+						"grant_chat_wheel_messages"	"839" // dc_bog
+					}
+				}
+			}
+		}
+		"spray_act2_8"
+		{
+			"action_id"		"1707"
+			"rewards"
+			{
+				"1"
+				{
+					"reward_class"	"Bauble"
+					"grants"
+					{
+						"grant_chat_wheel_messages"	"840" // dc_clockwerk
+					}
+				}
+			}
+		}
+		"spray_act2_9"
+		{
+			"action_id"		"1708"
+			"rewards"
+			{
+				"1"
+				{
+					"reward_class"	"Bauble"
+					"grants"
+					{
+						"grant_chat_wheel_messages"	"841" // dc_boot
+					}
+				}
+			}
+		}
+		"voiceline_act2_1"
+		{
+			"action_id"		"1709"
+			"rewards"
+			{
+				"1"
+				{
+					"reward_class"	"Bauble"
+					"grants"
+					{
+						"grant_permanent_chat_wheel_messages"	"854" // dc_ran_out_of_steam
+						"grant_action_list"	"emoticon_rewards_act2a"
+					}
+				}
+			}
+		}
+		"voiceline_act2_2"
+		{
+			"action_id"		"1710"
+			"max_grants"	"1"
+			"rewards"
+			{
+				"1"
+				{
+					"reward_class"	"Treasure"
+					"grants"
+					{
+						"grant_item"	"31200" // Dark Carnival Treasure 1
+						"grant_permanent_chat_wheel_messages"	"856" // dc_look_who_showed_up
+					}
+				}
+			}
+		}
+		"voiceline_act2_3"
+		{
+			"action_id"		"1711"
+			"max_grants"	"1"
+			"rewards"
+			{
+				"1"
+				{
+					"reward_class"	"StoreCoin"
+					"grants"
+					{
+						"grant_consumable_item_charges"
+						{
+							"item_def"	"36255" // Dark Carnival Store Coin
+							"quantity"	"10"
+						}
+						"grant_permanent_chat_wheel_messages"	"857" // dc_by_the_gods
+					}
+				}
+			}
+		}
+		"map_reward_book_complete"
+		{
+			"action_id"		"1720"
+			"max_grants"	"1"
+			"rewards"
+			{
+				"1"
+				{
+					"reward_class"	"Treasure"
+					"grants"
+					{
+						"grant_item" "31200" // Dark Carnival Treasure 1
+						"grant_item"	"37240" // Warlock - Story Showcase Decoration
+						"grant_overworld_tokens"
+						{
+							"overworld_id"		"12"
+							"tokens"
+							{
+								"20"	"1" // Book Token
+							}
+						}
+					}
+				}
+			}
+		}
+			
+		"map_reward_candle_complete"
+		{
+			"action_id"		"1721"
+			"max_grants"	"1"
+			"rewards"
+			{
+				"1"
+				{
+					"reward_class"	"CompletionSet"
+					"grants"
+					{
+						"grant_item"		"36108" // Windranger - Dark Carnival
+						"grant_item"	"37223" // Ezalor Wonder - Story Showcase Decoration
+						"grant_overworld_tokens"
+						{
+							"overworld_id"		"12"
+							"tokens"
+							{
+								"19"	"1" // Candle Token
+							}
+						}
+					}
+				}
+			}
+		}
+		"map_reward_door_complete"
+		{
+			"action_id"		"1722"
+			"max_grants"	"1"
+			"rewards"
+			{
+				"1"
+				{
+					"reward_class"	"Treasure"
+					"grants"
+					{
+						"grant_item" "31200" // Dark Carnival Treasure 1
+						"grant_overworld_tokens"
+						{
+							"overworld_id"		"12"
+							"tokens"
+							{
+								"21"	"1" // Door Token
+							}
+						}
+					}
+				}
+			}
+		}
+		"map_reward_vessel_complete"
+		{
+			"action_id"		"1723"
+			"max_grants"	"1"
+			"rewards"
+			{
+				"1"
+				{
+					"reward_class"	"CompletionSet"
+					"grants"
+					{
+						"grant_item"		"34507" // Gyrocopter Dark Carnival Bundle
+						"grant_overworld_tokens"
+						{
+							"overworld_id"		"12"
+							"tokens"
+							{
+								"22"	"1" // Vessel Token
+							}
+						}
+						"grant_permanent_chat_wheel_messages"	"855" // dc_ooh_ho_ho_ho
+					}
+				}
+			}
+		}
+
+		"fortune_teller_unlock_act_2"
+		{
+			"action_id"					"1504"
+			"max_grants"					"4"
+			"rewards"
+			{
+				"1"
+				{
+					"grants"
+					{
+						"grant_action_custom"
+						{
+							"action"		"seeing_stone_currency_grant"
+							"count"			"1"
+						}
+					}
+				}
+			}
+		}
+
+		"fortune_teller_reward_tarot_card_empress"
+		{
+			"action_id"		"2528"
+			"max_grants"	"1"
+			"rewards"
+			{
+				"1"
+				{
+					"grants"
+					{
+						"grant_item"		"37163" // The Empress - Tarot Showcase Decoration
+					}
+				}
+			}
+		}
+
+		"fortune_teller_reward_tarot_card_hierophant"
+		{
+			"action_id"		"2529"
+			"max_grants"	"1"
+			"rewards"
+			{
+				"1"
+				{
+					"grants"
+					{
+						"grant_item"		"37164" // The Hierophant - Tarot Showcase Decoration
+					}
+				}
+			}
+		}
+
+		"fortune_teller_reward_tarot_card_chariot"
+		{
+			"action_id"		"2530"
+			"max_grants"	"1"
+			"rewards"
+			{
+				"1"
+				{
+					"grants"
+					{
+						"grant_item"		"37165" // The Chariot - Tarot Showcase Decoration
+					}
+				}
+			}
+		}
+
+		"fortune_teller_reward_tarot_card_justice"
+		{
+			"action_id"		"2531"
+			"max_grants"	"1"
+			"rewards"
+			{
+				"1"
+				{
+					"grants"
+					{
+						"grant_item"		"37166" // Justice - Tarot Showcase Decoration
+					}
+				}
+			}
+		}
+
+		"fortune_teller_reward_tarot_card_hanged_man"
+		{
+			"action_id"		"2532"
+			"max_grants"	"1"
+			"rewards"
+			{
+				"1"
+				{
+					"grants"
+					{
+						"grant_item"		"37167" // The Hanged Man - Tarot Showcase Decoration
+					}
+				}
+			}
+		}
+
+		"fortune_teller_reward_tarot_card_temperance"
+		{
+			"action_id"		"2533"
+			"max_grants"	"1"
+			"rewards"
+			{
+				"1"
+				{
+					"grants"
+					{
+						"grant_item"		"37168" // Temperance - Tarot Showcase Decoration
+					}
+				}
+			}
+		}
+
+		"fortune_teller_reward_tarot_card_tower"
+		{
+			"action_id"		"2534"
+			"max_grants"	"1"
+			"rewards"
+			{
+				"1"
+				{
+					"grants"
+					{
+						"grant_item"		"37169" // The Tower - Tarot Showcase Decoration
+					}
+				}
+			}
+		}
+
+		"fortune_teller_reward_tarot_card_moon"
+		{
+			"action_id"		"2535"
+			"max_grants"	"1"
+			"rewards"
+			{
+				"1"
+				{
+					"grants"
+					{
+						"grant_item"		"37170" // The Moon - Tarot Showcase Decoration
+					}
+				}
+			}
+		}
+
+		"fortune_teller_reward_tarot_card_sun"
+		{
+			"action_id"		"2536"
+			"max_grants"	"1"
+			"rewards"
+			{
+				"1"
+				{
+					"grants"
+					{
+						"grant_item"		"37171" // The Sun - Tarot Showcase Decoration
+					}
+				}
+			}
+		}
+
+		"fortune_teller_reward_tarot_card_judgement"
+		{
+			"action_id"		"2537"
+			"max_grants"	"1"
+			"rewards"
+			{
+				"1"
+				{
+					"grants"
+					{
+						"grant_item"		"37172" // Judgement - Tarot Showcase Decoration
+					}
+				}
+			}
+		}
+
+		"fortune_teller_reward_tarot_card_world"
+		{
+			"action_id"		"2538"
+			"max_grants"	"1"
+			"rewards"
+			{
+				"1"
+				{
+					"grants"
+					{
+						"grant_item"		"37173" // The World - Tarot Showcase Decoration
+					}
+				}
+			}
+		}
+
+		"fortune_teller_reward_candyworks_reroll"
+		{
+			"action_id"		"2539"
+			"max_grants"	"999999"
+			"rewards"
+			{
+				"1 + 1n"
+				{
+					"grants"
+					{
+						"grant_candy_shop_reroll_charges"
+						{
+							"charges"			"1"
+							"ignore_maximum"	"1"
+						}
+					}
+				}
+			}
+		}
+
+		"fortune_teller_reward_blessings_currency_small"
+		{
+			"action_id"		"2540"
+			"max_grants"	"999999"
+			"rewards"
+			{
+				"1 + 1n"
+				{
+					"grants"
+					{
+						"grant_action_custom"
+						{
+							"action"		"event_mode_currency_grant"
+							"count"			"75"
+						}
+					}
+				}
+			}
+		}
+
+		"fortune_teller_reward_blessings_currency_large"
+		{
+			"action_id"		"2541"
+			"max_grants"	"999999"
+			"rewards"
+			{
+				"1 + 1n"
+				{
+					"grants"
+					{
+						"grant_action_custom"
+						{
+							"action"		"event_mode_currency_grant"
+							"count"			"150"
+						}
+					}
+				}
+			}
+		}
+
+		"fortune_teller_reward_act2_story_1"
+		{
+			"action_id"		"2543"
+			"max_grants"	"1"
+			"rewards"
+			{
+				"1"
+				{
+					"reward_class"	"Bauble"
+					"grants"
+					{
+						"grant_chat_wheel_messages"	"842" // dc_tinker
+					}
+				}
+			}
+		}
+
+		"fortune_teller_reward_act2_story_2"
+		{
+			"action_id"		"2544"
+			"max_grants"	"1"
+			"rewards"
+			{
+				"1"
+				{
+					"reward_class"	"Bauble"
+					"grants"
+					{
+						"grant_emoticon"		"446" // dark_carnival_hide_the_pain
+					}
+				}
+			}
+		}
+
+		"fortune_teller_reward_act2_story_3"
+		{
+			"action_id"		"2545"
+			"max_grants"	"1"
+			"rewards"
+			{
+				"1"
+				{
+					"reward_class"	"Cosmetic"
+					"grants"
+					{
+						"grant_item"		"37196" // Tinker - Dark Carnival - Weapon
+					}
+				}
+			}
+		}
+
+		"fortune_teller_reward_act2_story_4"
+		{
+			"action_id"		"2546"
+			"max_grants"	"1"
+			"rewards"
+			{
+				"1"
+				{
+					"reward_class"	"Cosmetic"
+					"grants"
+					{
+						"grant_item"		"37195" // Tinker - Dark Carnival - Offhand
+					}
+				}
+			}
+		}
+
+		"fortune_teller_reward_act2_story_5"
+		{
+			"action_id"		"2547"
+			"max_grants"	"1"
+			"rewards"
+			{
+				"1"
+				{
+					"reward_class"	"Cosmetic"
+					"grants"
+					{
+						"grant_item"		"37197" // Tinker - Dark Carnival - Back
+					}
+				}
+			}
+		}
+
+		"fortune_teller_reward_act2_story_6"
+		{
+			"action_id"		"2548"
+			"max_grants"	"1"
+			"rewards"
+			{
+				"1"
+				{
+					"reward_class"	"Cosmetic"
+					"grants"
+					{
+						"grant_item"		"37199" // Tinker - Dark Carnival - Head
+					}
+				}
+			}
+		}
+
+		"fortune_teller_reward_act2_story_7"
+		{
+			"action_id"		"2549"
+			"max_grants"	"1"
+			"rewards"
+			{
+				"1"
+				{
+					"reward_class"	"Cosmetic"
+					"grants"
+					{
+						"grant_item"		"37198" // Tinker - Dark Carnival - Shoulder
+					}
+				}
+			}
+		}
+
+		"fortune_teller_reward_act2_story_8"
+		{
+			"action_id"		"2542"
+			"max_grants"	"1"
+			"rewards"
+			{
+				"1"
+				{
+					"reward_class"	"Treasure"
+					"grants"
+					{
+						"grant_item"		"31200" // Dark Carnival Treasure 1
+						"grant_item"	"37238" // Tinker Oldest - Story Showcase Decoration
+						"grant_item"	"37236" // Tinker Dumb - Story Showcase Decoration
+						"grant_item"	"37235" // Tinker Butterfly Device - Story Showcase Decoration
+						"grant_item"	"37237" // Tinker Prime - Story Showcase Decoration
+					}
+				}
+			}
+		}
+
+		"fortune_teller_reward_node_unlock_act_2"
+		{
+			"action_id"		"2550"
+			"max_grants"	"999999"
+
+			"rewards"
+			{
+				"1 + 1n"
+				{
+					"grants"
+					{
+						"grant_overworld_tokens"
+						{
+							"overworld_id"		"12"
+							"tokens"
+							{
+								"16"	"1" // 1 Node Unlock
+							}
+						}
+					}
+				}
+			}
+		}
+
+		"tutorial_starting_token_act_2"
+		{
+			"action_id"					"2014"
+			"max_grants"				"1"
+			"always_claimable"			"1"
+
+			"rewards"
+			{
+				"1"
+				{
+					"reward_class"	"Token"
+					"grants"
+					{
+						"grant_overworld_tokens"
+						{
+							"suppress_reward_popup"		"1"
+							"overworld_id"		"12" // act 2 dark carnival
+							"tokens"
+							{
+								"15"		"1"		//15 Fortune Teller Unlock Token
+							}
+						}
+					}
+				}
+			}
+		}
+			
+
+		"event_mode_currency_grant"
+		{
+			"action_id"		"9000"
+			"max_grants"	"9999999"
+		}
+
+		"event_mode_currency_spend"
+		{
+			"action_id"		"9001"
+			"max_grants"	"9999999"
+		}
+
+		"seeing_stone_currency_grant"
+		{
+			"action_id"		"9002"
+			"max_grants"	"9999999"
+		}
+
+		"seeing_stone_currency_spend"
+		{
+			"action_id"		"9003"
+			"max_grants"	"9999999"
+		}
+
+		"fortune_teller_ticket_match_act_2"
+		{
+			"action_id"		"9004"
+			"max_grants"	"9999999"
+			"rewards"
+			{
+				"1 + 1n"
+				{
+					"grants"
+					{
+						"grant_periodic_action"
+						{
+							"action"			"seeing_stone_currency_grant"
+							"count"				"1"
+							"periodic_resource"	"dark_carnival_2026_daily_fortune_teller_ticket"
+						}
+					}
 				}
 			}
 		}

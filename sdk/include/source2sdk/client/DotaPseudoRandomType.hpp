@@ -13,7 +13,7 @@ namespace source2sdk
 {
     namespace client
     {
-        // Enumerator count: 93
+        // Enumerator count: 100
         // Alignment: 4
         // Size: 0x_
         enum class DotaPseudoRandomType : std::uint32_t
@@ -111,6 +111,13 @@ namespace source2sdk
             DOTA_PSEUDO_RANDOM_CUSTOM_GAME_7 = 0x5a,
             DOTA_PSEUDO_RANDOM_CUSTOM_GAME_8 = 0x5b,
             DOTA_PSEUDO_RANDOM_CUSTOM_GAME_9 = 0x5c,
+            DOTA_PSEUDO_RANDOM_CUSTOM_GAME_10 = 0x5d,
+            DOTA_PSEUDO_RANDOM_CUSTOM_GAME_11 = 0x5e,
+            DOTA_PSEUDO_RANDOM_CUSTOM_GAME_12 = 0x5f,
+            DOTA_PSEUDO_RANDOM_CUSTOM_GAME_13 = 0x60,
+            DOTA_PSEUDO_RANDOM_CUSTOM_GAME_14 = 0x61,
+            DOTA_PSEUDO_RANDOM_CUSTOM_GAME_15 = 0x62,
+            DOTA_PSEUDO_RANDOM_CUSTOM_GAME_16 = 0x63,
         };
     };
 };

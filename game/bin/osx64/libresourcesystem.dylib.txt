@@ -33,6 +33,7 @@
 21IVConCommDataReceived
 22CSchemaInstallCallback
 22CStreamingResourceData
+22IAddonListChangeNotify
 23CKV3ResourceBlockHelper
 23CKV3ResourceTypeManagerILy418564367478EE
 23CKV3ResourceTypeManagerILy500152235126EE
@@ -42,6 +43,7 @@
 23CResourceSystemProfiler
 23IRD_ResourceExtrefUtils
 23IResourceSystemProfiler
+24CAddonListChangeListener
 24CTestResourceTypeManager
 25CAsyncResourceDataRequest
 25CConCommandMemberAccessorI23CResourceSystemProfilerE
@@ -95,8 +97,8 @@ AABB_t
 APPSYSTEM: In ConnectInterfaces(), s_nRegistrationCount is %d
 ARARARARAp
 ARARBRBRARAp8p
-AUASCRAp
-AUBZAUAp
+AUASBRAp
+AUBZAUASAp
 AVSH9w
 AWAVATS
 AWAVATS@8w0}8I
@@ -114,6 +116,7 @@ AWAVAUATSPA
 AWAVAUATSPD
 AWAVAUATSPE
 AWAVAUATSPH
+AWAVAUATSPHc
 AWAVAUATSPI
 AWAVAUATSPL
 AWAVAUATSPLc
@@ -184,6 +187,7 @@ CTSQueue corruption
 CTSQueue: Misaligned queue
 CTSQueue::Node_t *CTSQueue<CResourceManifest *, false>::Push(CTSQueue::Node_t *) [T = CResourceManifest *, bTestOptimizer = false
 CTSQueue::Node_t *CTSQueue<const ResourceBindingBase_t *, false>::Push(CTSQueue::Node_t *) [T = const ResourceBindingBase_t *, bTestOptimizer = false
+CUtlDict::IndexType_t CUtlDict<CResourceSystem::ResourceDigestEntry_t>::Insert(const char *) [T = CResourceSystem::ResourceDigestEntry_t, L = CDefFastCaselessStringLess
 CUtlHashtable
 CUtlLeanVectorImpl::IndexType_t CUtlLeanVectorImpl<CUtlLeanVectorBase<CUtlHashMap<unsigned long long, int>::HashBucket_t>, CUtlHashMap<unsigned long long, int>::HashBucket_t>::AddMultipleToTail(CUtlLeanVectorImpl::IndexIntType_t) [B = CUtlLeanVectorBase<CUtlHashMap<unsigned long long, int>::HashBucket_t>, T = CUtlHashMap<unsigned long long, int>::HashBucket_t, I = int
 CUtlLinkedList overflow! (exhausted index range
@@ -213,6 +217,7 @@ DISABLED
 Deleting empty loading resource
 DemoUpconverterVersion001
 Double-save to Member '%s
+E F94 ttB
 ENABLED
 ERROR: %s resource %016llX is the wrong resource type
 ERROR: %s resource %016llX requested but not resident. (Missing from from a manifest
@@ -327,6 +332,8 @@ Failed loading resource "%s" (%s
 Failed to apply FLC data to resource '%s': %s
 Failed to find or register resource "%s" for external reference: referring resource is %s
 Failed to load resource "%s" and ExitOnResourceLoadFailure was set and it's not in badresources_whitelist.txt
+Failed to read resource digest: %s (err: %s
+Failed to save resource digest %s (err: %s
 Failed to save unsupported class
 Feedback
 FileSystem
@@ -337,6 +344,7 @@ FontManager_001
 ForceSynchronizationAndBlockUntilManifestLoaded
 Forcing all resource loads to fail: "%s
 Forgot to remove resource type manager for type %s
+Found existing value when inserting into dict - replacing existing value with new value. If this is intended behavior, use InsertOrReplace. If leaving existing values alone is intended, use InsertIfNotFound
 FourQuaternions
 FourVectors
 FunctionInfo_t
@@ -357,6 +365,7 @@ GetResourceManifests
 GetResourceStatus( resourceName ) == RESOURCE_STATUS_RESIDENT
 Gradient
 H91tZH
+H;D$hL
 H;Qp}IL
 HLc{HA
 HPHcPHH
@@ -460,6 +469,7 @@ Lc0t)E
 Leaked reference to ERROR resource for type %s
 Leaked resource: Refcount %s for %s%s resource "%s" (%016llX).  This may result in a crash
 List loaded resources matching a substring
+Loaded %d resource digests for %s in %.3f seconds
 LocalServerClientAccess001
 Localize_001
 Log time spent in Allocate for all resource types
@@ -518,6 +528,7 @@ NetworkServerService_001
 NetworkService_001
 NetworkSystemVersion001
 No DATA block for resource
+No resource digest found for '%s
 NoiseOscillatorDef_t
 NoiseStreamDef_t
 NoiseStreamModifier_t
@@ -526,8 +537,8 @@ NoiseStreamType_t
 O)*P8=7
 Only wrote %d (of %d) values when saving map
 P@@PP
-P@Mc~8M
-PP                                            @@@P@P0000@P@P0000@P
+PHMc~8M
+PP                                            @P@P0000@P@P0000@P
 PP@0@P
 PP`p@0
 PackedAABB_t
@@ -547,6 +558,7 @@ Plat_NonFatalErrorFunc
 Plat_NotifyOSAppIsNotHung
 Plat_RelativeTicks
 Plat_TickDiffMilliSecF
+Plat_TickDiffSecF
 Plat_USTime
 Pointers cannot be used as numeric values
 PostProcessingSystem_001
@@ -577,6 +589,7 @@ Reentrant call to CResourceSystem::FrameUpdate
 RegisterConCommand: Unknown error registering con command "%s
 RegisterConVar: Unknown error registering convar "%s
 Release
+Removed %d orphaned resource digests
 RenderDevice003
 RenderDeviceMgr001
 RenderHardwareConfig002
@@ -594,16 +607,18 @@ ResourceHandleUtils001
 ResourceId_t
 ResourceManifestRegistry001
 ResourceSystem
+ResourceSystem/EnableResourceDigests
 ResourceSystem/ExitOnResourceLoadFailure
 ResourceSystem/SpewBlockingLoads
 ResourceSystem013
 ResourceSystemWaitingForFutureWork
-SASASASASASASASB
+SASASASASASASASBRAp
 SAWAWAp
 SNSt3__11
 STATUS_ABORTED: Request canceled
 STATUS_PENDING: Request still pending
 STATUS_UNDEFINED: Internal filesystem error
+Saved %d resource digests in %.3f seconds
 SceneSystem_002
 SceneUtils_001
 SchemaSystem_001
@@ -613,6 +628,7 @@ SerializedEntitiesVersion001
 SeriousWarning
 ServerToolsInfo_001
 Simplex
+Skipping saving resource digest because search path changed
 Sleeping
 SmartPropsSystem_001
 SoundOpSystem001
@@ -642,7 +658,6 @@ System/Library/Frameworks/Foundation.framework/Versions/C/Foundation
 T$(HcD
 TestScriptMgr001
 TextLayout_001
-ThreadGetCurrentId
 ThreadGetCurrentProcessId
 ThreadNanoSleep
 ThreadSleep
@@ -656,10 +671,11 @@ Tried to install a placeholder resource manager for an existing resource type "%
 Tried to install two resource managers for the same resource type "%lld
 Tried to load resource reference '%s' from a value without a resource reference specific type
 Tried to release UGC that hasn't been referenced: %lld
-UBWBRA`gAVA\AXASASASASASBSAp
+UBXBRA`mAVA\AXASASASASASAp
 UINT16
 UINT32
 UNKNOWN VALUE
+Unable to ensure resource digest up to date outside of content builder or tools mode
 UnregisterNamedManifest called, but we are not shutting down
 Unsupported KV3 basic type '%s' (%d
 Unsupported version %d for resource '%s' (Expected %d
@@ -704,6 +720,7 @@ V_StringToBool
 V_StringToFloat64
 V_StringToInt32
 V_StringToInt64
+V_StringToUint32
 V_UInt64ToString_Unsafe
 V_UnqualifiedFileName
 V_atoi
@@ -733,6 +750,7 @@ WorldRendererMgr001
 Worley
 XB`0B\AWARA`bAp
 X[A\A]A^A
+Z13SaveKV3ToFileRK7KV3ID_tS1_PK10KeyValues3P10CUtlStringPKcS8_j
 Z14V_stristr_fastPKcS0
 Z17LoggingSystem_Logi17LoggingSeverity_t5ColorPKcz
 Z17LoggingSystem_Logi17LoggingSeverity_tPK17LoggingMetaData_t5ColorPKcz
@@ -775,6 +793,8 @@ ZN13CBufferString12SetExtensionEPKcb
 ZN13CBufferString13AppendFormatVEPKcP13__va_list_tag
 ZN13CBufferString13FixupPathNameEc
 ZN13CBufferString14StripExtensionEb
+ZN13CBufferString15ComposeFileNameEPKcS1_c
+ZN13CBufferString18StripTrailingSlashEv
 ZN13CBufferString5PurgeEi
 ZN13CBufferString6InsertEiPKcib
 ZN13CBufferString8MoveFromERS
@@ -841,6 +861,7 @@ anonymous
 array: %u elements
 badresources_whitelist.txt
 biased 0.001 100
+binary
 binary blob: %u bytes
 binary_blob
 blockpooloffset_t CUtlMemoryBlockAllocator<char>::Alloc(uint) [T = char, Alloc_t = CMemAllocAllocator
@@ -862,7 +883,6 @@ cxa_pure_virtual
 cxa_throw
 double
 dyld_stub_binder
-eA`(Fp
 econitemvrr
 empty member name
 enable_profiling
@@ -883,6 +903,7 @@ generic
 generic_data_type
 gxx_personality_v0
 h[A\A]A^A
+iA`(Fp
 include
 int CUtlMemoryBlockAllocator<UtlLinkedListElem_t<CLoadingResource *, unsigned short>>::AddPage(uint) [T = UtlLinkedListElem_t<CLoadingResource *, unsigned short>, Alloc_t = CMemAllocAllocator
 int CUtlMemoryBlockAllocator<UtlLinkedListElem_t<CStreamingResourceData *, unsigned short>>::AddPage(uint) [T = UtlLinkedListElem_t<CStreamingResourceData *, unsigned short>, Alloc_t = CMemAllocAllocator
@@ -892,7 +913,7 @@ int CUtlSortVector<const ResourceBindingBase_t *>::Find(const TKey &) const [T =
 int CUtlSortVector<const ResourceBindingBase_t *>::Insert(const T &) [T = const ResourceBindingBase_t *, LessFunc = CUtlSortVectorDefaultLess<const ResourceBindingBase_t *>, BaseVector = CUtlVector<const ResourceBindingBase_t
 invalid
 item->m_cookie == BindingAllocator_t::ITEM_COOKIE_ALLOC
-itemdefs
+itemdefsV
 la_symbol_ptr
 libresourcesystem.dylib
 loader_path
@@ -975,12 +996,15 @@ pointer
 pthis->HandleUtils_Deref( ch )->m_ResourceId == key
 pthis->StaticDeref( ch, true ) == nullptr
 public/tier0/tslist.h
+public/tier0/utldict.h
 public/tier0/utlsortvector.h
 qpH;rp}	I
 radr://5614542
 raise
+readonly_resource_digest.vrd
 refcount % 4d
 removed
+resource
 resource_leaks
 resource_leaks %s
 resource_leaks <resource_name>: Show resource leaks for the named resource
@@ -1044,7 +1068,9 @@ t#ffffff
 t$fff
 t%fffff
 t'ffff
+t(fff
 t-Lc(M
+t-ffff
 t/fff
 t7H97u
 table: %u members
@@ -1059,6 +1085,7 @@ usr/lib/libiconv.2.dylib
 vXA9v },L
 vanmgrphvcd
 vcompmatvgcxdatavsmart
+version
 virtual ResourceHandle_t CResourceSystem::BlockingLoadResourceByNameIntoJustInTimeManifest(const CResourceName &, const char
 virtual ResourceHandle_t CResourceSystem::FindOrRegisterResourceByName_Internal(const CResourceName &, bool
 virtual void CResourceSystem::InstallTestFilesystem(IResourceCompileFileSystemInterface

@@ -21,6 +21,15 @@
 				<DOTAScenePanel id="DarkCarnivalDashboard1" class="DarkCarnivalDashboard" onload="RunPageAnimation( &apos;DarkCarnivalDashboard1&apos; );" map="maps/events/dark_carnival/dark_carnival_dashboard" hittest="true" squarePixels="true" particleonly="false" renderdeferred="true" deferredalpha="false" camera="versus_camera" light="dashboard_light" antialias="true" pin-fov="vertical" rotateonmousemove="true" yawmin="0" yawmax="0" pitchmin="0" pitchmax="0" />
 			</Panel>
 		</Panel>
+		<Panel class="ActContainer Act2">
+			<Panel class="BackgroundContainer">
+				<Panel class="BackgroundImage" />
+			</Panel>
+			<Panel class="BackgroundSceneContainer">
+				<Panel class="BackgroundOcclude" />
+				<DOTAScenePanel id="DarkCarnivalDashboard2" class="DarkCarnivalDashboard" onload="RunPageAnimation( &apos;DarkCarnivalDashboard2&apos; );" map="maps/events/dark_carnival/dark_carnival_dashboard_act2" hittest="true" squarePixels="true" particleonly="false" renderdeferred="true" deferredalpha="false" camera="versus_camera" light="dashboard_light" antialias="true" pin-fov="vertical" rotateonmousemove="true" yawmin="0" yawmax="0" pitchmin="0" pitchmax="0" />
+			</Panel>
+		</Panel>
 		<Panel class="BackgroundSceneContainer">
 			<Panel class="DarkCarnivalDashboardHeroMiddle" onmouseover="OnHeroSceneFocus(&apos;oracle&apos;)" onmouseout="HeroLightReset(&apos;oracle&apos;);CancelPendingHeroGesture(&apos;oracle&apos;)" onactivate="OnHeroSceneActivated(&apos;oracle&apos;)" />
 			<Panel class="DarkCarnivalDashboardHeroRight" onmouseover="OnHeroSceneFocus(&apos;bristleback&apos;)" onmouseout="HeroLightReset(&apos;bristleback&apos;); CancelPendingHeroGesture(&apos;bristleback&apos;)" onactivate="OnHeroSceneActivated(&apos;bristleback&apos;)" />
@@ -31,15 +40,24 @@
 		<Panel class="ActUIContainer" hittest="false">
 			<DOTADarkCarnivalReward class="FirstClaimReward RewardTypeIcon Large" reward-type="k_eDarkCarnivalRewardVisual_Chest" />
 			<Panel class="MainContainer">
+				<Image class="BottomGears" src="s2r://panorama/images/events/dark_carnival/dashboard/bottom_gears_png.vtex" scaling="stretch-to-fit-preserve-aspect" />
 				<Label class="EventIntroduction DisplaySmall" text="#DOTA_DarkCarnival_FrontPage_SmallEventDescription" />
 				<Panel class="MainContents">
-					<Image class="BottomGears" src="s2r://panorama/images/events/dark_carnival/dashboard/bottom_gears_png.vtex" scaling="stretch-to-fit-preserve-aspect" />
 					<Image class="EventProgressBackground" src="s2r://panorama/images/events/dark_carnival/dashboard/dashboard_ui_wood_background_png.vtex" scaling="stretch-to-fit-preserve-aspect" />
-					<Panel class="FirstTimeContainer">
+					<Panel class="FirstTimeContainer Act1Intro">
 						<Label class="EventIntroductionFirstTime DisplaySmall" text="#DOTA_DarkCarnival_Splash_EventDescriptionShort" />
 						<Panel class="GetStartedContainer">
 							<Label class="FirstRewardClaimDescription" text="#DOTA_DarkCarnival_FrontPage_FirstTime_Claim" />
 							<DOTADarkCarnivalButton id="GetStartedButton" class="Wide" text="#DOTA_DarkCarnival_FrontPage_FirstTime_GetStarted" onactivate="DOTAShowDarkCarnivalOverworldPage( 11 );" />
+						</Panel>
+					</Panel>
+					<Panel class="FirstTimeContainer Act2Intro">
+						<Label class="EventIntroductionFirstTime DisplaySmall" text="#DOTA_DarkCarnival_Act2_EventDescriptionIntro" />
+						<Panel class="GetStartedContainer">
+							<Image class="FirstTimePVEIcon" src="s2r://panorama/images/events/dark_carnival/overworld/encounter_pve_png.vtex" scaling="stretch-to-fit-preserve-aspect" />
+							<Label class="FirstRewardClaimDescription" text="#DOTA_DarkCarnival_FrontPage_FirstTime_Claim" />
+							<DOTAParticleScenePanel class="FirstTimeButtonFX" hittest="false" particleName="particles/ui/ui_godrays_soft_glow.vpcf" renderdeferred="true" particleonly="false" startActive="true" cameraOrigin="0 0 120" lookAt="0 0 0" fov="60" squarePixels="true" />
+							<DOTADarkCarnivalButton id="GetStartedButton" class="Wide" text="#DOTA_DarkCarnival_FrontPage_FirstTime_GetStarted" onactivate="DOTAShowDarkCarnivalOverworldPage( 12 );" />
 						</Panel>
 					</Panel>
 					<Panel class="NoData">
@@ -47,87 +65,113 @@
 						<Panel class="Spinner" />
 					</Panel>
 					<Panel class="EventProgressContainer">
-						<Panel class="EventProgressWidget">
-							<DOTADarkCarnivalCompletionProgress id="CompletionProgress" />
-						</Panel>
-						<Panel id="NextRewardContainer" class="Widget NextRewardWidget">
-							<Panel class="WidgetBackground" />
-							<Panel class="DarkCarnivalProgressAvailableBadge">
-								<Panel class="DarkCarnivalProgressAvailableGlow" />
-								<Panel class="DarkCarnivalProgressAvailableBackground" />
-								<Panel class="DarkCarnivalProgressAvailableBorder" />
-								<Label class="ProgressAvailableText LabelSmall" text="#DOTA_DarkCarnival_ProgressAvailable" />
-							</Panel>
-							<Label class="BodySmall OverworldWidgetNote" text="#DOTA_Dark_Carnival_OverworldCell_TokensNeeded" />
-							<Label class="BodySmall OverworldWidgetNoteLocked" text="#DOTA_DarkCarnival_ChapterNotYetReleased" />
-							<Panel class="PanelTitleContainer">
-								<Panel class="PanelTitleBackground" />
-								<Panel class="LabelContainer LeftRightFlow">
-									<Label class="LabelMedium PanelTitleLabel" text="{s:act_map_name}" />
+						<DOTADarkCarnivalCompletionProgress id="CompletionProgress" />
+						<Panel class="EventWidgets">
+							<Panel id="NextRewardContainer" class="Widget NextRewardWidget">
+								<Panel class="WidgetBackground" />
+								<Panel class="DarkCarnivalProgressAvailableBadge">
+									<Panel class="DarkCarnivalProgressAvailableGlow" />
+									<Panel class="DarkCarnivalProgressAvailableBackground" />
+									<Panel class="DarkCarnivalProgressAvailableBorder" />
+									<Label class="ProgressAvailableText LabelSmall" text="#DOTA_DarkCarnival_ProgressAvailable" />
 								</Panel>
-							</Panel>
-							<Panel class="TokensRewardContainer">
-								<Panel class="TokensUnlockContainer" hittest="false">
-									<Image class="TokenContainerImage" />
-									<Panel class="TokensContainer" id="NextRewardTokens" />
-								</Panel>
-								<Image class="RewardArrow" src="s2r://panorama/images/control_icons/24px/chevron_fancy_right.vsvg" />
-								<DOTADarkCarnivalReward id="NextReward" class="RewardTypeIcon" reward-model="k_eDarkCarnivalModel_Chest" />
-							</Panel>
-							<Panel class="SecretRoomsPackContainer">
-								<Image class="SecretRoomsPackImage" src="s2r://panorama/images/events/dark_carnival/store/placeholder/secret_room_pack_placeholder_small_png.vtex" scaling="stretch-to-fit-preserve-aspect" />
-								<Label class="BodySmall SecretRoomsPackNote" text="#DOTA_DarkCarnival_StoryCompleteGetPack" />
-							</Panel>
-							<Panel class="EntireStoryCompleteContainer">
-								<Image class="EntireStoryCompleteBadge" src="s2r://panorama/images/events/dark_carnival/overworld/train_car_progress_background_complete_premimum_png.vtex" />
-								<Label class="BodySmall EntireStoryCompleteNote" text="#DOTA_DarkCarnival_EntireStoryComplete" />
-							</Panel>
-						</Panel>
-						<Panel id="FortuneTellerWidget" class="Widget DailyReadingWidget" onactivate="DOTAShowDarkCarnivalFortuneTellerPage( 0 );">
-							<Panel class="WidgetBackground" />
-							<Panel class="DarkCarnivalProgressAvailableBadge">
-								<Panel class="DarkCarnivalProgressAvailableGlow" />
-								<Panel class="DarkCarnivalProgressAvailableBackground" />
-								<Panel class="DarkCarnivalProgressAvailableBorder" />
-								<Label class="ProgressAvailableText LabelSmall" text="#DOTA_DarkCarnival_FortunesAvailable" />
-							</Panel>
-							<Panel class="PanelTitleContainer">
-								<Panel class="PanelTitleBackground" />
-								<Panel class="LabelContainer LeftRightFlow">
-									<Label class="LabelMedium PanelTitleLabel" text="#DOTA_Dark_Carnival_The_Oracle" />
-								</Panel>
-							</Panel>
-							<Panel class="OracleContents">
-								<Panel class="OracleCoinContainer">
-									<Image class="OracleCoinSlot" src="s2r://panorama/images/events/dark_carnival/oracle/oracle_coin_large_png.vtex" scaling="stretch-to-fit-preserve-aspect" />
-									<Image class="OracleCoinImage" src="s2r://panorama/images/events/dark_carnival/oracle/oracle_coin_large_png.vtex" scaling="stretch-to-fit-preserve-aspect" />
-								</Panel>
-								<Panel class="OracleInfo">
-									<Label class="LabelSmall DailySeeingStoneTitle" text="#DOTA_DarkCarnival_FortuneTeller_DailySeeingStoneTitle" />
-									<Panel class="EarnedContainer">
-										<Image class="EarnedCheck" src="s2r://panorama/images/control_icons/24px/check_fancy.vsvg" scaling="stretch-to-fit-preserve-aspect" />
-										<Label class="BodyMedium EarnedSeeingStone" text="#DOTA_DarkCarnival_FortuneTeller_Earned" />
+								<Label class="BodySmall OverworldWidgetNote" text="#DOTA_Dark_Carnival_OverworldCell_TokensNeeded" />
+								<Label class="BodySmall OverworldWidgetNoteLocked" text="#DOTA_DarkCarnival_ChapterNotYetReleased" />
+								<Panel class="PanelTitleContainer">
+									<Panel class="PanelTitleBackground" />
+									<Panel class="LabelContainer LeftRightFlow">
+										<Label class="LabelMedium PanelTitleLabel" text="{s:act_map_name}" />
 									</Panel>
-									<Panel class="AvailableContainer">
-										<Panel class="InfoIcon" onmouseover="UIShowTextTooltip( &apos;#DOTA_DarkCarnival_FortuneTeller_DescriptionSubtitle&apos; )" onmouseout="UIHideTextTooltip()" />
-										<Label class="BodyMedium AvilableToEarnSeeingStone" text="#DOTA_DarkCarnival_FortuneTeller_AvailableToEarn" />
+								</Panel>
+								<Panel class="TokensRewardContainer">
+									<Panel class="TokensUnlockContainer" hittest="false">
+										<Image class="TokenContainerImage" />
+										<Panel class="TokensContainer" id="NextRewardTokens" />
 									</Panel>
-									<DOTACountdown id="FortunteTellerDailyProgressCountdown" server-time="true">
-										<Label class="BodySmall FortuneCountdown" text="#DOTA_DarkCarnival_FortuneTeller_SeeingStoneCountdown" />
-									</DOTACountdown>
+									<Image class="RewardArrow" src="s2r://panorama/images/control_icons/24px/chevron_fancy_right.vsvg" />
+									<DOTADarkCarnivalReward id="NextReward" class="RewardTypeIcon" reward-model="k_eDarkCarnivalModel_Chest" />
+								</Panel>
+								<Panel class="SecretRoomsPackContainer">
+									<Image class="SecretRoomsPackImage" src="s2r://panorama/images/events/dark_carnival/store/placeholder/secret_room_pack_placeholder_small_png.vtex" scaling="stretch-to-fit-preserve-aspect" />
+									<Label class="BodySmall SecretRoomsPackNote" text="#DOTA_DarkCarnival_StoryCompleteGetPack" />
+								</Panel>
+								<Panel class="EntireStoryCompleteContainer">
+									<Image class="EntireStoryCompleteBadge" src="s2r://panorama/images/events/dark_carnival/overworld/train_car_progress_background_complete_premimum_png.vtex" />
+									<Label class="BodySmall EntireStoryCompleteNote" text="#DOTA_DarkCarnival_EntireStoryComplete" />
 								</Panel>
 							</Panel>
-							<Panel class="OracleLockedDescriptionContainer">
-								<Image class="OracleHandIcon" src="s2r://panorama/images/events/dark_carnival/oracle/hand_icon_png.vtex" scaling="stretch-to-fit-preserve-aspect" />
-								<Label class="BodySmall OracleLockedDescription" text="#DOTA_Dark_Carnival_FortuneTellerDisabled" />
+							<Panel id="PVEContainer" class="Widget PVEWidget" onactivate="DOTAShowDarkCarnivalBlessingsPage( false );">
+								<Panel class="WidgetBackground" />
+								<Panel class="DarkCarnivalProgressAvailableBadge">
+									<Panel class="DarkCarnivalProgressAvailableGlow" />
+									<Panel class="DarkCarnivalProgressAvailableBackground" />
+									<Panel class="DarkCarnivalProgressAvailableBorder" />
+									<Label class="ProgressAvailableText LabelSmall" text="#DOTA_DarkCarnival_ProgressAvailable" />
+								</Panel>
+								<Panel class="PanelTitleContainer">
+									<Panel class="PanelTitleBackground" />
+									<Panel class="LabelContainer LeftRightFlow">
+										<Label class="LabelMedium PanelTitleLabel" text="#game_mode_7" />
+									</Panel>
+								</Panel>
+								<Image class="PVEWidgetIcon" src="s2r://panorama/images/events/dark_carnival/overworld/encounter_pve_png.vtex" scaling="stretch-to-fit-preserve-aspect" />
+								<Label class="PVEWidgetDescription BodySmall" text="#DOTA_Dark_Carnival_Tabs_PVE" />
+							</Panel>
+							<Panel id="FortuneTellerWidget" class="Widget DailyReadingWidget" onactivate="DOTAShowDarkCarnivalFortuneTellerPage( 0 );">
+								<Panel class="WidgetBackground" />
+								<Panel class="DarkCarnivalProgressAvailableBadge">
+									<Panel class="DarkCarnivalProgressAvailableGlow" />
+									<Panel class="DarkCarnivalProgressAvailableBackground" />
+									<Panel class="DarkCarnivalProgressAvailableBorder" />
+									<Label class="ProgressAvailableText LabelSmall" text="#DOTA_DarkCarnival_FortunesAvailable" />
+								</Panel>
+								<Panel class="PanelTitleContainer">
+									<Panel class="PanelTitleBackground" />
+									<Panel class="LabelContainer LeftRightFlow">
+										<Label class="LabelMedium PanelTitleLabel" text="#DOTA_Dark_Carnival_The_Oracle" />
+									</Panel>
+								</Panel>
+								<Panel class="OracleContents">
+									<Panel class="OracleCoinContainer">
+										<Image class="OracleCoinSlot Act1Coin" src="s2r://panorama/images/events/dark_carnival/oracle/oracle_coin_large_png.vtex" scaling="stretch-to-fit-preserve-aspect" />
+										<Image class="OracleCoinSlot Act2Coin" src="s2r://panorama/images/events/dark_carnival/oracle/oracle_coin_act2_large_png.vtex" scaling="stretch-to-fit-preserve-aspect" />
+										<Image class="OracleCoinImage Act1Coin" src="s2r://panorama/images/events/dark_carnival/oracle/oracle_coin_large_png.vtex" scaling="stretch-to-fit-preserve-aspect" />
+										<Image class="OracleCoinImage Act2Coin" src="s2r://panorama/images/events/dark_carnival/oracle/oracle_coin_act2_large_png.vtex" scaling="stretch-to-fit-preserve-aspect" />
+									</Panel>
+									<Panel class="OracleInfo">
+										<Label class="LabelSmall DailySeeingStoneTitle" text="#DOTA_DarkCarnival_FortuneTeller_DailySeeingStoneTitle" />
+										<Panel class="EarnedContainer">
+											<Image class="EarnedCheck" src="s2r://panorama/images/control_icons/24px/check_fancy.vsvg" scaling="stretch-to-fit-preserve-aspect" />
+											<Label class="BodyMedium EarnedSeeingStone" text="#DOTA_DarkCarnival_FortuneTeller_Earned" />
+										</Panel>
+										<Panel class="AvailableContainer">
+											<Panel class="InfoIcon" onmouseover="UIShowTextTooltip( &apos;#DOTA_DarkCarnival_FortuneTeller_DescriptionSubtitle&apos; )" onmouseout="UIHideTextTooltip()" />
+											<Label class="BodyMedium AvilableToEarnSeeingStone" text="#DOTA_DarkCarnival_FortuneTeller_AvailableToEarn" />
+										</Panel>
+										<DOTACountdown id="FortunteTellerDailyProgressCountdown" server-time="true">
+											<Label class="BodySmall FortuneCountdown" text="#DOTA_DarkCarnival_FortuneTeller_SeeingStoneCountdown" />
+										</DOTACountdown>
+									</Panel>
+								</Panel>
+								<Panel class="OracleLockedDescriptionContainer">
+									<Image class="OracleHandIcon" src="s2r://panorama/images/events/dark_carnival/oracle/hand_icon_png.vtex" scaling="stretch-to-fit-preserve-aspect" />
+									<Label class="BodySmall OracleLockedDescription" text="#DOTA_Dark_Carnival_FortuneTellerDisabled" />
+								</Panel>
 							</Panel>
 						</Panel>
 					</Panel>
 				</Panel>
-				<Panel class="EventActionsContainer">
-					<Label class="LabelMedium VisitWebsiteLink" text="#DOTA_DarkCarnival_FrontPage_VisitWebsite" onactivate="ExternalBrowserGoToDOTAURL( darkcarnival )" />
-					<DOTADarkCarnivalButton id="ViewEventButton" text="#DOTA_DarkCarnival_FrontPage_ViewEvent" onactivate="DOTAShowDarkCarnivalOverworldPage( 0 );" />
-					<Label class="LabelMedium ViewComicLink" text="#DOTA_DarkCarnival_FrontPage_ViewComic" onactivate="ShowComicPopup( midnight_run );" />
+				<Panel class="EventActionsWrapper">
+					<Panel class="EventActionsContainer Act1">
+						<Label class="LabelMedium VisitWebsiteLink" text="#DOTA_DarkCarnival_FrontPage_VisitWebsite" onactivate="ExternalBrowserGoToDOTAURL( darkcarnival )" />
+						<DOTADarkCarnivalButton id="ViewEventButton" class="Wide" text="#DOTA_DarkCarnival_FrontPage_ViewEvent" onactivate="DOTAShowDarkCarnivalOverworldPage( 0 );" />
+						<Label class="LabelMedium ViewComicLink" text="#DOTA_DarkCarnival_FrontPage_ViewComic" onactivate="ShowComicPopup( midnight_run );" />
+					</Panel>
+					<Panel id="EventActionsAct2" class="EventActionsContainer Act2">
+						<Label class="LabelMedium VisitWebsiteLink" text="#DOTA_DarkCarnival_FrontPage_VisitWebsite" onactivate="ExternalBrowserGoToDOTAURL( cosmicchaos )" />
+						<DOTADarkCarnivalButton id="ViewEventButton" class="Wide" text="#DOTA_DarkCarnival_FrontPage_ViewEvent" onactivate="DOTAShowDarkCarnivalOverworldPage( 0 );" />
+						<Label class="LabelMedium ViewComicLink" text="#DOTA_DarkCarnival_FrontPage_ViewComic" onactivate="ShowComicPopup( midway_madness );" />
+					</Panel>
 				</Panel>
 			</Panel>
 		</Panel>

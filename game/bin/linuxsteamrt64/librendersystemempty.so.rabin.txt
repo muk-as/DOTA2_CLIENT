@@ -351,6 +351,7 @@ AUATUS
 AUATUSH
 AVAUATA
 AVAUATE
+AVAUATE1
 AVAUATHc
 AVAUATI
 AVAUATL
@@ -508,7 +509,6 @@ CUtlSymbolTableLarge element limit of %u exceeded\n
 CUtlVector
 C\bD9`\b
 C\bIcW\fMc
-C\bM9F\b
 C\fPAPD
 Can't detect memory size on this platform!\n
 Can't specify initial state of dynamic constant buffers at creation time!\n
@@ -602,7 +602,6 @@ D80~6I
 D93~/H
 D9{8~mA
 D9ÉGPA
-D9Ƌ=X
 D;+tkL
 DCT coefficient out of range
 DCT scaled block size %dx%d not supported
@@ -788,6 +787,7 @@ H9P`~\bH
 H9S8u\n
 H9\atVUH
 H;8űp\b
+H;=nC\f
 H;C(t9D
 H;C(tNH
 H;E s\a
@@ -799,6 +799,7 @@ H;P }\bH
 H;P ~BH
 H;P\b}\bH
 H;V }$H
+H;s(t
 H?Kd4`G
 H\bu\nH
 H\n\b
@@ -1175,10 +1176,12 @@ K0B9L $u
 K8H;K@u
 K@H;K8
 K@H;K8u\t
+K\bI9N\b
 Kb(rfi
 Keeping resolution of (%dx%d)\n
 KeyValueCache001
 KeyValuesSystem
+L$\bI9K\b
 L9iHt
 L9x(~\bL
 L9x0~\bL
@@ -1187,7 +1190,7 @@ L9xP~\bL
 L9xX~\bL
 L9xh~\bL
 L9xx~\bL
-L;5d?\f
+L;\nu2H
 L;s }2I
 L;x8}\bL
 L;xp}\bL
@@ -1246,6 +1249,7 @@ MaterialUtils_001
 MaxDeviceID
 Maximum resolution for top mip level in streaming textures
 Maximum supported image dimension is %u pixels
+Mc<$D9
 Mc<$IcM
 McD$8H
 McF\bIcG<A
@@ -1503,8 +1507,7 @@ Output file write error --- out of disk space
 Overall System GPU memory use:\n
 Overflow of the sheet cache texture. Releasing and starting over. This is ok in asset browser, not so ok if the game is triggering this!\n
 Overflow of the sheet cache texture: Try increasing SheetCacheTextureRows in gameinfo.gi (current value %d)!\n
-P Hǃ \t
-P Hǃ\b\t
+P Hǃh\n
 P IǄ$X
 P010ToAR30Matrix
 P010ToARGBMatrix
@@ -1639,6 +1642,7 @@ RENDER_BUFFER_DYNAMIC_ZERO_COPY
 RENDER_BUFFER_IMMOVABLE_ALLOCATION
 RENDER_BUFFER_POOL_ALLOCATED
 RENDER_BUFFER_SHADER_BINDING_TABLE
+RENDER_BUFFER_SPARSE_RESIDENCY
 RENDER_BUFFER_STRUCTURED_BUFFER
 RENDER_BUFFER_UAV_DRAW_INDIRECT_ARGS
 RENDER_BUFFER_USAGE_CONDITIONAL_RENDERING
@@ -1806,6 +1810,7 @@ RenderSystem/MinStreamingPoolSizeMBTools
 Rendersystem/SheetCacheTextureCols
 Rendersystem/SheetCacheTextureRows
 Requested feature was omitted at compile time
+Reserve the VB/IBPool as a sparse buffer and commit memory to it as it grows, rather than reallocating and copying it.  Can be toggled live, which moves each pool into a new buffer
 Resizing IBPool from %s -> %s\n
 Resizing VBPool from %s -> %s\n
 ResourceCompilerSystem001
@@ -1829,8 +1834,8 @@ S?6\bPaE
 SLcw@E
 SSE and SSE2 are required
 S\\L'1J
-S\bI9U\b
 S\bIc6L
+S\bL9P\b
 Sampling factors too large for interleaved scan
 Saturday
 Saved video settings config to '%s'\n
@@ -2050,6 +2055,7 @@ SetRow_X86
 Setting max texture resolution to: %dx%d\n
 SheetSequenceIntegerId_t
 Show RenderDoc overlay
+Size in MB of each block of memory committed to a sparse VB/IBPool
 SmartPropsSystem_001
 Smoothing not supported with nonstandard sampling ratios
 SobelRow_Any_SSE2
@@ -2257,9 +2263,12 @@ SwapUVRow_Any_AVX2
 SwapUVRow_Any_SSSE3
 SwapUVRow_C
 SwapUVRow_SSSE3
+Switching IBPool to %s (%s)\n
+Switching VBPool to %s (%s)\n
 T$(Hc
 T$8I;T
 T$@Hi
+T$\bL9P\b
 T$dAVD
 TEX: %u textures, %.2fmb\n
 TEXMAN:   %s\n
@@ -2269,7 +2278,7 @@ TEXMAN: %s MarkTextureBitsLoaded (%s)\n
 TEXMAN: %s TextureBecameEvicted (%s)\n
 TEXMAN: %s has %d tiles, too few for mip %d, can't sample it as an ordinary texture\n
 TEXMAN: %s has no tile layout block, it needs recompiling\n
-TEXMAN: %s is sampled as an ordinary texture, but the virtual texture manager has no tiles for it\n
+TEXMAN: %s is sampled as an ordinary texture, but the virtual texture manager never set it up ( see its VT: warnings ), so it samples its 1x1 fallback\n
 TEXMAN: %s is sampled as an ordinary texture, streaming its mips detiled from its %s\n
 TEXMAN: %s loaded %s %i/%i mips (%ix%i / %ix%i) of %s (%i bytes)\n
 TEXMAN: %s stores its tiled mips out of order, every load of it as an ordinary texture reads all of them\n
@@ -2292,7 +2301,6 @@ Texture manager out of space! Can't allocate new texture!\n
 Texture streaming validation OK (%d texture loads in flight).\n
 The minimum amount of GPU memory for streaming textures is set to %d MB.\n
 This convar is being accessed prior to ConVar_Register being called
-ThreadGetCurrentId
 ThreadInMainThread
 ThreadYield
 Thursday
@@ -2545,6 +2553,19 @@ V_strtoi64
 V_strtoui64
 V_tanf
 V_vsnprintf
+V_z3_cctx_ref_cdict
+V_z3_cctx_set_parameter
+V_z3_compress2
+V_z3_compress_bound
+V_z3_create_cctx
+V_z3_create_cdict
+V_z3_create_ddict
+V_z3_decompress_using_ddict
+V_z3_free_cctx
+V_z3_get_dict_id
+V_z3_get_dict_id_from_frame
+V_z3_get_frame_content_size
+V_z3_get_thread_dctx
 VendorID
 Version
 Video Card %s (%04x : %04x)\n
@@ -8249,7 +8270,6 @@ kYvuH709Constants
 kYvuI601Constants
 kYvuJPEGConstants
 kYvuV2020Constants
-k\bM9j\b
 l bug reH
 l!;b\tF
 l$ I9E
@@ -8374,6 +8394,7 @@ no composite (not saved with Maximize Compatibility
 no failure reason set
 no memory during frame initialization
 noexcept
+non-sparse
 non-transaction clone for
 non-virtual thunk to
 not enouH
@@ -8440,6 +8461,8 @@ r_async_shader_compile_notify_frequency
 r_fullscreen_gamma
 r_gpu_mem_stats
 r_max_texture_pool_size
+r_pooled_buffer_sparse
+r_pooled_buffer_sparse_block_mb
 r_print_buffers
 r_renderdoc_auto_shader_pdbs
 r_renderdoc_capture_frame
@@ -8477,6 +8500,7 @@ renderdevicebase.cpp
 renderdevicemgrbase.cpp
 renderdoc
 renderdoc_captures
+renderdocapi.cpp
 rendersystem (%s) tracked resources:\n
 rendersystemempty
 requires
@@ -8561,6 +8585,7 @@ solid color
 source_file
 source_line
 spact]A
+sparse
 sprintf
 src_height != 0
 src_height == ((dst_height + 1) / 2
@@ -8618,8 +8643,8 @@ t$$L9m
 t/E;u
 t2Lc#D;c
 tDHcA
-tD[A\\A]A
 tF[A\\A]A
+tG[A\\A]A
 tRHcAH
 t\aL9*r
 t\bH;P I
@@ -8635,23 +8660,23 @@ terminate called after throwing an instance of
 terminate called recursively\n
 terminate called without an active exception\n
 texturebase.cpp
-texturebase.cpp(3285):Error loading texture: %s\n
-texturebase.cpp(4151):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
-texturebase.cpp(4154):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
-texturebase.cpp(4187):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
-texturebase.cpp(4190):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
-texturebase.cpp(4212):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
-texturebase.cpp(4215):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
-texturebase.cpp(4235):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
-texturebase.cpp(4238):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
-texturebase.cpp(4258):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
-texturebase.cpp(4261):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
-texturebase.cpp(4283):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
-texturebase.cpp(4286):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
-texturebase.cpp(4298):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
-texturebase.cpp(4301):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
-texturebase.cpp(4313):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
-texturebase.cpp(4316):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
+texturebase.cpp(3284):Error loading texture: %s\n
+texturebase.cpp(4150):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
+texturebase.cpp(4153):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
+texturebase.cpp(4186):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
+texturebase.cpp(4189):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
+texturebase.cpp(4211):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
+texturebase.cpp(4214):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
+texturebase.cpp(4234):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
+texturebase.cpp(4237):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
+texturebase.cpp(4257):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
+texturebase.cpp(4260):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
+texturebase.cpp(4282):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
+texturebase.cpp(4285):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
+texturebase.cpp(4297):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
+texturebase.cpp(4300):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
+texturebase.cpp(4312):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
+texturebase.cpp(4315):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
 thread initialization failed
 throw
 tile %d ( %u bytes at %u ) is not in the %u bytes read or does not decompress
@@ -8662,7 +8687,6 @@ too many length or distance symbols
 tools.txt
 towlower_l
 towupper_l
-tpMc<$D9
 tr2#P
 transaction clone for
 transaction_safe
@@ -8684,6 +8708,7 @@ uint32_t libyuv::SumPixels_16(int, const uint32_t
 uint64
 uintptr_t)(src_height) & ((2)-1
 uintptr_t)(src_width) & ((2)-1
+un[A\\A]A
 unable to register all schema data: %s\n
 undefined
 underscore
@@ -8707,7 +8732,6 @@ unsupported color mode: duotone
 unsupported color mode: lab
 unsupported color mode: multichannel
 unsupported color mode: unknown
-uo[A\\A]A
 upportedH
 uselocale
 uȉUĉM
@@ -8831,6 +8855,7 @@ xxxxxxxxxxxxxxxx
 xޮ\rb#i
 y != __null
 z A;w\bu
+z [A\\A]A
 zR;cvn
 z\f u\a
 zero sized document

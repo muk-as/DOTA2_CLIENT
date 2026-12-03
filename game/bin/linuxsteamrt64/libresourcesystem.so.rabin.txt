@@ -29,6 +29,7 @@
 21IVConCommDataReceived
 22CSchemaInstallCallback
 22CStreamingResourceData
+22IAddonListChangeNotify
 23CKV3ResourceBlockHelper
 23CKV3ResourceTypeManagerILy418564367478EE
 23CKV3ResourceTypeManagerILy500152235126EE
@@ -38,6 +39,7 @@
 23CResourceSystemProfiler
 23IRD_ResourceExtrefUtils
 23IResourceSystemProfiler
+24CAddonListChangeListener
 24CTestResourceTypeManager
 25CAsyncResourceDataRequest
 25CConCommandMemberAccessorI23CResourceSystemProfilerE
@@ -89,6 +91,7 @@
 8@-48(%rbp) 8@%rax
 8A]A^]H
 8w0}RUH
+A+D$\fD
 A;D$\bs
 A;^(XZt
 AABBWS_t
@@ -98,7 +101,6 @@ APPSYSTEM: In ConnectInterfaces(), s_nRegistrationCount is %d!\n
 AUATLc
 AUATSH
 AUATSLco
-AUATS\t
 AUATUS
 AUATUSH
 AVAUATA
@@ -108,6 +110,7 @@ AVAUATLc
 AVAUATS
 AVAUATS1
 AVAUATSH
+AVAUATSHcO
 AVAUATSL
 AVAUATSt!1
 AVAUATUH
@@ -126,7 +129,6 @@ AWAVAUATUSH
 AWAVAUI
 AWAVAUL
 AWAVAULc
-AWAVAUM
 AWAVE1
 A\\A]A^Hi
 A]A^A
@@ -146,6 +148,7 @@ AsyncPreFinalize
 AsyncProcess
 Attempted to register duplicate manifest name %s!\n
 Authu\a
+B+T \fD
 B@sx1
 BJ Bb
 B\bHc48I
@@ -205,6 +208,7 @@ CVDataLocalizedToken
 CWeakHandle
 CWeakHandleVoid
 C\bD9`\b
+C\bKcD
 Cast of %s loses value information (returning %s)\n
 CharacterSetBuild
 Class data is a '%s', not a table\n
@@ -364,6 +368,8 @@ Failed loading resource "%s" (%s)\n
 Failed to apply FLC data to resource '%s': %s\n
 Failed to find or register resource "%s" for external reference: referring resource is %s\n
 Failed to load resource "%s" and ExitOnResourceLoadFailure was set and it's not in badresources_whitelist.txt\n\tUse '-allow_missing_resources' to ignore
+Failed to read resource digest: %s (err: %s)\n
+Failed to save resource digest %s (err: %s)\n
 Failed to save unsupported class
 Feedback
 FileSystem
@@ -376,6 +382,7 @@ FontManager_001
 ForceSynchronizationAndBlockUntilManifestLoaded
 Forcing all resource loads to fail: "%s"\n
 Forgot to remove resource type manager for type %s!\n
+Found existing value when inserting into dict - replacing existing value with new value. If this is intended behavior, use InsertOrReplace. If leaving existing values alone is intended, use InsertIfNotFound
 FourQuaternions
 FourVectors
 FunctionInfo_t
@@ -411,18 +418,18 @@ GetSerial
 Gradient
 GrowCount
 H9L\aXu
+H;57f\b
+H;5X`\b
 H;T\a\bu
 H\bu\nH
 HammerMapLoader001
 Hc7E1
-Hc=`j
 Hc@8I
 HcL7\bH
 HelpSystem_001
 Highlight
 HostStateMgr001
-I+T$HH
-I;^Ptf
+I9ߋ=lk
 IKV3TransferInterface_ResourceLoad
 IKV3TransferInterface_ResourceSave
 IKV3TransferInterface_UtlSymbolLarge
@@ -504,6 +511,7 @@ InstallTypeManager
 InvokeMiniDumpHandler
 IsResourceManifestGroupKnown: Manifest group name is empty or null\n
 JArray
+JcL2\bH
 JobSource
 KeyValueCache001
 KeyValues3: pre-allocated array memory is too small for %u elements (%u bytes available, %u bytes needed)\n
@@ -512,13 +520,13 @@ L$HHcЋE
 L$Pu5A
 L$pH;Hp
 L9sXu#H
-L;sPtfB
 LOG_CONSOLE
 LOG_GENERAL
 LcZ\fA9
 Leaked reference to ERROR resource for type %s!\n
 Leaked resource: Refcount %s for %s%s resource "%s" (%016llX).  This may result in a crash.\n
 List loaded resources matching a substring
+Loaded %d resource digests for %s in %.3f seconds.\n
 LocalServerClientAccess001
 Localize_001
 Log time spent in Allocate for all resource types
@@ -527,7 +535,6 @@ LoggingSystem_IsChannelEnabled
 LoggingSystem_Log
 LoggingSystem_RegisterLoggingChannel
 LoggingSystem_SetChannelVerbosity
-M;ePtVB
 MATCHFRAMEWORK_001
 MGetKV3ClassDefaults
 MIsBoxedIntegerType
@@ -586,6 +593,7 @@ NetworkServerService_001
 NetworkService_001
 NetworkSystemVersion001
 No DATA block for resource\n
+No resource digest found for '%s'\n
 NoiseOscillatorDef_t
 NoiseStreamDef_t
 NoiseStreamModifier_t
@@ -596,9 +604,13 @@ O)*P8=7
 O@IcG8M
 ORIGIN
 Only wrote %d (of %d) values when saving map
+P D;-c
 P D;kx
 P E;l
 P Hǃ\b
+P Hǃ\b5
+P Iǅ\b5
+P IǇ\b5
 PackedAABB_t
 PanoramaTextServices001
 PanoramaUIClient001
@@ -620,6 +632,7 @@ Plat_NonFatalErrorFunc
 Plat_NotifyOSAppIsNotHung
 Plat_RelativeTicks
 Plat_TickDiffMilliSecF
+Plat_TickDiffSecF
 Plat_USTime
 Pointers cannot be used as numeric values
 PostProcessingSystem_001
@@ -640,6 +653,7 @@ Reentrant call to CResourceSystem::FrameUpdate()!\n
 RegisterConCommand: Unknown error registering con command "%s"!\n
 RegisterConVar: Unknown error registering convar "%s"!\n
 Release
+Removed %d orphaned resource digests.\n
 RenderDevice003
 RenderDeviceMgr001
 RenderHardwareConfig002
@@ -658,6 +672,7 @@ ResourceHandleUtils001
 ResourceId_t
 ResourceManifestRegistry001
 ResourceSystem
+ResourceSystem/EnableResourceDigests
 ResourceSystem/ExitOnResourceLoadFailure
 ResourceSystem/SpewBlockingLoads
 ResourceSystem013
@@ -673,6 +688,7 @@ STATUS_PENDING: Request still pending
 STATUS_UNDEFINED: Internal filesystem error
 S\bJct2\b
 S\bJct2\bH
+Saved %d resource digests in %.3f seconds.\n
 SceneSystem_002
 SceneUtils_001
 SchemaSystem_001
@@ -683,6 +699,7 @@ SeriousWarning
 ServerToolsInfo_001
 SetResourceTypeManifestPriority
 Simplex
+Skipping saving resource digest because search path changed\n
 Sleeping
 SmartPropsSystem_001
 SoundOpSystem001
@@ -735,7 +752,6 @@ TLS wrapper function for
 TestAllocator
 TestScriptMgr001
 TextLayout_001
-ThreadGetCurrentId
 ThreadGetCurrentProcessId
 ThreadNanoSleep
 ThreadSleep
@@ -752,6 +768,7 @@ Tried to release UGC that hasn't been referenced: %lld\n
 UINT16
 UINT32
 UNKNOWN VALUE
+Unable to ensure resource digest up to date outside of content builder or tools mode!\n
 UninstallTestFilesystem
 UnregisterNamedManifest called, but we are not shutting down!!!\n
 Unsupported KV3 basic type '%s' (%d
@@ -856,6 +873,7 @@ Worley
 X0A:^0~4Mcf
 XHcGPL
 Y(HcA L
+Z13SaveKV3ToFileRK7KV3ID_tS1_PK10KeyValues3P10CUtlStringPKcS8_j
 Z14V_stristr_fastPKcS0
 Z17LoggingSystem_Logi17LoggingSeverity_t5ColorPKcz
 Z17LoggingSystem_Logi17LoggingSeverity_tPK17LoggingMetaData_t5ColorPKcz
@@ -1983,7 +2001,6 @@ ZnwmRKSt9nothrow_t
 ZnwmSt11align_val_t
 ZnwmSt11align_val_tRKSt9nothrow_t
 ZpH9Yp
-aAVAUATSH
 aA]A^]H
 aHcB\f9
 alignof
@@ -2027,6 +2044,7 @@ basic_string::substr
 basic_string_view::substr
 bfD;B\bH
 biased 0.001 100
+binary
 binary blob: %u bytes
 binary_blob
 bmit fulH
@@ -2070,6 +2088,7 @@ cxa_init_primary_exception
 cxa_pure_virtual
 cxa_rethrow
 cxa_throw
+d$\bXZA
 data.rel.ro
 decimal128
 decimal32
@@ -2259,6 +2278,7 @@ pthread_rwlock_rdlock
 pthread_rwlock_unlock
 pthread_rwlock_wrlock
 public/tier0/tslist.h
+public/tier0/utldict.h
 public/tier0/utlsortvector.h
 qpH9rp
 random_device could not be read
@@ -2269,6 +2289,7 @@ random_device::random_device(const std::string&): device not available
 random_device::random_device(const std::string&): unsupported token
 rdrand
 rdseed
+readonly_resource_digest.vrd
 realloc
 refcount % 4d
 reference temporary
@@ -2278,6 +2299,7 @@ rela.plt
 relro_padding
 removed
 requires
+resource
 resource_leaks
 resource_leaks %s
 resource_leaks <resource_name>: Show resource leaks for the named resource
@@ -2381,15 +2403,15 @@ t5H;2u
 t>Lch E
 tD94\au
 tELch E
+tRL9"u
 t\aH9p\bu
 t\aL9*r
 t\n[A
 t\t[ FAIL ] - Manifest contains an illegal resource name "%s"!\n
 t\t[A
-t_AƆ91
+t_AƆ\t2
 ta\n\f\a\bA\v
 table: %u members
-tbL9*u
 template
 template parameter object for
 terminate called after throwing an instance of
@@ -2399,7 +2421,7 @@ test_payload
 throw
 tls_get_addr
 tm_clone_table
-tnL;*u
+tnL;"u
 toHc0H
 transaction clone for
 transaction_safe
@@ -2408,7 +2430,8 @@ typeinfo fn for
 typeinfo for
 typeinfo name for
 typename
-u(IcE 9
+u(IcE Ic
+u>AƇ\v2
 uXA9u
 u\bAYAZH
 u\b_AXH
@@ -2426,12 +2449,12 @@ unsigned long
 unsigned long long
 unsigned short
 v-\r\nML
-v4~\nǃX2
 vHcG\bL
 vV<0uJI
 vanmgrph
 vcompmat
 vector
+version
 vgcxdata
 virtual thunk to
 vnmclip

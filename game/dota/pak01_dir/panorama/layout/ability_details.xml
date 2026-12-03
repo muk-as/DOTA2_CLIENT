@@ -42,9 +42,47 @@
 				</Panel>
 			</Panel>
 		</snippet>
+		<snippet name="AbilityAffixDetails">
+			<Panel class="AbilityAffixDetails">
+				<Image class="HeaderBackgroundTexture" />
+				<DOTAItemImage id="AffixAbilityImage" abilityname="venomancer_plague_ward" />
+				<Panel id="AffixBody" class="AbilityAffixBody" />
+			</Panel>
+		</snippet>
+		<snippet name="AbilityAffixSummary">
+			<Panel class="AbilityAffixDetails AbilityAffixSummary">
+				<Image class="HeaderBackgroundTexture" />
+				<Panel id="AffixItemImages" />
+				<Panel id="AffixBody" class="AbilityAffixBody" />
+			</Panel>
+		</snippet>
+		<snippet name="UpgradeItemSnippet">
+			<Panel class="UpgradeItem">
+				<Label class="BuiltFromLabel" text="#DarkCarnival_Tooltip_BuiltFrom" />
+				<Panel id="ComponentsList" />
+			</Panel>
+		</snippet>
+		<snippet name="ItemComponentSnippet">
+			<Panel class="ItemComponent">
+				<DOTAItemImage id="ItemComponentImage" class="ItemComponentImage" scaling="stretch-to-fit-preserve-aspect" showtooltip="false" />
+				<Image class="OwnedIcon" src="s2r://panorama/images/events/monster_hunter/icons/check_fancy.vsvg" />
+			</Panel>
+		</snippet>
+		<snippet name="AugmentEmptySocket">
+			<Panel class="AugmentEmptySocket">
+				<Label class="EmptySocketText" text="Empty" />
+			</Panel>
+		</snippet>
+		<snippet name="BuildsIntoSnippet">
+			<Panel class="BuildsInto">
+				<Label class="BuildsIntoLabel" text="#DarkCarnival_Tooltip_BuildsInto" />
+				<Panel id="BuildsIntoList" />
+			</Panel>
+		</snippet>
 	</snippets>
 	<DOTAAbilityDetails>
 		<Panel id="Header">
+			<Image class="HeaderBackgroundTexture" />
 			<DOTAItemImage id="ItemImage" />
 			<Panel id="HeaderLabels">
 				<Panel id="AbilityHeader">
@@ -58,6 +96,10 @@
 					</Panel>
 				</Panel>
 				<Panel id="AbilitySubHeader">
+					<Panel id="AntiqueTag">
+						<Image class="AntiqueTagIcon" src="s2r://panorama/images/events/dark_carnival/pve/icons/antique_badge_png.vtex" scaling="stretch-to-fit-preserve-aspect" />
+						<Label class="AntiqueTagLabel" text="#DarkCarnival_Tooltip_Antique" />
+					</Panel>
 					<Label id="ItemSubtitle" text="{s:item_subtitle}" />
 					<Panel id="ItemAvailibilityMainShop" class="ItemAvailabilityRow">
 						<Panel class="ItemAvailabilityIcon MainShopIcon" />
@@ -86,124 +128,138 @@
 				<Label id="CostToComplete" text="#DOTA_HUD_Shop_Item_Complete" />
 			</Panel>
 		</Panel>
-		<Panel id="AbilityTarget">
-			<Label id="AbilityDependency" text="#DOTA_AbilityTooltip_Dependency" html="true" />
-			<Panel id="AbilityTopRowContainer">
-				<Label id="AbilityCastType" text="#DOTA_AbilityTooltip_CastType" html="true" />
-				<Panel id="CurrentAbilityCosts">
-					<Label id="CurrentAbilityManaCost" class="ManaCost" text="{s:current_manacost}" html="true" />
-					<Label id="CurrentAbilityHealthCost" class="HealthCost" text="{s:current_healthcost}" html="true" />
-					<Label id="CurrentAbilityCooldown" class="Cooldown" text="{s:current_cooldown}" html="true" />
+		<Panel id="AbilityDetailsBody">
+			<Panel id="AbilityDetailsMain">
+				<Panel id="AbilityTarget">
+					<Label id="AbilityDependency" text="#DOTA_AbilityTooltip_Dependency" html="true" />
+					<Panel id="AbilityTopRowContainer">
+						<Label id="AbilityCastType" text="#DOTA_AbilityTooltip_CastType" html="true" />
+						<Panel id="CurrentAbilityCosts">
+							<Label id="CurrentAbilityManaCost" class="ManaCost" text="{s:current_manacost}" html="true" />
+							<Label id="CurrentAbilityHealthCost" class="HealthCost" text="{s:current_healthcost}" html="true" />
+							<Label id="CurrentAbilityCooldown" class="Cooldown" text="{s:current_cooldown}" html="true" />
+						</Panel>
+					</Panel>
+					<Panel id="AbilitySecondRowContainer">
+						<Label id="AbilityTargetType" text="#DOTA_AbilityTooltip_TargetType" html="true" />
+						<Panel id="CurrentAbilityCosts2">
+							<Label id="CurrentAbilityCastRange" class="CastRange" text="{s:current_castrange}" html="true" />
+						</Panel>
+					</Panel>
+					<Label id="AbilityDamageType" text="#DOTA_AbilityTooltip_DamageType" html="true" />
+					<Label id="AbilitySpellImmunityType" text="#DOTA_AbilityTooltip_SpellImmunityType" html="true" />
+					<Label id="AbilityDispelType" text="#DOTA_AbilityTooltip_DispelType" html="true" />
+					<Label id="AbilityBreakable" text="#DOTA_AbilityTooltip_Breakable" html="true" />
+				</Panel>
+				<Panel id="AbilityUpgradeProgress">
+					<Label class="UpgradeDescription" text="{s:upgrade_description}" />
+					<Panel class="BarContents">
+						<ProgressBar id="UpgradeProgressBar" />
+						<Label text="{d:upgrade_progress}/{d:upgrade_goal}" />
+					</Panel>
+					<Label class="UpgradeBonuses" html="true" text="{s:upgrade_bonuses}" />
+				</Panel>
+				<Panel id="AbilityCoreDetails">
+					<Label id="AbilityAttributes" text="#DOTA_AbilityTooltip_Attributes" html="true" />
+					<Panel id="ComponentListContainer" />
+					<DOTADarkCarnivalAugmentDetails id="AffixContainer" class="AbilityTooltip Context_Tooltip" />
+					<Panel id="AbilityDescriptionOuterContainer">
+						<Panel id="CurrentItemCosts">
+							<Label class="Cooldown" text="{s:current_cooldown}" html="true" />
+							<Label class="ManaCost" text="{s:current_manacost}" html="true" />
+							<Label class="HealthCost" text="{s:current_healthcost}" html="true" />
+							<Label class="CastRange" text="{s:current_castrange}" html="true" />
+						</Panel>
+						<Panel id="AbilityDescriptionContainer" />
+					</Panel>
+					<Panel class="AbilityEffectivenessOuter">
+						<Label id="AbilityEffectivenessDisclaimer" text="#DOTA_ToolTip_Item_Effectiveness_Disclaimer" html="true" />
+					</Panel>
+					<Panel id="AbilityScepterDescriptionContainer">
+						<Panel id="ScepterUpgradeHeader">
+							<Panel class="ScepterSpecialAbilityDataIcon" />
+							<Label class="ScepterUpgradeHeaderLabel" text="#DOTA_AbilityTooltip_ScepterUpgrade_Header" />
+						</Panel>
+						<Label class="ScepterUpgradeBodyLabel" text="{s:scepter_upgrade_description}" html="true" />
+					</Panel>
+					<Panel id="AbilityDraftDescriptionContainer">
+						<Panel class="AbilityDraftUpgradeHeader">
+							<Panel class="AbilityDraftIcon" />
+							<Label class="AbilityDraftHeaderLabel" text="#DOTA_AbilityTooltip_AbilityDraftNote_Header" />
+						</Panel>
+						<Panel id="ScepterDesc" class="AghsDescriptions">
+							<Panel class="AghsIcon" />
+							<Label class="AghsBodyLabel" text="{s:ability_draft_scepter}" html="true" />
+						</Panel>
+						<Panel id="ShardDesc" class="AghsDescriptions">
+							<Panel class="AghsIcon" />
+							<Label class="AghsBodyLabel" text="{s:ability_draft_shard}" html="true" />
+						</Panel>
+						<Panel id="TomeDesc" class="AghsDescriptions">
+							<Panel class="AghsIcon" />
+							<Label class="AghsBodyLabel" text="{s:ability_draft_tome}" html="true" />
+						</Panel>
+						<Panel id="NormalDesc" class="AghsDescriptions">
+							<Label class="AghsBodyLabel" text="{s:ability_draft_normal}" html="true" />
+						</Panel>
+						<Label id="ADNote" class="ScepterUpgradeBodyLabel" text="{s:ability_draft_note}" html="true" />
+					</Panel>
+					<Label id="AbilityExtraDescription" text="#DOTA_AbilityTooltip_ExtraDescription" html="true" />
+					<DOTAAghsDescription id="ScepterUpgradeDescription" />
+					<DOTAAghsDescription id="ShardUpgradeDescription" />
+					<DOTAAbilityImage id="ImbuedAbility" />
+					<Panel id="SubAbilitiesContainer" />
+					<Label id="AbilityCharges" text="#DOTA_AbilityTooltip_AbilityCharges" html="true" />
+					<Panel id="AbilityAffixContainer" />
+					<Label id="AbilityExtraAttributes" text="{s:extra_attributes}" html="true" />
+					<Panel id="AbilityCosts">
+						<Label id="AbilityCooldown" class="Cooldown" text="#DOTA_AbilityTooltip_Cooldown" html="true" />
+						<Label id="AbilityManaCost" class="ManaCost" text="#DOTA_AbilityTooltip_ManaCost" html="true" />
+						<Label id="AbilityHealthCost" class="HealthCost" text="#DOTA_AbilityTooltip_HealthCost" html="true" />
+						<Label id="AbilityCastRange" class="CastRange" text="#DOTA_AbilityTooltip_CastRange" html="true" />
+					</Panel>
+					<Panel id="AbilityGameplayChanges" />
+					<Label id="AbilityLore" text="#DOTA_AbilityTooltip_Lore" html="true" />
+					<Label id="AbilityUpgradeLevel" text="#DOTA_AbilityTooltip_UpgradeLevel" html="true" />
+					<Label class="AbilityBuildHeader" text="{s:guide_header}" />
+					<Label id="AbilityBuildComment" text="#DOTA_AbilityTooltip_BuildComment" html="true" />
+					<Panel style="height: 8px;" />
+					<Label id="OwnedBy" text="#DOTA_HUD_Item_Owned_By" html="true" />
+					<Label id="SellPriceLabel" html="true" text="#DOTA_HUD_Item_Tooltip_Sell_Price" />
+					<Label id="SellPriceTimeLabel" text="#DOTA_HUD_Item_Tooltip_Sell_Price_Time" />
+					<Label id="DisassembleLabel" text="#DOTA_HUD_Item_Tooltip_Disassemble" />
+					<Label id="DisassembleTimeLabel" text="#DOTA_HUD_Item_Tooltip_Disassemble_Time" />
+					<Label id="NotEnoughGoldLabel" text="#DOTA_Shop_Item_Error_Cant_Afford" />
+				</Panel>
+				<Label id="ConsumableAbilityInfo" text="#DOTA_HUD_Item_Tooltip_Consumable_Info" />
+				<Label class="AbilityBuildHeader Edit" text="{s:guide_header}" />
+				<TextEntry id="AbilityBuildCommentEdit" html="true" multiline="true" placeholder="#DOTA_AbilityGuide_PlaceholderComment" />
+				<Panel class="AltDetailsHelp">
+					<Image class="AltKeyIcon" src="s2r://panorama/images/control_icons/alt_key_png.vtex" scaling="stretch-to-fit-preserve-aspect" />
+					<Label html="true" text="#DOTA_More_Details" />
+				</Panel>
+				<Panel class="ParentComponent">
+					<Panel class="FacetBackgroundTexture" hittest="false" />
+					<Panel class="ParentItemImageContainer">
+						<DOTAItemImage id="ParentItemImage" />
+						<Image class="DotaPlusLogo" src="s2r://panorama/images/dotaplus_logo_png.vtex" scaling="stretch-to-fit-preserve-aspect" />
+					</Panel>
+					<Panel class="ParentComponentInfo">
+						<Label class="ParentComponentTitle LabelSmall" text="#Tooltip_Items_ComponentOf" />
+						<Panel class="ParentComponentItemInfo">
+							<Label class="ParentItemName" text="{s:parent_item_name}" />
+							<Panel id="ItemCostIcon" />
+							<Label id="ParentBuyCostLabel" text="{d:r:parent_buy_cost}" />
+							<Label id="ParentBuyCostDeficit" text="(-{d:r:parent_buy_cost_deficit})" />
+						</Panel>
+					</Panel>
 				</Panel>
 			</Panel>
-			<Panel id="AbilitySecondRowContainer">
-				<Label id="AbilityTargetType" text="#DOTA_AbilityTooltip_TargetType" html="true" />
-				<Panel id="CurrentAbilityCosts2">
-					<Label id="CurrentAbilityCastRange" class="CastRange" text="{s:current_castrange}" html="true" />
+			<Panel id="AugmentColumn">
+				<Panel class="AugmentSectionTitle">
+					<Label text="#DarkCarnival_SouvenirTooltip_Augments" />
 				</Panel>
-			</Panel>
-			<Label id="AbilityDamageType" text="#DOTA_AbilityTooltip_DamageType" html="true" />
-			<Label id="AbilitySpellImmunityType" text="#DOTA_AbilityTooltip_SpellImmunityType" html="true" />
-			<Label id="AbilityDispelType" text="#DOTA_AbilityTooltip_DispelType" html="true" />
-			<Label id="AbilityBreakable" text="#DOTA_AbilityTooltip_Breakable" html="true" />
-		</Panel>
-		<Panel id="AbilityUpgradeProgress">
-			<Label class="UpgradeDescription" text="{s:upgrade_description}" />
-			<Panel class="BarContents">
-				<ProgressBar id="UpgradeProgressBar" />
-				<Label text="{d:upgrade_progress}/{d:upgrade_goal}" />
-			</Panel>
-			<Label class="UpgradeBonuses" html="true" text="{s:upgrade_bonuses}" />
-		</Panel>
-		<Panel id="AbilityCoreDetails">
-			<Label id="AbilityAttributes" text="#DOTA_AbilityTooltip_Attributes" html="true" />
-			<Panel id="AbilityDescriptionOuterContainer">
-				<Panel id="CurrentItemCosts">
-					<Label class="Cooldown" text="{s:current_cooldown}" html="true" />
-					<Label class="ManaCost" text="{s:current_manacost}" html="true" />
-					<Label class="HealthCost" text="{s:current_healthcost}" html="true" />
-					<Label class="CastRange" text="{s:current_castrange}" html="true" />
-				</Panel>
-				<Panel id="AbilityDescriptionContainer" />
-			</Panel>
-			<Panel class="AbilityEffectivenessOuter">
-				<Label id="AbilityEffectivenessDisclaimer" text="#DOTA_ToolTip_Item_Effectiveness_Disclaimer" html="true" />
-			</Panel>
-			<Panel id="AbilityScepterDescriptionContainer">
-				<Panel id="ScepterUpgradeHeader">
-					<Panel class="ScepterSpecialAbilityDataIcon" />
-					<Label class="ScepterUpgradeHeaderLabel" text="#DOTA_AbilityTooltip_ScepterUpgrade_Header" />
-				</Panel>
-				<Label class="ScepterUpgradeBodyLabel" text="{s:scepter_upgrade_description}" html="true" />
-			</Panel>
-			<Panel id="AbilityDraftDescriptionContainer">
-				<Panel class="AbilityDraftUpgradeHeader">
-					<Panel class="AbilityDraftIcon" />
-					<Label class="AbilityDraftHeaderLabel" text="#DOTA_AbilityTooltip_AbilityDraftNote_Header" />
-				</Panel>
-				<Panel id="ScepterDesc" class="AghsDescriptions">
-					<Panel class="AghsIcon" />
-					<Label class="AghsBodyLabel" text="{s:ability_draft_scepter}" html="true" />
-				</Panel>
-				<Panel id="ShardDesc" class="AghsDescriptions">
-					<Panel class="AghsIcon" />
-					<Label class="AghsBodyLabel" text="{s:ability_draft_shard}" html="true" />
-				</Panel>
-				<Panel id="TomeDesc" class="AghsDescriptions">
-					<Panel class="AghsIcon" />
-					<Label class="AghsBodyLabel" text="{s:ability_draft_tome}" html="true" />
-				</Panel>
-				<Panel id="NormalDesc" class="AghsDescriptions">
-					<Label class="AghsBodyLabel" text="{s:ability_draft_normal}" html="true" />
-				</Panel>
-				<Label id="ADNote" class="ScepterUpgradeBodyLabel" text="{s:ability_draft_note}" html="true" />
-			</Panel>
-			<Label id="AbilityExtraDescription" text="#DOTA_AbilityTooltip_ExtraDescription" html="true" />
-			<DOTAAghsDescription id="ScepterUpgradeDescription" />
-			<DOTAAghsDescription id="ShardUpgradeDescription" />
-			<DOTAAbilityImage id="ImbuedAbility" />
-			<Panel id="SubAbilitiesContainer" />
-			<Label id="AbilityCharges" text="#DOTA_AbilityTooltip_AbilityCharges" html="true" />
-			<Label id="AbilityExtraAttributes" text="{s:extra_attributes}" html="true" />
-			<Panel id="AbilityCosts">
-				<Label id="AbilityCooldown" class="Cooldown" text="#DOTA_AbilityTooltip_Cooldown" html="true" />
-				<Label id="AbilityManaCost" class="ManaCost" text="#DOTA_AbilityTooltip_ManaCost" html="true" />
-				<Label id="AbilityHealthCost" class="HealthCost" text="#DOTA_AbilityTooltip_HealthCost" html="true" />
-				<Label id="AbilityCastRange" class="CastRange" text="#DOTA_AbilityTooltip_CastRange" html="true" />
-			</Panel>
-			<Panel id="AbilityGameplayChanges" />
-			<Label id="AbilityLore" text="#DOTA_AbilityTooltip_Lore" html="true" />
-			<Label id="AbilityUpgradeLevel" text="#DOTA_AbilityTooltip_UpgradeLevel" html="true" />
-			<Label class="AbilityBuildHeader" text="{s:guide_header}" />
-			<Label id="AbilityBuildComment" text="#DOTA_AbilityTooltip_BuildComment" html="true" />
-			<Label id="OwnedBy" text="#DOTA_HUD_Item_Owned_By" html="true" />
-			<Label id="SellPriceLabel" text="#DOTA_HUD_Item_Tooltip_Sell_Price" />
-			<Label id="SellPriceTimeLabel" text="#DOTA_HUD_Item_Tooltip_Sell_Price_Time" />
-			<Label id="DisassembleLabel" text="#DOTA_HUD_Item_Tooltip_Disassemble" />
-			<Label id="DisassembleTimeLabel" text="#DOTA_HUD_Item_Tooltip_Disassemble_Time" />
-			<Label id="NotEnoughGoldLabel" text="#DOTA_Shop_Item_Error_Cant_Afford" />
-		</Panel>
-		<Label id="ConsumableAbilityInfo" text="#DOTA_HUD_Item_Tooltip_Consumable_Info" />
-		<Label class="AbilityBuildHeader Edit" text="{s:guide_header}" />
-		<TextEntry id="AbilityBuildCommentEdit" html="true" multiline="true" placeholder="#DOTA_AbilityGuide_PlaceholderComment" />
-		<Panel class="AltDetailsHelp">
-			<Image class="AltKeyIcon" src="s2r://panorama/images/control_icons/alt_key_png.vtex" scaling="stretch-to-fit-preserve-aspect" />
-			<Label html="true" text="#DOTA_More_Details" />
-		</Panel>
-		<Panel class="ParentComponent">
-			<Panel class="FacetBackgroundTexture" hittest="false" />
-			<Panel class="ParentItemImageContainer">
-				<DOTAItemImage id="ParentItemImage" />
-				<Image class="DotaPlusLogo" src="s2r://panorama/images/dotaplus_logo_png.vtex" scaling="stretch-to-fit-preserve-aspect" />
-			</Panel>
-			<Panel class="ParentComponentInfo">
-				<Label class="ParentComponentTitle LabelSmall" text="#Tooltip_Items_ComponentOf" />
-				<Panel class="ParentComponentItemInfo">
-					<Label class="ParentItemName" text="{s:parent_item_name}" />
-					<Panel id="ItemCostIcon" />
-					<Label id="ParentBuyCostLabel" text="{d:r:parent_buy_cost}" />
-					<Label id="ParentBuyCostDeficit" text="(-{d:r:parent_buy_cost_deficit})" />
-				</Panel>
+				<Panel id="AugmentDetailsList" />
 			</Panel>
 		</Panel>
 	</DOTAAbilityDetails>

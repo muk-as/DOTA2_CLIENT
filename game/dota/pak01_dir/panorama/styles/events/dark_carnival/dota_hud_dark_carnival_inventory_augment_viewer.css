@@ -1,0 +1,872 @@
+/* Prettified by Source 2 Viewer 0.0.0.0 - https://valveresourceformat.github.io */
+
+@define NeutralTier1: #BEBEBE;
+@define goldDark: #977656;
+@define goldLight: #FFDFB7;
+@define EldritchColor: #ff4a4a;
+DOTADarkCarnivalInventoryAugmentViewer
+{
+	horizontal-align: center;
+	vertical-align: bottom;
+	margin-bottom: 180px;
+	padding: 24px;
+	opacity: 0.0;
+	transform: translateY( 28px ) scale3d( 0.96, 0.96, 1 );
+	transition-property: opacity, transform;
+	transition-duration: 0.1s;
+	transition-timing-function: cubic-bezier(0, 0.9, 0, 0.9);
+	transition-delay: 0s;
+}
+
+DOTADarkCarnivalInventoryAugmentViewer.ShowViewer
+{
+	opacity: 1.0;
+	transform: none;
+	transition-timing-function: ease-in;
+}
+
+.ClosePopupButton
+{
+	x: 12px;
+	y: -12px;
+}
+
+.InventoryContent
+{
+	flow-children: right;
+	margin: 4px;
+	box-shadow: 0px 8px 64px -2px rgba(0, 0, 0, 0.5);
+}
+
+.InventoryBackgroundContainer
+{
+	ignore-parent-flow: true;
+	width: 100%;
+	height: 100%;
+	background-color: gradient( radial, 50% 100%, 0% 0%, 75% 100%, from( #2c2e53 ), color-stop( 0.5, #1b1c32 ), to( #060608 ) );
+}
+
+.InventoryBackgroundContainer .BackgroundTexture
+{
+	width: 100%;
+	height: 100%;
+	background-image: url("s2r://panorama/images/events/dark_carnival/textures/texture_fabric_png.vtex");
+	background-size: 300px;
+	-s2-mix-blend-mode: overlay;
+	ignore-parent-flow: true;
+}
+
+.InventoryMain
+{
+	flow-children: down;
+}
+
+.EldritchColumn
+{
+	flow-children: down;
+	width: 200px;
+	height: 100%;
+	padding: 16px 16px 12px;
+	background-color: rgba(0, 0, 0, 0.45);
+	border-left: 1px solid rgba(85, 74, 59, 0.5);
+	box-shadow: inset 0px 2px 12px rgba(0, 0, 0, 0.5);
+	overflow: scroll;
+}
+
+.NoEldritch.NoAugmentTotals .EldritchColumn
+{
+	visibility: collapse;
+}
+
+.EldritchColumn .EldritchTitle
+{
+	text-transform: uppercase;
+	letter-spacing: 1px;
+	color: EldritchColor;
+	font-family: titleFont;
+	font-size: 16px;
+	text-shadow: 0px 1px 6px black;
+}
+
+.NoEldritch .EldritchColumn .EldritchTitle
+{
+	visibility: collapse;
+}
+
+.EldritchColumn .EldritchList
+{
+	width: 100%;
+	height: fit-children;
+	max-height: 50%;
+	flow-children: down;
+	overflow: squish scroll;
+}
+
+.NoEldritch .EldritchColumn .EldritchList
+{
+	visibility: collapse;
+}
+
+.EldritchColumn .AugmentTotalsTitle
+{
+	margin-top: 6px;
+	margin-bottom: 6px;
+	text-transform: uppercase;
+	letter-spacing: 1px;
+	color: goldLight;
+	font-family: titleFont;
+	font-size: 14px;
+	text-shadow: 0px 1px 6px black;
+	text-overflow: shrink;
+}
+
+.NoEldritch .EldritchColumn .AugmentTotalsTitle
+{
+	margin-top: 0px;
+}
+
+.NoAugmentTotals .EldritchColumn .AugmentTotalsTitle
+{
+	visibility: collapse;
+}
+
+.EldritchColumn .AugmentTotalsList
+{
+	width: 100%;
+	flow-children: down;
+}
+
+.NoAugmentTotals .EldritchColumn .AugmentTotalsList
+{
+	visibility: collapse;
+}
+
+.EldritchColumn .AugmentTotal
+{
+	width: 100%;
+	flow-children: down;
+	margin-bottom: 8px;
+}
+
+.EldritchColumn .AugmentTotalHeader
+{
+	width: 100%;
+	flow-children: right;
+	margin-bottom: 2px;
+}
+
+.EldritchColumn .AugmentTotalImage
+{
+	width: 24px;
+	height: 24px;
+	margin-right: 6px;
+	vertical-align: center;
+	border: 1px solid black;
+}
+
+.EldritchColumn .AugmentTotalSouvenirIcon
+{
+	width: 32px;
+	height: 32px;
+	margin-right: 4px;
+	vertical-align: center;
+	visibility: collapse;
+}
+
+.EldritchColumn .IsSouvenir .AugmentTotalSouvenirIcon
+{
+	visibility: visible;
+}
+
+.EldritchColumn .AugmentTotalSouvenirBackground
+{
+	width: 100%;
+	height: 100%;
+	background-image: url("s2r://panorama/images/events/dark_carnival/pve/hud/souvenir_background_png.vtex");
+	background-size: cover;
+	background-position: center;
+	img-shadow: 0px 1px 6px black;
+}
+
+.EldritchColumn .AugmentTotalSouvenirImage
+{
+	width: 100%;
+	height: 100%;
+	margin: 4px;
+	border-radius: 50%;
+	border: 1px solid black;
+}
+
+.EldritchColumn .IsSouvenir #AugmentTotalAbilityImage
+{
+	visibility: collapse;
+}
+
+.EldritchColumn .AugmentTotalName
+{
+	width: fill-parent-flow( 1.0 );
+	vertical-align: center;
+	font-size: 14px;
+	font-weight: bold;
+	text-transform: uppercase;
+	letter-spacing: 1px;
+	color: rgba(245, 245, 245, 0.85);
+	text-shadow: 0px 1px 6px black;
+}
+
+.EldritchColumn .AugmentTotalBody
+{
+	width: 100%;
+	flow-children: down;
+}
+
+.EldritchColumn .AffixBodyLine
+{
+	font-size: 12px;
+	color: rgba(245, 245, 245, 0.8);
+	text-shadow: 0px 1px 4px black;
+}
+
+.EldritchColumn .InlineIcon
+{
+	width: 12px;
+	height: 12px;
+}
+
+.EldritchColumn .AugmentTotalBody .GameplayVariable
+{
+	font-weight: semibold;
+	color: #e1e1e1;
+}
+
+.EldritchColumn .AugmentTotalBody .GameplayValues.DamageTypePhysical
+{
+	color: #ae2f28;
+}
+
+.EldritchColumn .AugmentTotalBody .GameplayValues.GameplayVariable.DamageTypePhysical
+{
+	color: #ff443b;
+}
+
+.EldritchColumn .AugmentTotalBody .GameplayValues.DamageTypeMagical
+{
+	color: #5b93d1;
+}
+
+.EldritchColumn .AugmentTotalBody .GameplayValues.GameplayVariable.DamageTypeMagical
+{
+	color: #99c9ff;
+}
+
+.EldritchColumn .AugmentTotalBody .GameplayValues.DamageTypePure
+{
+	color: #d8ae53;
+}
+
+.EldritchColumn .AugmentTotalBody .GameplayValues.GameplayVariable.DamageTypePure
+{
+	color: #ffdf99;
+}
+
+.EldritchColumn .EldritchTotal
+{
+	width: 100%;
+	flow-children: right;
+	margin-bottom: 4px;
+}
+
+.EldritchColumn .EldritchTotalName
+{
+	width: fill-parent-flow( 1.0 );
+	font-size: 12px;
+	text-transform: uppercase;
+	letter-spacing: 1px;
+	color: rgba(245, 245, 245, 0.85);
+	text-shadow: 0px 1px 6px black;
+}
+
+.EldritchColumn .EldritchTotalValue
+{
+	margin-left: 8px;
+	font-size: 12px;
+	font-weight: bold;
+	color: EldritchColor;
+	text-shadow: 0px 1px 6px black;
+}
+
+.ItemList
+{
+	flow-children: right;
+	min-width: 500px;
+	max-height: 540px;
+	max-width: 1660px;
+	overflow: squish scroll;
+	padding: 12px 24px 12px;
+	horizontal-align: center;
+	opacity-mask: url("s2r://panorama/images/masks/softedge_vertical_top_bottom_vscroll_wide_psd.vtex");
+}
+
+.NoItems .ItemList
+{
+	min-height: 200px;
+}
+
+.NoItemsText
+{
+	horizontal-align: center;
+	margin: 16px 24px 20px;
+	text-transform: uppercase;
+	font-style: italic;
+	color: rgba(255, 255, 255, 0.2);
+	font-size: 18px;
+	visibility: collapse;
+}
+
+.NoItems .NoItemsText
+{
+	visibility: visible;
+}
+
+.ItemCard
+{
+	horizontal-align: center;
+	flow-children: down;
+	width: fill-parent-flow(1);
+	max-width: 240px;
+	padding: 8px 8px 2px;
+	margin: 0px 1px;
+}
+
+.ItemCard.BackpackSlot
+{
+	saturation: 0.1;
+	brightness: 0.4;
+	background-color: rgba(0, 0, 0, 0.5);
+}
+
+.ItemCard .ItemCardHeader
+{
+	width: 100%;
+	flow-children: down;
+	margin-bottom: 8px;
+}
+
+.ItemCard .ItemCardHeader #ItemImage
+{
+	width: 65px;
+	height: 48px;
+	margin-bottom: 6px;
+	border: 1px solid black;
+	horizontal-align: center;
+	box-shadow: 0px 2px 8px -1px rgba(0, 0, 0, 0.3);
+}
+
+.ItemCard .ItemCardHeader .ItemName
+{
+	horizontal-align: center;
+	text-align: center;
+	width: fill-parent-flow( 1.0 );
+	font-size: 14px;
+	height: 20px;
+	text-transform: uppercase;
+	letter-spacing: 1px;
+	color: rgba(245, 245, 245, 0.85);
+	font-family: titleFont;
+	font-weight: semi-bold;
+	text-overflow: shrink;
+	text-shadow: 0px 1px 6px black;
+	font-weight: semibold;
+}
+
+.SocketContainer
+{
+	flow-children: down;
+	width: 100%;
+}
+
+.SocketContainer .Socket
+{
+	width: 100%;
+	min-height: 65px;
+	margin-bottom: 5px;
+	width: 100%;
+}
+
+.SocketContainer .Socket .EmptySocketText
+{
+	horizontal-align: center;
+	vertical-align: center;
+	text-transform: uppercase;
+	color: rgba(255, 255, 255, 0.199);
+	font-size: 16px;
+	letter-spacing: 1px;
+	visibility: collapse;
+}
+
+.SocketContainer .Socket.EmptySocket .EmptySocketText
+{
+	visibility: visible;
+}
+
+.SocketContainer .Socket.EmptySocket
+{
+	min-height: 62px;
+	background-color: #00000079;
+	border: 1px solid #353535;
+}
+
+.Header
+{
+	width: 100%;
+	flow-children: right;
+	visibility: collapse;
+}
+
+.Header .HeaderText
+{
+	flow-children: right;
+	width: fill-parent-flow( 1.0 );
+	vertical-align: center;
+	padding: 10px 4px 8px 12px;
+}
+
+.Header .HeaderText .TitleContainers
+{
+	horizontal-align: center;
+	flow-children: down;
+}
+
+.Header .HeaderText Label
+{
+	font-size: 16px;
+	text-shadow: 0px 1px 6px black;
+}
+
+.Header .HeaderText .Title
+{
+	text-transform: uppercase;
+	letter-spacing: 1px;
+	color: white;
+	font-family: titleFont;
+	height: 25px;
+	text-overflow: shrink;
+}
+
+.Header .HeaderText .Subtitle
+{
+	font-size: 14px;
+	text-transform: uppercase;
+	letter-spacing: 1px;
+	color: white;
+	font-weight: thin;
+}
+
+.InventoryAugmentsButton
+{
+	width: 48px;
+	height: width-percentage( 100% );
+	margin-left: 32px;
+	vertical-align: bottom;
+	margin-bottom: 112px;
+	border-radius: 50%;
+	transform: scale3d( .85, .85, 1 );
+	transition-property: transform;
+	transition-duration: 0.1s;
+	tooltip-position: top;
+	overflow: noclip;
+}
+
+.InventoryAugmentsButton .InventoryAugmentsButtonBG
+{
+	width: 100%;
+	height: 100%;
+	border-radius: 50%;
+	border: 1.5px solid #eeae36;
+	background-color: gradient( linear, 0% 20%, 0% 100%, from( #000000 ), to( #000000 ) );
+	transition-property: background-color, border, box-shadow;
+	transition-duration: 0.1s;
+	overflow: noclip;
+}
+
+.InventoryAugmentsButton:hover
+{
+	box-shadow: 0px 0px 8px 0px #f7ba48bd;
+}
+
+.InventoryAugmentsButton:hover .InventoryAugmentsButtonBG
+{
+	background-color: gradient( linear, 0% 20%, 0% 100%, from( #ffd27a ), to( #fae4b9 ) );
+	border: 1.5px solid #ffd27a;
+}
+
+.InventoryAugmentsButton:hover .InventoryAugmentsIcon
+{
+	transition-property: transform;
+	transition-duration: 0.1s;
+	transform: scale3d( 1.3, 1.3, 1 );
+	brightness: 1.2;
+	animation-name: BackpackJiggle;
+	animation-duration: 1s;
+	animation-timing-function: ease-in-out;
+	animation-iteration-count: infinite;
+}
+
+.InventoryAugmentsButton:active .InventoryAugmentsButtonBG
+{
+	background-color: gradient( linear, 0% 20%, 0% 100%, from( #69533a ), to( #795e45 ) );
+	border: 1.5px solid #be8b2b;
+}
+
+.InventoryAugmentsButton .InventoryAugmentsIcon
+{
+	width: 100%;
+	height: 100%;
+	horizontal-align: center;
+	vertical-align: center;
+	overflow: noclip;
+	transition-property: brightness, transform;
+	transition-duration: 0.1s;
+	transform: scale3d( 1.0, 1.0, 1 );
+}
+
+.SocketContainer .Socket.DropTarget
+{
+	box-shadow: inset 0px 0px 16px 0px rgba(125, 255, 143, 0.35);
+	wash-color: #d0ffd6;
+}
+
+.SocketContainer .Socket.InvalidDropTarget
+{
+	box-shadow: inset 0px 0px 16px 0px rgba(255, 107, 107, 0.35);
+	wash-color: #ffd0d0;
+}
+
+.StashSection
+{
+	width: 100%;
+	horizontal-align: center;
+	background-color: black;
+	background-color: gradient( radial, 50% 100%, 0% 0%, 50% 150%, from( #332038 ), to( #110E12 ) );
+	border-top: 1px solid rgba(85, 74, 59, 0.5);
+	box-shadow: inset 0px 2px 12px rgba(0, 0, 0, 0.5);
+}
+
+.NoStash .StashSection
+{
+	visibility: collapse;
+}
+
+.StashSection .StashSectionBackgroundTexture
+{
+	ignore-parent-flow: true;
+	width: 100%;
+	height: 100%;
+	background-image: url("s2r://panorama/images/events/dark_carnival/textures/texture_woodgrain_png.vtex");
+	background-size: 400px;
+	-s2-mix-blend-mode: overlay;
+}
+
+.StashSection .StashContents
+{
+	horizontal-align: center;
+	flow-children: right;
+	overflow: scroll clip;
+	padding: 0px 24px;
+}
+
+.StashSection .StashContents HorizontalScrollBar
+{
+	height: 8px;
+}
+
+.StashSection .StashHeader
+{
+	flow-children: down;
+	vertical-align: center;
+	margin-right: 24px;
+}
+
+.StashSection .StashTitle
+{
+	text-transform: uppercase;
+	letter-spacing: 1px;
+	color: white;
+	font-family: titleFont;
+	font-size: 16px;
+	text-shadow: 0px 1px 6px black;
+}
+
+.StashSection .StashSubtitle
+{
+	font-size: 16px;
+	color: #a0a4b0;
+	text-shadow: 0px 1px 6px black;
+}
+
+.StashSection .StashList
+{
+	flow-children: right;
+	horizontal-align: center;
+}
+
+.StashEntry
+{
+	width: 64px;
+	height: 64px;
+	margin: 3px -12px;
+	transition-property: brightness, border;
+	transition-duration: 0.1s;
+}
+
+.StashEntry:hover
+{
+	brightness: 2;
+}
+
+.StashEntry .StashItemImage
+{
+	vertical-align: center;
+}
+
+.StashEntry.IsTool .StashAugmentImage
+{
+	visibility: collapse;
+}
+
+.StashEntry.IsAugment .StashItemImage
+{
+	visibility: collapse;
+}
+
+.StashEntry .StashCount
+{
+	horizontal-align: right;
+	vertical-align: bottom;
+	margin: 0px 3px 1px 0px;
+	font-size: 13px;
+	font-weight: bold;
+	color: white;
+	text-shadow: 1px 1px 2px 2.0 black;
+}
+
+.StashEntry.SingleItem .StashCount
+{
+	visibility: collapse;
+}
+
+.AugmentStashPile
+{
+	width: 100px;
+	height: fit-children;
+	overflow: noclip;
+	horizontal-align: right;
+	margin-bottom: 0px;
+	vertical-align: bottom;
+	padding-left: 12px;
+}
+
+.AugmentStashPile.EmptyStash
+{
+	opacity: 0.4;
+}
+
+.AugmentStashPile .StashPileImages
+{
+	width: 79px;
+	height: 121px;
+	margin-bottom: -2px;
+	vertical-align: top;
+	horizontal-align: left;
+	flow-children: right;
+	overflow: noclip;
+}
+
+.AugmentStashPile .StashPileColumn
+{
+	flow-children: down;
+	overflow: noclip;
+}
+
+.AugmentStashPile .StashPileColumn:nth-child(2)
+{
+	z-index: -1;
+	margin-left: -10px;
+	margin-top: 18px;
+}
+
+.AugmentStashPile .StashPileImage
+{
+	width: 42px;
+	height: 42px;
+	margin: 0px;
+	margin-right: 0px;
+	margin-left: 0px;
+	margin-top: -4px;
+	border-radius: 2px;
+	transition-property: brightness, transform;
+	transition-duration: 0.1s;
+}
+
+.AugmentStashPile .StashPileImage:nth-child(1)
+{
+	margin-top: 0px;
+	z-index: 10;
+}
+
+.AugmentStashPile .StashPileImage:nth-child(2)
+{
+	z-index: 8;
+}
+
+.AugmentStashPile .StashPileImage.Pulsing
+{
+	animation-name: StashItemPulse;
+	animation-duration: 1.6s;
+	animation-timing-function: ease-in-out;
+	animation-iteration-count: infinite;
+}
+
+.AugmentStashPile .StashPileImage:hover
+{
+	brightness: 1.6;
+	animation-name: StashGearJiggle;
+	animation-duration: 1s;
+	animation-timing-function: ease-in-out;
+	animation-iteration-count: infinite;
+	transform: scale3d( 1.1, 1.1, 1 );
+	z-index: 20;
+}
+
+.AugmentStashPile .StashPileCount
+{
+	horizontal-align: right;
+	vertical-align: bottom;
+	margin: 0px 0px -2px 0px;
+	font-size: 14px;
+	font-weight: bold;
+	color: white;
+	text-shadow: 1px 1px 2px 2.0 black;
+	visibility: collapse;
+}
+
+.AugmentStashPile.EmptyStash .StashPileCount
+{
+	visibility: collapse;
+}
+
+.SocketContainer.StashDragDisplay
+{
+	width: 230px;
+	z-index: 100;
+	opacity: 0.9;
+}
+
+@keyframes 'StashGearJiggle'
+{
+	0%
+	{
+		transform: rotateZ( 0deg );
+	}
+	
+	15%
+	{
+		transform: rotateZ( -8deg );
+	}
+	
+	35%
+	{
+		transform: rotateZ( 6deg );
+	}
+	
+	55%
+	{
+		transform: rotateZ( -3deg );
+	}
+	
+	75%
+	{
+		transform: rotateZ( 1.5deg );
+	}
+	
+	100%
+	{
+		transform: rotateZ( 0deg );
+	}
+	
+}
+
+@keyframes 'BackpackJiggle'
+{
+	0%
+	{
+		transform: rotateZ( 0deg ) scale3d( 1.3, 1.3, 1 );
+	}
+	
+	15%
+	{
+		transform: rotateZ( -8deg ) scale3d( 1.3, 1.3, 1 );
+	}
+	
+	35%
+	{
+		transform: rotateZ( 6deg ) scale3d( 1.3, 1.3, 1 );
+	}
+	
+	55%
+	{
+		transform: rotateZ( -3deg ) scale3d( 1.3, 1.3, 1 );
+	}
+	
+	75%
+	{
+		transform: rotateZ( 1.5deg ) scale3d( 1.3, 1.3, 1 );
+	}
+	
+	100%
+	{
+		transform: rotateZ( 0deg ) scale3d( 1.3, 1.3, 1 );
+	}
+	
+}
+
+@keyframes 'StashItemPulse'
+{
+	0%
+	{
+		transform: scale3d( 1, 1, 1 );
+		brightness: 1;
+	}
+	
+	10%
+	{
+		transform: scale3d( 1.12, 1.12, 1 );
+		brightness: 1.5;
+	}
+	
+	20%
+	{
+		transform: scale3d( 1, 1, 1 );
+		brightness: 1;
+	}
+	
+	30%
+	{
+		transform: scale3d( 1.12, 1.12, 1 );
+		brightness: 1.5;
+	}
+	
+	40%
+	{
+		transform: scale3d( 1, 1, 1 );
+		brightness: 1;
+	}
+	
+	100%
+	{
+		transform: scale3d( 1, 1, 1 );
+		brightness: 1;
+	}
+	
+}
+

@@ -1,0 +1,296 @@
+<!-- xml reconstructed by Source 2 Viewer 0.0.0.0 - https://valveresourceformat.github.io -->
+<root>
+	<styles>
+		<include src="s2r://panorama/styles/dotastyles.vcss" />
+		<include src="s2r://panorama/styles/hudstyles.vcss" />
+		<include src="s2r://panorama/styles/events/dark_carnival/dark_carnival_shared.vcss" />
+		<include src="s2r://panorama/styles/custom_game/dota_hud_dark_carnival_game_mode_shop.vcss" />
+	</styles>
+	<scripts>
+		<include src="s2r://panorama/scripts/hud/dota_hud_dark_carnival_game_mode_shop.vts" />
+	</scripts>
+	<snippets>
+		<snippet name="BasicItemSnippet">
+			<Panel class="BasicItem">
+				<Panel class="BasicItemBacking InnerPanelBackground NoBorder">
+					<Panel class="InnerPanelBackgroundInner" />
+				</Panel>
+				<Panel class="BasicItemBacking InnerPanelBackground NoBorder White">
+					<Panel class="InnerPanelBackgroundInner" />
+				</Panel>
+				<Panel class="AntiqueRaysFullContainer">
+					<DOTAScenePanel class="AntiqueRaysFull" hittest="false" map="scenes/ui_generic_rays" camera="shot_camera" particleonly="true" />
+				</Panel>
+				<Panel class="BasicItemTitleContainer">
+					<Panel class="BasicItemTitleBacking" hittest="false" />
+					<Label text="{s:item_name}" class="BasicItemName" />
+					<Button id="LockButton" class="ItemLockButton" onmouseover="UIShowTextTooltip( #DarkCarnival_PinShopItemDescription )" onmouseout="UIHideTextTooltip()">
+						<Image class="ItemLockIcon" src="s2r://panorama/images/control_icons/24px/pin.vsvg" scaling="stretch-to-fit-preserve-aspect" hittest="false" />
+					</Button>
+				</Panel>
+				<Panel class="ItemImageContainer">
+					<Panel class="BasicItemImageWrap">
+						<DOTAScenePanel class="AntiqueRays" hittest="false" map="scenes/ui_generic_rays" camera="shot_camera" particleonly="true" />
+						<Panel id="BasicItemImageContainer" class="AntiqueBadgeContainer">
+							<DOTAItemImage id="BasicItemImage" class="BasicItemImage" scaling="stretch-to-fit-preserve-aspect" showtooltip="true" />
+							<Image class="AntiqueBadge" src="s2r://panorama/images/events/dark_carnival/pve/icons/antique_badge_png.vtex" scaling="stretch-to-fit-preserve-aspect" hittest="false" />
+						</Panel>
+					</Panel>
+					<Panel id="UpgradeList" />
+				</Panel>
+				<Panel class="TreeCostContainer">
+					<Label text="#DarkCarnival_Shop_TreeCostTotal" class="TreeCostTitle" />
+					<Label text="{d:tree_gold_cost}" class="TreeCostLabel" />
+					<Image class="TreeCostGoldIcon CurrencyIcon Gold" src="s2r://panorama/images/hud/reborn/gold_large_png.vtex" scaling="stretch-to-fit-preserve-aspect" />
+				</Panel>
+				<Panel class="ItemComponentColumn">
+					<Panel class="VerticalLine" />
+					<Panel id="ItemComponentContainer" />
+				</Panel>
+			</Panel>
+		</snippet>
+		<snippet name="EnchantmentItemScroll">
+			<Panel class="EnchantmentScroll SpecialItem">
+				<DOTAItemImage id="BasicItemImage" class="ScrollItemImage" scaling="stretch-to-fit-preserve-aspect" showtooltip="false" />
+				<DOTADarkCarnivalAugmentDetails id="AffixDetailsContainer" class="PurchaseDetailsContainer Shop Context_Shop" showprice="true" />
+				<Panel class="GoldContainer">
+					<Label text="{d:scroll_cost}" class="GoldLabel" />
+					<Image class="CurrencyIcon Gold" src="s2r://panorama/images/hud/reborn/gold_large_png.vtex" scaling="stretch-to-fit-preserve-aspect" />
+				</Panel>
+			</Panel>
+		</snippet>
+		<snippet name="LimitedTimeOfferItem">
+			<Panel class="LimitedTimeOffer">
+				<Panel class="LimitedTimeOfferBody SpecialItem">
+					<Panel class="PurchaseDetailsContainer OfferDetails">
+						<Panel class="LeftRightFlow FullWidth">
+							<Panel id="OfferItemImageContainer" class="SocketedItemImage AntiqueBadgeContainer">
+								<Panel class="SouvenirIconBackground" hittest="false" />
+								<DOTAItemImage id="BasicItemImage" class="OfferItemImage" scaling="stretch-to-fit-preserve-aspect" showtooltip="true" />
+								<Panel id="AffixSocketContainer" class="AffixSocketContainer" hittest="false" />
+								<Image class="AntiqueBadge" src="s2r://panorama/images/events/dark_carnival/pve/icons/antique_badge_png.vtex" scaling="stretch-to-fit-preserve-aspect" hittest="false" />
+							</Panel>
+							<Panel class="OfferInfo">
+								<Label text="{s:item_name}" class="OfferItemName" />
+							</Panel>
+						</Panel>
+					</Panel>
+					<Label text="{s:rarity_name}" class="BasicRarityName" />
+					<Panel class="CenterAlign LeftRightFlow OfferCostRow">
+						<Label text="{d:offer_original_cost}" class="OfferOriginalCostLabel" />
+						<Panel class="PriceChangeArrow" />
+						<Label text="{d:offer_cost}" class="GoldLabel" />
+						<Image class="CurrencyIcon Gold" src="s2r://panorama/images/hud/reborn/gold_large_png.vtex" scaling="stretch-to-fit-preserve-aspect" />
+					</Panel>
+				</Panel>
+				<Label text="#DarkCarnival_Shop_Discount" class="DiscountBanner" hittest="false" />
+			</Panel>
+		</snippet>
+		<snippet name="FinalItemSnippet">
+			<Panel class="FinalItem">
+				<Panel class="LeftRightFlow">
+					<Panel class="HorizontalLine" />
+					<Panel id="FinalItemImageContainer" class="AntiqueBadgeContainer">
+						<DOTAItemImage id="FinalItemImage" class="FinalItemImage" scaling="stretch-to-fit-preserve-aspect" showtooltip="true" />
+					</Panel>
+				</Panel>
+			</Panel>
+		</snippet>
+		<snippet name="ItemComponentSnippet">
+			<Panel class="ItemComponent">
+				<Panel class="ItemComponentBody">
+					<Panel class="ItemComponentBodyContents">
+						<Panel id="ItemComponentImageContainer" class="SocketedItemImage AntiqueBadgeContainer">
+							<DOTAItemImage id="ItemComponentImage" class="ItemComponentImage" scaling="stretch-to-fit-preserve-aspect" showtooltip="false" />
+							<Panel id="AffixSocketContainer" class="AffixSocketContainer" hittest="false" />
+							<Image class="AntiqueBadge" src="s2r://panorama/images/events/dark_carnival/pve/icons/antique_badge_png.vtex" scaling="stretch-to-fit-preserve-aspect" hittest="false" />
+						</Panel>
+						<Panel class="ComponentInfo">
+							<Label class="ComponentName" text="{s:component_name}" />
+							<DOTAItemImage id="CraftIcon" class="CraftIcon" scaling="stretch-to-fit-preserve-aspect" showtooltip="false" hittest="false" />
+							<Label class="ComponentName CraftLabel" text="#DarkCarnival_Shop_Craft" />
+							<Panel class="GoldContainer">
+								<Label text="{d:component_original_gold_cost}" class="OriginalPriceLabel" />
+								<Panel class="PriceChangeArrow" />
+								<Label text="{d:component_gold_cost}" class="BasicItemGoldLabel" />
+								<Image class="BasicItemGoldIcon CurrencyIcon Gold" src="s2r://panorama/images/hud/reborn/gold_large_png.vtex" scaling="stretch-to-fit-preserve-aspect" />
+								<Label class="OwnedLabel" text="#DarkCarnival_Shop_Owned" />
+								<Panel class="GoldRowSpacer" />
+							</Panel>
+						</Panel>
+						<Image class="OwnedIcon" src="s2r://panorama/images/events/monster_hunter/icons/check_fancy.vsvg" />
+					</Panel>
+					<DOTADarkCarnivalAugmentDetails id="AffixDetailsContainer" class="PurchaseDetailsContainer Shop Context_Shop" showprice="true" />
+				</Panel>
+				<Label text="#DarkCarnival_Shop_Discount" class="DiscountBanner" hittest="false" />
+			</Panel>
+		</snippet>
+		<snippet name="ShopLifeHeart">
+			<Panel class="ShopLifeHeart" hittest="false">
+				<Panel class="ShopLifeHeartEmpty" hittest="false" />
+				<Panel class="ShopLifeHeartFilled" hittest="false" />
+			</Panel>
+		</snippet>
+		<snippet name="AffixSocket">
+			<Panel class="AffixSocket">
+				<Panel class="AffixSocketBackground" />
+				<Panel class="AffixSocketFill" />
+			</Panel>
+		</snippet>
+		<snippet name="RecipeItemSnippet">
+			<Panel class="RecipeItem">
+				<Panel class="ItemImageContainer">
+					<Panel id="RecipeItemImageContainer" class="AntiqueBadgeContainer">
+						<DOTAItemImage id="RecipeItemImage" class="RecipeItemImage" scaling="stretch-to-fit-preserve-aspect" showtooltip="true" />
+						<Image class="AntiqueBadge" src="s2r://panorama/images/events/dark_carnival/pve/icons/antique_badge_png.vtex" scaling="stretch-to-fit-preserve-aspect" hittest="false" />
+					</Panel>
+				</Panel>
+				<Panel class="PriceContainer">
+					<Panel class="DiscountContainer">
+						<Label text="{d:recipe_original_gold_cost}" class="OriginalPriceLabel" />
+					</Panel>
+					<Panel class="GoldContainer">
+						<Label text="{d:recipe_gold_cost}" class="BasicItemGoldLabel" />
+						<Image class="BasicItemGoldIcon CurrencyIcon Gold" src="s2r://panorama/images/hud/reborn/gold_large_png.vtex" scaling="stretch-to-fit-preserve-aspect" />
+					</Panel>
+				</Panel>
+			</Panel>
+		</snippet>
+		<snippet name="ShopDebugRowSnippet">
+			<Panel class="ShopDebugRow">
+				<DOTAItemImage id="ItemComponentImage" class="ItemComponentImage" scaling="stretch-to-fit-preserve-aspect" showtooltip="true" />
+				<Label class="ItemChance" text="{f:2:item_chance}%" />
+				<Label class="ItemFlags" text="{s:weight_flags}" />
+			</Panel>
+		</snippet>
+		<snippet name="ShopDebugAffixRowSnippet">
+			<Panel class="ShopDebugRow">
+				<DOTAAbilityImage id="AbilityImage" class="ItemComponentImage" showtooltip="true" />
+				<DOTAItemImage id="ItemImage" class="ItemComponentImage" scaling="stretch-to-fit-preserve-aspect" showtooltip="true" />
+				<Label class="AffixAbilityName" text="{s:ability_name}" />
+				<Label class="AffixWeight" text="weight {s:affix_weight}" />
+				<Label class="ItemChance" text="{f:2:affix_chance}%" />
+			</Panel>
+		</snippet>
+	</snippets>
+	<DOTADarkCarnivalShop>
+		<Panel id="ShopTab">
+			<Panel class="ShopTabBacking" hittest="false" />
+			<Panel id="ShopTabLetters" hittest="false" />
+		</Panel>
+		<Image class="ShopTabArrow Foreground" src="s2r://panorama/images/events/dark_carnival/pve/shop_tab_arrow_png.vtex" scaling="stretch-to-fit-preserve-aspect" hittest="false" />
+		<Image class="ShopTabArrow Foreground LightsOn" src="s2r://panorama/images/events/dark_carnival/pve/shop_tab_arrow_lightson_png.vtex" scaling="stretch-to-fit-preserve-aspect" hittest="false" />
+		<Panel id="ShopFrame">
+			<Panel class="ShopBody">
+				<Panel class="ShopWoodBackground">
+					<Panel class="ShopWoodBackgroundImage" />
+					<Panel class="ShopWoodBackgroundTexture" />
+				</Panel>
+				<Panel id="BasicItemsSection">
+					<Panel id="BasicItemsContainer" />
+					<Panel id="ExtraRecipesSection" class="ExtraRecipesSection" hittest="false">
+						<Label class="RecipeSectionText" text="#DarkCarnival_Shop_CraftableFromInventory" />
+						<Panel id="RecipeItemsContainer" />
+					</Panel>
+				</Panel>
+				<Panel id="SpecialsSection">
+					<Panel id="SpecialsSectionContainer">
+						<Panel class="SpecialsFramedGroup">
+							<Panel class="SpecialsInnerPanel" hittest="false">
+								<Panel class="SpecialsInnerPanelFill" hittest="false" />
+							</Panel>
+							<Panel class="SpecialsCategory AugmentsCategory" id="AugmentsCategory">
+								<Panel class="SpecialsCategoryTitle AugmentsTitle">
+									<Label class="SpecialsCategoryLabel" text="#DarkCarnival_Shop_Augments" onmouseover="UIShowTextTooltip( #DarkCarnival_Shop_AugmentsTooltip )" onmouseout="UIHideTextTooltip()" />
+									<Button id="SpecialsLockButton" class="ItemLockButton" onmouseover="UIShowTextTooltip( #DarkCarnival_PinShopItemDescription )" onmouseout="UIHideTextTooltip()">
+										<Image class="ItemLockIcon" src="s2r://panorama/images/control_icons/24px/pin.vsvg" scaling="stretch-to-fit-preserve-aspect" hittest="false" />
+									</Button>
+								</Panel>
+								<Panel class="SpecialsCategoryBody">
+									<Panel id="EnchantmentScrollsContainer" />
+								</Panel>
+							</Panel>
+							<Panel class="SpecialsCategory">
+								<Panel class="SpecialsCategoryTitle">
+									<Label class="SpecialsCategoryLabel" text="#DarkCarnival_Shop_LimitedTimeOffer" onmouseover="UIShowTextTooltip( #DarkCarnival_Shop_LimitedTimeOfferTooltip )" onmouseout="UIHideTextTooltip()" />
+									<Image id="LimitedTimeOfferLockButton" class="LockButton" src="s2r://panorama/images/control_icons/24px/pin.vsvg" scaling="stretch-to-fit-preserve-aspect" />
+								</Panel>
+								<Panel class="SpecialsCategoryBody">
+									<Panel id="LimitedTimeOffersContainer" />
+								</Panel>
+							</Panel>
+						</Panel>
+						<Panel class="SpecialsCategory" id="LivesCategory">
+							<Label class="SpecialsCategoryLabel" text="#DarkCarnival_Shop_Lives" />
+							<Panel class="SpecialsCategoryBody">
+								<Panel class="SpecialItem" id="LifeItem" onactivate="DOTADarkCarnivalBuyLife()" oncontextmenu="DOTADarkCarnivalBuyLife()">
+									<Panel class="PurchaseDetailsContainer">
+										<Panel class="ShopLivesHearts" hittest="false">
+											<Panel id="LivesHearts" class="ShopLivesHeartsRow" hittest="false" />
+											<Label class="ShopNextLifeLabel" text="+1" hittest="false" />
+										</Panel>
+									</Panel>
+									<Panel class="CenterAlign LeftRightFlow LifeCostRow">
+										<Label text="{d:life_cost}" class="GoldLabel" />
+										<Image class="CurrencyIcon Gold" src="s2r://panorama/images/hud/reborn/gold_large_png.vtex" scaling="stretch-to-fit-preserve-aspect" />
+									</Panel>
+									<Label class="LifeMaxLabel" text="#DarkCarnival_Shop_AtMaxLives" />
+								</Panel>
+							</Panel>
+						</Panel>
+					</Panel>
+				</Panel>
+				<Panel id="ShopDebugContainer">
+					<Panel class="ShopDebugTabs">
+						<Button id="DebugPossibleItemsTabButton" class="ShopDebugTabButton" onactivate="$(&apos;#ShopDebugContainer&apos;).SetHasClass(&apos;ShowAugmentWeights&apos;, false); $(&apos;#ShopDebugContainer&apos;).SetHasClass(&apos;ShowEnchantmentScrollWeights&apos;, false);">
+							<Label text="POSSIBLE ITEMS" />
+						</Button>
+						<Button id="DebugAugmentWeightsTabButton" class="ShopDebugTabButton" onactivate="$(&apos;#ShopDebugContainer&apos;).SetHasClass(&apos;ShowAugmentWeights&apos;, true); $(&apos;#ShopDebugContainer&apos;).SetHasClass(&apos;ShowEnchantmentScrollWeights&apos;, false);">
+							<Label text="AUGMENT WEIGHTS" />
+						</Button>
+						<Button id="DebugEnchantmentScrollWeightsTabButton" class="ShopDebugTabButton" onactivate="$(&apos;#ShopDebugContainer&apos;).SetHasClass(&apos;ShowAugmentWeights&apos;, false); $(&apos;#ShopDebugContainer&apos;).SetHasClass(&apos;ShowEnchantmentScrollWeights&apos;, true);">
+							<Label text="ENCHANTMENT SCROLL WEIGHTS" />
+						</Button>
+					</Panel>
+					<Panel id="DebugPossibleItemsTab" class="ShopDebugTab">
+						<Label class="ShopDebugHeading" text="POSSIBLE ITEMS:" />
+						<Panel id="DebugPossibleItems" class="ShopDebugList" />
+					</Panel>
+					<Panel id="DebugAugmentWeightsTab" class="ShopDebugTab">
+						<Label class="ShopDebugHeading" text="ITEM COMPONENT AUGMENT CHANCES (PER ROLL):" />
+						<Panel id="DebugComponentAffixes" class="ShopDebugList" />
+					</Panel>
+					<Panel id="DebugEnchantmentScrollWeightsTab" class="ShopDebugTab">
+						<Label class="ShopDebugHeading" text="ENCHANTMENT SCROLL AUGMENT CHANCES (PER ROLL):" />
+						<Panel id="DebugEnchantmentScrollAffixes" class="ShopDebugList" />
+					</Panel>
+				</Panel>
+				<Panel class="ShopWoodBackground" hittest="false" hittestchildren="false">
+					<Panel class="ShopWoodBorder" />
+				</Panel>
+			</Panel>
+			<Panel class="ActionsContainer">
+				<Button class="ToggleDebugButton" onactivate="$(&apos;#ShopDebugContainer&apos;).ToggleClass(&apos;Show&apos;);">
+					<Label text="DEBUG" />
+				</Button>
+				<Panel class="RerollButtonContainer">
+					<Panel class="TotalGoldContainer">
+						<Image class="CurrencyIcon Gold" src="s2r://panorama/images/hud/reborn/gold_large_png.vtex" scaling="stretch-to-fit-preserve-aspect" />
+						<Label class="CurrentGoldLabel" text="{d:player_gold}" />
+					</Panel>
+					<Button id="RerollItem" class="RerollButton" onactivate="DOTADarkCarnivalRerollShop()">
+						<Image class="RerollIcon" src="s2r://panorama/images/control_icons/24px/refresh.vsvg" scaling="stretch-to-fit-preserve-aspect" />
+						<Label class="RerollLabel" text="#DarkCarnival_Shop_Reroll" />
+						<Label text="{d:reroll_cost}" class="RerollCostLabel" />
+						<Image class="RerollGoldIcon CurrencyIcon Gold" src="s2r://panorama/images/hud/reborn/gold_large_png.vtex" scaling="stretch-to-fit-preserve-aspect" />
+						<Label text="#DarkCarnival_Shop_FreeRerolls" class="FreeRerollLabel" />
+					</Button>
+				</Panel>
+			</Panel>
+		</Panel>
+		<Panel class="ClosePopupButton" onactivate="DOTADarkCarnivalCloseShop()">
+			<Panel class="BorderInner" />
+			<Image class="CloseIcon" src="s2r://panorama/images/control_icons/24px/x_close.vsvg" scaling="stretch-to-fit-preserve-aspect" />
+		</Panel>
+	</DOTADarkCarnivalShop>
+</root>

@@ -1,6 +1,7 @@
 0 0 0 255
 0 1024
 0 2048
+0 = off, > 0 = detail on silhouette edges, < 0 = inverted (detail on surfaces facing the camera
 00 @P
 0000000088888888
 00P`P
@@ -37,6 +38,7 @@
 14CParticleInput
 14CPulseGraphDef
 14C_INIT_InitVec
+14C_OP_BeamNoise
 14C_OP_Diffusion
 14C_OP_ModelCull
 14C_OP_PlaneCull
@@ -402,7 +404,6 @@
 29C_OP_SpringToVectorConstraint
 2>e(6
 2D Orient
-2fffff
 30CPulseCell_Inflow_EventHandler
 30CPulseCell_Outflow_CycleRandom
 30C_INIT_RandomNamedModelElement
@@ -441,6 +442,7 @@
 32CParticleFunctionDefinitionTypedI13C_OP_CallbackE
 32CParticleFunctionDefinitionTypedI13C_OP_SetFloatE
 32CParticleFunctionDefinitionTypedI14C_INIT_InitVecE
+32CParticleFunctionDefinitionTypedI14C_OP_BeamNoiseE
 32CParticleFunctionDefinitionTypedI14C_OP_DiffusionE
 32CParticleFunctionDefinitionTypedI14C_OP_ModelCullE
 32CParticleFunctionDefinitionTypedI14C_OP_PlaneCullE
@@ -920,10 +922,10 @@
 3<IA><CMI
 3L?Zb
 3[A\A^A
+3basic_f
 3ffff
 3ffffff
 3|NSt3__117bad_function_callE
-4$fff
 40C_INIT_InitSkinnedPositionFromCPSnapshot
 40C_OP_SetFloatAttributeToVectorExpression
 40s: Age: %6.2f, asleep: %s next sleep %6.2f NumActive: %3d, flags %d, Bounds Center: (%.2f,%.2f,%.2f) (0x%p
@@ -952,12 +954,10 @@
 47C_INIT_RemapInitialDirectionToTransformToVector
 47C_INIT_RemapInitialTransformDirectionToRotation
 4@ffff
-4D+|$0I
 4d -  %s
 4ffff
 4fffff
 4ffffff
-4vffff
 4vfffff
 4y2fff
 5&YA1A
@@ -969,9 +969,9 @@
 52C_INIT_RemapParticleCountToNamedModelMeshGroupScalar
 5ffff
 5fffff
-5識N灰5讀N
 6fffff
 6ffffff
+6搜K瞠6摘K
 7 Segment
 7?sk3mx>>*vn[9d
 7bad_function_callE
@@ -987,10 +987,10 @@
 8ffff
 8fffff
 8ffffff
-9@@PP0
 9C_OP_Cull
 9C_OP_Spin
 9ISequence
+9ffffff
 A minimum on particle simulation time, particle simulation happening more frequently than this will lerp
 A string associated with this Cursor, to use later for remote Kill or Wait requests. Cursors can have any number of Tags associated with them
 A#4$L
@@ -1023,8 +1023,7 @@ ANIMATION_TYPE_FIXED_RATE
 ANIMATION_TYPE_MANUAL_FRAMES
 APPSYSTEM: In ConnectInterfaces(), s_nRegistrationCount is %d
 ARARAp
-ARASARARARARAp
-ARATBRATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARAZARAp
+ARASARARARARDp
 ARAYA
 ARAYASASASAp
 ARA\ARA\ARAYATB
@@ -1036,24 +1035,24 @@ ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'
 ARA`:AZAUA`/A
 ARBRA
 ASARAV
-ASARB`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARARBRA`)ARA`*ARA`)ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARAWA` ARA`(ARA`(ARA`(ARAWA` ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(AVAZAXARASA
 ASASASA[A`YA
 ASASAp
+ASATB`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARARBRA`)ARA`*ARA`)ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARAWA` ARA`(ARA`(ARA`(ARAWA` ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(AYA`@AZA
 ASAUASA`;A
 ASA]ASA
 ASA]ASASASASAUASA
 ASA]ASA`{A
-ASA]A[A[A
-ASA`1ASA
+ASA]A[A[A]ASAUASAWASASAUA`7AUARB`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARBRA`(ARA`'ARA`(ARA`(ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARAWA
+ASA`3ASA
 ASA`OASAWASASA]A
 ASA`wA]A
 ASYNC_FIRE_AND_FORGET
 ATBRATARATARATARASAYAYAWAXB`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARASASAYAWAWA
 ATBRATARATARATARATARATARATARATARATARARB`(ARA\BTAp
+ATBRATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARAZARAp
 ATBRATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARA`%AWAUAYAp
 ATBRATARATARATARATARATARATARATARATARATARATARATARATARAp
 ATBRATARATARATARATARATARAZAp
-AUASAWASASAUA`7AUARB`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARBRA`(ARA`'ARA`(ARA`(ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARA`'ARAWA
 AUASAYAUA[ASASASAUASASASAYAUA`FATBRATARATARATARATARATARATARATARATARATARATARATARATARATARATARBSBZAp
 AUAUASAUAUASASASASA[AUAp
 AUAUAUAUAUAWAUAUAWAUAUAUASA
@@ -1117,7 +1116,7 @@ A\A]A^A
 A\A^A
 A]ASASA
 A`(ARASA
-A`(BWA`@ATARA`MARA`MARA`FARA`FARA`FARA`FARA`FARA`FARA`FARA`FARA`FARA`FARA`FARA`FARA`FARA`FARA`FARA`FARA`FARA`FARA`FARA`GARA`FARA`FARA`FARA`FARA`FARA`FARA`FARA`GARA`FARA`FARA`FARA`FARA`FARAZARA`+AZBRBZBRA
+A`(BWA`@ATARA`MARA`MARA`FARA`FARA`FARA`FARA`FARA`FARA`FARA`FARA`FARA`FARA`FARA`FARA`FARA`FARA`FARA`FARA`FARA`FARA`GARA`FARA`FARA`FARA`FARA`FARA`FARA`FARA`FARA`GARA`FARA`FARA`FARA`FARA`FARAZARA`+AZBRBZBRA
 A`)A`mA`#A]ASA
 A`5A`yA
 A`OASA`5A`cA
@@ -1137,6 +1136,7 @@ Address of m_Children.m_pHead: [%p
 After the real remainder, how many additional digits should we continue to append to create additional visual movement
 Age - Oldest
 Aggregation Position
+Al&qgw
 AlignedByteArray not properly aligned
 All Particle Systems
 All values connected to this node must be 'observable'. Variables on this graph will be automatically promoted to observable. Other value nodes must take an explicit context, look for those nodes with a corresponding icon
@@ -1214,6 +1214,7 @@ Avg. Render (us
 Avg. Sim (us
 Avoid Vertical Axis Singularity
 A A A
+BARASAp
 BBOX_DIMENSIONS
 BBOX_MINS_MAXS
 BBOX_RADIUS
@@ -1225,6 +1226,8 @@ BDv$L
 BDv9L
 BDvQL
 BDwqH
+BEAM_NOISE_PATH_POSITION_CLOSEST_POINT
+BEAM_NOISE_PATH_POSITION_PARTICLE_ORDER
 BIND_LAMBDA
 BLURFILTER_BOX
 BLURFILTER_GAUSSIAN
@@ -1259,6 +1262,7 @@ Base Properties
 Base Pulse Domain
 Base for falling back to cheaper effects under load
 BaseDomain
+BeamNoisePathPosition_t
 Begin testing a condition composed of Observable values. Continues checking until canceled
 Begin testing a condition composed of Observable variable references. Continues checking until true
 Begin testing a value composed of Observable values. Continues checking until canceled
@@ -1373,7 +1377,6 @@ CParticleFunctionOperator
 CParticleFunctionPreEmission
 CParticleFunctionRenderer
 CParticleInput
-CParticleMassCalculationParameters
 CParticleModelInput
 CParticleNamedValueRef
 CParticleObjectDesc
@@ -1389,8 +1392,6 @@ CParticleTransformInput::MEmitKV3TransferPreLoadFn failed
 CParticleVariableRef
 CParticleVecInput
 CParticleVecInput::MEmitKV3TransferPreLoadFn failed
-CParticleVecInputEvaluator
-CParticleVecInputEvaluator(m_nHeadPadding=%d
 CParticleVisibilityInputs
 CPathParameters
 CPerParticleFloatInput
@@ -1680,6 +1681,7 @@ C_INIT_VelocityRandom
 C_OP_AlphaDecay
 C_OP_AttractToControlPoint
 C_OP_BasicMovement
+C_OP_BeamNoise
 C_OP_BoxConstraint
 C_OP_CPOffsetToPercentageBetweenCPs
 C_OP_CPVelocityForce
@@ -2003,10 +2005,12 @@ Clamp scalar
 Clamp vector
 Class data is a '%s', not a table
 Class does not allow allocation from its schema binding
+Classic Beam Noise
 ClientLocalServerAccess001
 ClientServerSharedHandleSystem001
 ClientToolsInfo_001
 Closed loop
+Closest point on path
 ClosestPointTestType_t
 Cluster Cooldown Time
 Collection Age
@@ -2087,7 +2091,7 @@ Cull relative to model
 Cull relative to plane
 Cull relative to ray trace environment
 Cull relative to sky visibility
-Cull relative to sphere
+Cull relative to sphere or capsule
 Cull when crossing plane
 Cull when crossing sphere
 Culled on Spawn
@@ -2105,52 +2109,43 @@ D$ A;]t
 D$ D;xx
 D$ E1
 D$ Ic
-D$ fA
 D$ yQD
 D$(D;ht
 D$(ffff
 D$,A9
 D$09D
 D$09D$(t
-D$0Hc@X
-D$0Hc@XH
+D$0I;D$(t
 D$0Ic
 D$0fA
+D$0fffff
 D$0u#H
 D$<D9m
-D$<iD$8
 D$@Lc3E
 D$@fff
-D$@ffff
-D$@u1A
+D$HHcD$PH
+D$Hu1A
+D$LiD$H
 D$P0f
 D$PE1
 D$PIcFXI
 D$PfA
 D$PfD
+D$Pu"z
 D$Pu%z#H
+D$P~3Ic
 D$`E1
 D$`Hc
-D$`HcH\A
-D$`fA
-D$`fE
 D$`ffff
 D$ht2A
 D$pHc
-D$pHcD$8H
 D$pHcD$xH
-D$pHcH
 D$pIc
-D$pfD
-D$pfE
 D$pteA
-D9l$8M
 D;D$ r
-D;D$0
-D;d$P
-D;l$0
+D;L$X
+D;d$X
 D;{tM
-DARASAp
 DATA_CONST
 DEBUG-Only
 DETACH_REGISTER
@@ -2303,7 +2298,6 @@ EXPORTSYSTEM_INTERFACE_VERSION_001
 EarlyInit_Tier0
 EconItemToolModel_001
 Effect Config
-Elapsed time = %f
 Electrified
 Element Access R%d <- R%d[R%d
 Emission
@@ -2394,6 +2388,8 @@ Failed to allocate an instance of a class of type '%s
 Failed to allocate an instance of class '%s' (type '%s
 Failed to init snapshot data for resource '%s
 Failed to save unsupported class
+Features/GPUParticles
+Ffffff
 Fifty Percent/Zero Percent Distance
 FillAttr
 Finalize Bricks
@@ -2517,7 +2513,7 @@ Gravity
 Greater Than
 Green Channel
 Green with Green as Alpha
-H;L$(taH
+H95PZ
 H=vmdlI
 H=vpcfL
 HAC K  Unused Binding
@@ -2567,9 +2563,6 @@ HcD$8L
 HcD$<H
 HcD$HH
 HcD$LH
-HcD$`H
-HcD$`L
-HcG`A
 HcH(H9
 HcH(I9
 HcHXH9
@@ -2597,9 +2590,9 @@ HcT$0H
 HcT$0H9
 Hc\$HH
 Hct$(H
-Hct$`H
 Hct$dH
 Hc|$4H
+Height where detail fade starts (object space units above origin, a TF character is ~80 tall). Unsigned - direction comes from $SFXDetailFadeDistance. Can be -ve to start fade below feet. Ignored when fade distance is 0
 HelpSystem_001
 Hffff
 Hffffff
@@ -2612,8 +2605,8 @@ HitboxLerpType_t
 Hitboxes fall back to collision hulls
 Hitboxes fall back to render bounds
 Hitboxes fall back to snapshot
-HkD$P8H
-Hk\$P8H
+HkD$`8H
+Hk\$`8H
 Honors the per-particle radius (multiplied by radius scale) but is more expensive to render.  Some particles with large radii can make things much costlier
 HostStateMgr001
 How aggressive the switch to fallbacks will be depending on how far over the cl_particle_sim_fallback_threshold_ms the sim time is.  Higher numbers are more aggressive
@@ -2621,7 +2614,6 @@ How many cursors to track history for before the oldest is evicted
 Hu[zY
 Hybrid Box/Capsule
 Hybrid RT + Depth Buffer
-I		 J
 I cannot be refracted through refracting objects like water
 IKV3TransferInterface_EHandle_Load
 IKV3TransferInterface_EHandle_Save
@@ -2656,7 +2648,6 @@ IcD$@D9
 IcD$X
 IcD$XH
 IcD$XI9
-IcD$`H
 IcD$tI9
 IcD$|H
 IcEtH9
@@ -2666,7 +2657,6 @@ IcG@H9
 IcGX;D$P}PA
 IcL$X1
 IcL$XH
-IcL$\H
 IcM(D9
 IcMtH9
 IcNtH9
@@ -2756,7 +2746,7 @@ Invoke%d: Cell%d %s
 Invoke%d: LibraryFunc %s
 IsSceneAnimatableObject
 JUMP_COND
-Jffffff
+Jffff
 Jump to Instr I%d
 JumpOrLeap( C%d:I%d
 KAT	KAT	KAT	KAT	K
@@ -2781,15 +2771,11 @@ Kill Particle
 Killed
 Killed by Cull
 Killed on Collision
-L$ HcT$(H
+K嵐4吸K廠4
+L$ I+L
 L$ fB
-L$ tMH
 L$$ffff
-L$$uFH
 L$(ffffff
-L$0HcAdA
-L$0HcIXH
-L$0tMH
 L$0tS
 L$@Hc
 L$@fB
@@ -2798,12 +2784,15 @@ L$PIcFXI
 L$THc
 L$Tffff
 L$WLc
+L$`Ai
+L$`uFH
 L$ht2A
 L$|xjA
 L3 I9
 L9(tTI
+L9l$`L
 L9t$@t
-L9t$Ht
+L9t> u
 L=33s
 L?20CBaseRendererSource2
 LAST_SERIALIZED_CODE
@@ -2830,7 +2819,6 @@ Last/Newest Particle
 LastValid
 Lazily Cull on Float Comparison
 Lc'A9
-Lc5d!B
 LcD$ L
 LcL$(I
 LcM Hc
@@ -2841,6 +2829,7 @@ Lct$@E9
 Leaf Type
 Leap to Chunk C%d
 Left Hand
+Length of detail fade (object space units) above $SFXDetailFadeStart. 0 = off, > 0 = no detail below start, fading to full detail at start + distance, < 0 = opposite (full detail below start, fading out by start + |distance
 Lerp attribute to other attribue
 Lerp endcap scalar
 Lerp endcap vector
@@ -2893,8 +2882,6 @@ LoggingSystem_RegisterLoggingChannel
 Lumens
 Lumens Per Meter
 Luminance
-LĉD$8D
-Lωt$lD
 M	'E1
 M9v t[H
 MANUAL_ANIMATION_FRAME
@@ -2930,7 +2917,6 @@ MODEL_RENDER_HELPER_PTR_4
 MOD_FLOAT
 MOD_INT
 MObsoleteParticleFunction
-MPHcCXI
 MPIc@XI
 MParticleAdvancedField
 MParticleHelpField
@@ -2942,6 +2928,7 @@ MParticleRequireDefaultArrayEntry
 MPropertyAttributeChoiceName
 MPropertyAttributeEditor
 MPropertyAttributeRange
+MPropertyAttributeSuggestionName
 MPropertyAutoExpandSelf
 MPropertyAutoRebuildOnChange
 MPropertyColorPlusAlpha
@@ -2991,7 +2978,6 @@ Mask Shot Hull (non-raycasted
 Mask Solid
 Mask Solid and Water
 Mask Water
-Mass controls
 Material
 Material Group
 MaterialProxyType_t
@@ -3135,6 +3121,8 @@ NSt3__110__function6__funcIZNK10ObjectTree11CObjectTreeIiN19CParticleCollection2
 NSt3__110__function6__funcIZNK18C_OP_ClientPhysics8OnCreateEP19CParticleCollectionPvEUlP19IParticleCollectionS5_E_NS_9allocatorIS8_EEFvS7_S5_EEE
 NSt3__110__function6__funcIZNK23C_OP_IntraParticleForce9AddForcesEP11FourVectorsP19CParticleCollectionRK19CUtlLocalStackArrayIDv4_fLi1EEifPvE3$_1NS_9allocatorISD_EEFvPK25ObjectPairCollisionList_tEEE
 NSt3__110__function6__funcIZNK26C_OP_VelocityMatchingForce7OperateEP19CParticleCollectionfPvE3$_5NS_9allocatorIS6_EEFvPK25ObjectPairCollisionList_tEEE
+NSt3__113basic_filebufIcNS_11char_traitsIcEEEE
+NSt3__113basic_fstreamIcNS_11char_traitsIcEEEE
 NSt3__120__shared_ptr_emplaceI18CPulseStructLayoutNS_9allocatorIS1_EEEE
 NSt3__120__shared_ptr_pointerIP19IReadBufferCallbackZ23DoNotDeleteReadCallbackIS1_ENS_10shared_ptrIT_EEPS5_EUlS2_E_NS_9allocatorIS1_EEEE
 NULL CELL
@@ -3170,7 +3158,6 @@ Noise animation time scale
 Noise force
 Noise scalar
 Noise vector
-Nominal radius value
 Normal
 Normal Map
 Normal Scaling Force
@@ -3380,8 +3367,6 @@ PARTICLE_MASK_SHOT_HULL
 PARTICLE_MASK_SOLID
 PARTICLE_MASK_SOLID_WATER
 PARTICLE_MASK_WATER
-PARTICLE_MASSMODE_RADIUS_CUBED
-PARTICLE_MASSMODE_RADIUS_SQUARED
 PARTICLE_MULTISEGMENT_SEG_COUNT_14
 PARTICLE_MULTISEGMENT_SEG_COUNT_16
 PARTICLE_MULTISEGMENT_SEG_COUNT_7
@@ -3600,7 +3585,6 @@ PFuncVisualizationType_t
 PGDInstruction_t
 PIc@XH
 PIc@XI
-PIcFXH
 PM_TYPE_CONTROL_POINT
 PM_TYPE_COUNT
 PM_TYPE_INVALID
@@ -3613,8 +3597,8 @@ PP@@@PP0@@PP
 PP@@PP
 PP@@PP@@PP
 PPPPPPPPPPPPPPPP PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP
-PPPPPPPPPPPPPPPPPPPPPP PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP PPPPPPPPPPPPP
-PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP
+PPPPPPPPPPPPPPPPPPPPPP PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP PPPPPPPPPPPPP
+PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP
 PRECIPITATION
 PREV_XYZ
 PRIVATE
@@ -3721,6 +3705,7 @@ Particle System Perf
 Particle effect %s setting count to %d
 Particle initializers always run. Previously, some initializers would silently be skipped
 Particle needs recompiling: '%s
+Particle order
 Particle system '%s' ran out of dynamic attributes. It probably has more than 4 model renderers, and the extra ones won't draw
 Particle systems larger than this in every dimension skip culling to save CPU.  They will be drawn anyway
 Particle/Effect_Rendering
@@ -3762,7 +3747,6 @@ ParticleLightUnitChoiceList_t
 ParticleLightingQuality_t
 ParticleLightnintBranchBehavior_t
 ParticleLiquidContents_t
-ParticleMassMode_t
 ParticleModelType_t
 ParticleMultiSegmentCountSelection_t
 ParticleMultiSegmentInputSelection_t
@@ -3810,7 +3794,6 @@ Particles/Budget_ProfilePoint3US
 Particles/Budget_ProfilePoint4US
 Particles/Budget_RenderUS
 Particles/Budget_SimulationUS
-Particles/GPUParticles
 Particles/MixedResoluion/Slices
 Particles/ParticlePixelCBSlot
 Particles/ParticleTextureBaseSlot
@@ -3977,9 +3960,10 @@ RARASA`*Ap
 RARASAp
 RARAUBp
 RARA\0
+RARBSBSB]0
 RASARARASAp
-RASATA
 RATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARAZAp
+RAWATA
 RAWA[A`eA
 RA\ARARARARAVATAp
 RA`hB`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA`(ARA
@@ -4008,7 +3992,7 @@ RBRBRBp
 RBRBRCp
 RBRCp p RAp
 RBRDp RAp
-RBVA[ASA`1ASA
+RBTA[ASA`1ASA
 RCp p RAp
 RCp p p
 RDp RAp
@@ -4044,15 +4028,11 @@ Radial Amount (-1..1
 Radially splashed points require exposure to sky
 Radius
 Radius Scale
-Radius calculation mode
-Radius cubed
 Radius from CP object
-Radius input
 Radius random
 Radius scale
 Radius scale for distance calc
 Radius scale for particle influence
-Radius squared
 Ramp Current Value at Input Rate Per Second
 Ramp control point linear random
 Ramp scalar linear random
@@ -4181,7 +4161,6 @@ Render blobs
 Render client physics radial impulse
 Render cloth force
 Render deferred light
-Render each particle system N times for perf testing
 Render light beam
 Render lights
 Render material attribute proxy
@@ -4227,7 +4206,6 @@ Return
 Retval '%s
 Rffff
 Rfffff
-Rffffff
 Right Hand
 Roll Speed
 Rope Global UV Controls
@@ -4257,6 +4235,7 @@ Rotor Wash
 Run Only Once
 Runs OnInterval immediately when waiting begins. Otherwise the first OnInterval happens after the first interval has elapsed
 Runs OnInterval upon reaching the end of the duration. Otherwise the last OnInterval will fire earlier unless they line up very closely (0.05s
+RuwM9
 S u$z
 SARARARARAp
 SASASASASAS0
@@ -4312,6 +4291,12 @@ SFXAnimationTimePerFrame
 SFXColorWarpAmount
 SFXDetailAmount
 SFXDetailBlendMode
+SFXDetailFadeDistance
+SFXDetailFadeStart
+SFXDetailFresnelAmount
+SFXDetailFresnelBias
+SFXDetailFresnelExponent
+SFXDetailFresnelScale
 SFXDetailTextureScale
 SFXDetailTextureScrollX
 SFXDetailTextureScrollY
@@ -4420,7 +4405,6 @@ Scale R%d <- R%d * R%d
 Scale Start/End Control Point
 Scale attribute vectors by this much for 3d rendering
 Scale of force
-Scale to apply to result
 ScaleMatrix
 Scene Object Pointer
 SceneSystem/DrawParticleChildrenSeparateFromParents
@@ -4663,19 +4647,13 @@ T *CUtlLeanVectorImpl<CUtlLeanVectorBase<TextureGroup_t>, TextureGroup_t>::Inser
 T *CUtlLeanVectorImpl<CUtlLeanVectorBase<VecInputMaterialVariable_t>, VecInputMaterialVariable_t>::InsertBeforeGetPtr(CUtlLeanVectorImpl::IndexType_t, CUtlLeanVectorImpl::IndexIntType_t) [B = CUtlLeanVectorBase<VecInputMaterialVariable_t>, T = VecInputMaterialVariable_t, I = int
 T$ fB
 T$,u;z9
-T$0HcBXH
-T$0HcRXH
-T$8HcHdH
-T$@HcBdH
 T$@tnI
 T$PHc
 T$Pt*I
-T$XD;T
-T$Xt2A
 T$`Hc
 T%d (%s
 T%d: '%s' (%s) EditorID:%d%s
-TARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARA
+TARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARA
 TARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARATARAXB`)ARA`)ARA`)ARA`)ARA`[A
 TARA`gAp
 TAXAWAYAp
@@ -4694,6 +4672,7 @@ Target
 Target color control point number
 Target density
 Target with Roll
+Tbm-Tbm-Tbm-Tbm
 Teleport Beam
 Teleport Distance Threshold
 TempVar(EditorID:%d
@@ -4718,7 +4697,6 @@ The maximum distance that particles will render
 Thickness
 This convar is being accessed prior to ConVar_Register being called
 This is the overall duration. If -1 timer will continue forever. During this duration, we will fire a new child cursor at each Interval
-ThreadGetCurrentId
 Threshold to warn about when rendering particles
 Time scale
 Time since the start of the timer
@@ -4726,6 +4704,7 @@ Time varying force
 Timed Decay
 TimelineParent
 Tint Only
+TinyBVH: %s
 Took %g uS per iteration to create+destroy %s, %gUs for create+sim
 ToolEditContext_ID_VPCF
 ToolFramework2_002
@@ -4770,7 +4749,6 @@ UAUAUAUAUA
 UBRAR0
 UNKNOWN
 UNUSED
-UPIc@XI
 USER_EVENT_STATES
 UT$@Ic
 UV Distortion
@@ -4954,6 +4932,7 @@ Velocity vector
 Version circa 7/31/2018
 VertexColorUVPos_t
 Vffff
+Vffffff
 VisBuilder_001
 VisibilityInPushConstants
 VisibilityInputs
@@ -4984,6 +4963,7 @@ WakeElegantly
 WakeImmediate
 Warning
 Warning: Missing fallback for particle system "%s
+Wfffff
 When Steady State in %f Seconds
 When we start waiting, how should we handle existing cursors
 While False
@@ -5010,9 +4990,8 @@ X offset of center point
 XASA`fBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBXA
 XBRBRBRBRBRBRBRBp
 XCRARDp p0RDp p
-XD$ fA
-XT$PfA
-XT$PfD
+XT$0fD
+XT$`fA
 XTIc	H
 XY velocity only
 X[A\A]A^A
@@ -5026,8 +5005,8 @@ Y Dimension Spacing
 Y axis scaling scalar field
 Y offset of center point
 Y?28CParticleSnapshotTypeManager
-YARA`2A
 YT$PIc
+YT$XHc
 Yield, Resume=%s
 Z Axis
 Z Dimension Count
@@ -5053,13 +5032,12 @@ Z7LoadKV3P10KeyValues3P10CUtlStringP10CUtlBufferRK7KV3ID_tPKcj
 Z7LoadKV3P9CKV3ArenaP10CUtlStringP10CUtlBufferRK7KV3ID_tPKcj
 Z7SaveKV3RK7KV3ID_tS1_PK10KeyValues3P10CUtlStringP10CUtlBufferj
 Z8FormatToP19IFormatOutputStream20CFormatStringElementPKc
-Z8FormatToP19IFormatOutputStream20CFormatStringElementPKv
 Z8FormatToP19IFormatOutputStream20CFormatStringElementd
 Z8FormatToP19IFormatOutputStream20CFormatStringElementf
 Z8FormatToP19IFormatOutputStream20CFormatStringElementi
 Z8FormatToP19IFormatOutputStream20CFormatStringElementj
 Z9V_strnlenPKci
-ZIc@XI
+ZARA`2A
 ZN10CCallQueue18ParallelCallQueuedEPKcP11IThreadPool
 ZN10CUtlBufferC1EPKviNS_13BufferFlags_tE
 ZN10CUtlBufferC1EiiNS_13BufferFlags_tE
@@ -5157,17 +5135,39 @@ ZNK26C_OP_VelocityMatchingForce7OperateEP19CParticleCollectionfPvE3$_5
 ZNK9KeyValues6GetIntEPKci
 ZNK9KeyValues7FindKeyEPKc
 ZNKSt3__119__shared_weak_count13__get_deleterERKSt9type_info
+ZNKSt3__16locale9use_facetERNS0_2idE
 ZNKSt9exception4whatEv
 ZNSt11logic_errorC2EPKc
 ZNSt12out_of_rangeD1Ev
+ZNSt3__113basic_istreamIcNS_11char_traitsIcEEED0Ev
+ZNSt3__113basic_istreamIcNS_11char_traitsIcEEED1Ev
+ZNSt3__113basic_ostreamIcNS_11char_traitsIcEEED0Ev
+ZNSt3__113basic_ostreamIcNS_11char_traitsIcEEED1Ev
+ZNSt3__114basic_iostreamIcNS_11char_traitsIcEEED0Ev
+ZNSt3__114basic_iostreamIcNS_11char_traitsIcEEED1Ev
+ZNSt3__114basic_iostreamIcNS_11char_traitsIcEEED2Ev
+ZNSt3__115basic_streambufIcNS_11char_traitsIcEEE5uflowEv
+ZNSt3__115basic_streambufIcNS_11char_traitsIcEEE6xsgetnEPcl
+ZNSt3__115basic_streambufIcNS_11char_traitsIcEEE6xsputnEPKcl
+ZNSt3__115basic_streambufIcNS_11char_traitsIcEEE9showmanycEv
+ZNSt3__115basic_streambufIcNS_11char_traitsIcEEED2Ev
+ZNSt3__118condition_variable10notify_allEv
 ZNSt3__118condition_variableD1Ev
 ZNSt3__119__shared_mutex_base4lockEv
 ZNSt3__119__shared_mutex_base6unlockEv
 ZNSt3__119__shared_mutex_baseC1Ev
 ZNSt3__119__shared_weak_count14__release_weakEv
 ZNSt3__119__shared_weak_countD2Ev
+ZNSt3__15mutex4lockEv
+ZNSt3__15mutex6unlockEv
 ZNSt3__15mutexD1Ev
 ZNSt3__16__sortIRNS_6__lessIxxEEPxEEvT0_S5_T
+ZNSt3__16thread4joinEv
+ZNSt3__16threadD1Ev
+ZNSt3__17codecvtIcc11__mbstate_tE2idE
+ZNSt3__19basic_iosIcNS_11char_traitsIcEEED2Ev
+ZNSt8bad_castC1Ev
+ZNSt8bad_castD1Ev
 ZNSt9exceptionD2Ev
 ZSt7nothrow
 ZSt9terminatev
@@ -5175,13 +5175,22 @@ ZTI19IFormatOutputStream
 ZTINSt3__110__function6__baseIFbiiEEE
 ZTINSt3__110__function6__baseIFviiEEE
 ZTINSt3__110__function6__baseIFvvEEE
+ZTINSt3__113basic_filebufIcNS_11char_traitsIcEEEE
+ZTINSt3__113basic_fstreamIcNS_11char_traitsIcEEEE
+ZTINSt3__113basic_istreamIcNS_11char_traitsIcEEEE
+ZTINSt3__113basic_ostreamIcNS_11char_traitsIcEEEE
+ZTINSt3__114basic_iostreamIcNS_11char_traitsIcEEEE
+ZTINSt3__115basic_streambufIcNS_11char_traitsIcEEEE
 ZTINSt3__117bad_function_callE
 ZTINSt3__119__shared_weak_countE
 ZTISt12out_of_range
+ZTISt8bad_cast
 ZTISt9exception
 ZTSNSt3__110__function6__baseIFbiiEEE
 ZTSNSt3__110__function6__baseIFviiEEE
 ZTSNSt3__110__function6__baseIFvvEEE
+ZTSNSt3__113basic_filebufIcNS_11char_traitsIcEEEE
+ZTSNSt3__113basic_fstreamIcNS_11char_traitsIcEEEE
 ZTSNSt3__117bad_function_callE
 ZTV29CCharBufferFormatOutputStream
 ZTV31CBufferStringFormatOutputStream
@@ -5189,6 +5198,14 @@ ZTVN10__cxxabiv117__class_type_infoE
 ZTVN10__cxxabiv120__si_class_type_infoE
 ZTVN10__cxxabiv121__vmi_class_type_infoE
 ZTVSt12out_of_range
+ZThn16_NSt3__114basic_iostreamIcNS_11char_traitsIcEEED0Ev
+ZThn16_NSt3__114basic_iostreamIcNS_11char_traitsIcEEED1Ev
+ZTv0_n24_NSt3__113basic_istreamIcNS_11char_traitsIcEEED0Ev
+ZTv0_n24_NSt3__113basic_istreamIcNS_11char_traitsIcEEED1Ev
+ZTv0_n24_NSt3__113basic_ostreamIcNS_11char_traitsIcEEED0Ev
+ZTv0_n24_NSt3__113basic_ostreamIcNS_11char_traitsIcEEED1Ev
+ZTv0_n24_NSt3__114basic_iostreamIcNS_11char_traitsIcEEED0Ev
+ZTv0_n24_NSt3__114basic_iostreamIcNS_11char_traitsIcEEED1Ev
 ZdaPv
 ZdaPvSt11align_val_t
 ZdaPvm
@@ -5271,6 +5288,7 @@ avg_num_traces
 avg_render
 avg_sim
 b?/n3>j
+bCausedHighLoadNode
 bCondition
 bInherit
 bOverflowedInstructionHistoryLimit
@@ -5313,7 +5331,6 @@ break speed
 break value
 brtvx\hj
 brush only
-builtin
 bulge control 0=random 1=orientation of start pnt 2=orientation of end point
 buoyancy force
 bzero
@@ -5330,6 +5347,10 @@ cablevertices
 cache attribute to read from
 calculate bounce on killed particles (for child events
 camera depth bias
+camera horizontal offset field
+camera horizontal weight output field
+camera vertical offset field
+camera vertical weight output field
 can't solve quadratic for light %f %f
 capsule behavior
 capsule height
@@ -5368,6 +5389,7 @@ className = 'IsControlFlowNode
 className = 'IsStateNode' item_factory = 'BooleanSwitchState
 className = 'IsWaitNode IsControlFlowNode' item_factory = 'InflowWait
 className='IsControlFlowNode AllOutflowsInSpecialSection IsSelectorNode' create_special_outflows_section=true
+classic point count output control point
 client physics type
 closest point test type
 cohesion strength
@@ -5399,8 +5421,10 @@ control point
 control point (for finding nearest sim
 control point 0
 control point 1
+control point 2 for capsule test
 control point axis
 control point field X/Y/Z
+control point field for count
 control point field for magnitude
 control point field for scalars
 control point for fast collision tests
@@ -5499,16 +5523,13 @@ d TempVarBanks
 d Vars
 d instruction(s
 d register(s) %d byte(s
+d$ (D
 d$ ff
-d$ t,A
 d$ t~H
-d$0t'D
-d$0t,A
+d$0fD
 d$0tg
-d$@fA
 d$Lffffff
 d$XE;ux
-d$`fD
 d$p f
 d$pE;~x
 dHcA@Hk
@@ -5653,7 +5674,6 @@ f0Lc{0E
 f8Lc{8E
 fD97vuI
 fHLc{HE
-fHcCXI
 fIc@XH
 fIc@XI
 facing strength falloff
@@ -5678,11 +5698,13 @@ falloff linearity
 falloff power
 falloff range
 falloff zero percent
+fclose
 features
 fff>fff>fff>fff
 fffff
 ffffff
 fffffff
+fflush
 field to init
 field to read
 field to write
@@ -5738,16 +5760,28 @@ forward angle
 fourth control point location
 fourth control point number
 frames per second
+fread
 freeze simulation after time
 freeze time
 frequence scale
 frequency field
 fresnel color warp texture (3d
 fresnel warp texture
+fseeko
+ftello
+fwrite
 g [A^A
 g_flConfigMaxCoord
 g_pMemAlloc
 g_pThreadPool
+gameinfofeature( 'GPUParticles
+gameinfofeature( 'ParticleEffectsGameOverlayRenderPass
+gameinfofeature( 'ParticleEffectsWaterRenderPass
+gameinfofeature( 'ParticleFogOfWarTint
+gameinfofeature( 'ParticleGlobalLightTint
+gameinfofeature( 'ParticleModelActivityNames
+gameinfofeature( 'ParticleSaturateColorPreAlphaBlend
+gameinfofeature( 'ParticleSpritesCastShadows
 gcc_except_tab__TEXT
 generate normals for cylinder
 generic
@@ -5814,6 +5848,7 @@ ignore delta time
 ignore normal
 ignore radius
 ih> Gl
+ilebufIcNS_11char_traitsIcEEEE
 implicit dispatch
 implicit gpu params
 implicit indices
@@ -5926,11 +5961,13 @@ kill physics particles
 kill radius
 kill unused
 l$ ffffff
-l$(tTH
 l$0ff
 l$Xt0E1
+l$Xt7fE
+l$`t79
 l$`tsIc
 l$pu*z
+l$xff
 la_symbol_ptr
 latency CP
 latency CP field
@@ -5983,7 +6020,7 @@ light 4 dynamic light
 light 4 type 0=point 1=spot
 light amplification amount
 light bias
-light cookie string
+light cookie
 light has _fifty_percent_distance of %f but no zero_percent_distance
 light priority
 light radius multiplier
@@ -6263,8 +6300,8 @@ m_bCanFreeze
 m_bCannotBeRefracted
 m_bCapsule
 m_bCastShadows
-m_bCastShadows || m_nLightType == PARTICLE_LIGHT_TYPE_FX || mod == csgo
-m_bCastShadows || mod == csgo
+m_bCastShadows || !gameinfofeature( 'RTGI
+m_bCastShadows || m_nLightType == PARTICLE_LIGHT_TYPE_FX || !gameinfofeature( 'RTGI
 m_bCenter
 m_bCenterOffset
 m_bCheckExposedToSky
@@ -6372,6 +6409,7 @@ m_bInvertWarp
 m_bIsAsyncCreate
 m_bIsFirstFrame
 m_bIsGPUParticleSystem
+m_bIsGroundplaneWater
 m_bIsObservable
 m_bIsPublic
 m_bIsPublicBlackboardVariable
@@ -6548,6 +6586,7 @@ m_bShouldSimulateDuringGamePaused
 m_bShouldSort
 m_bShuffle
 m_bSimulate
+m_bSineNoise
 m_bSkin
 m_bSoftEdges
 m_bSortBySegmentID
@@ -6592,7 +6631,6 @@ m_bUseMesh
 m_bUseMesh || !is_gpu_particle_system
 m_bUseMixedResolutionRendering
 m_bUseNeighbor
-m_bUseNewCode
 m_bUseNormal
 m_bUseOldCode
 m_bUseOrientation
@@ -6624,7 +6662,6 @@ m_bWriteStencilOnDepthFail
 m_bWriteStencilOnDepthPass
 m_bXYVelocityOnly
 m_bodyGroupName
-m_buffer
 m_controlPointConfigurations
 m_controlPointNameString
 m_cubeWidth
@@ -6982,7 +7019,6 @@ m_flNoiseScale
 m_flNoiseScaleLoc
 m_flNoiseTurbulenceMix
 m_flNoiseTurbulenceScale
-m_flNominalRadius
 m_flNormalMapOffsetU
 m_flNormalMapOffsetV
 m_flNotchedOutputInside
@@ -7029,6 +7065,7 @@ m_flParticleSimulationRate
 m_flParticlesPerOrbit
 m_flPeakStrength
 m_flPercent
+m_flPhaseRate
 m_flPhi
 m_flPitch
 m_flPitchScale
@@ -7066,6 +7103,7 @@ m_flRangeBias
 m_flRateScale
 m_flReRandomRate
 m_flReadIndex
+m_flRebuildInterval
 m_flRecalcRate
 m_flRecursionSplitScale
 m_flReflectionsTintByBaseBlendToNone
@@ -7096,6 +7134,12 @@ m_flRotationRandExponent
 m_flSFXAnimationTimeOffset
 m_flSFXAnimationTimePerFrame
 m_flSFXColorWarpAmount
+m_flSFXDetailFadeDistance
+m_flSFXDetailFadeStart
+m_flSFXDetailFresnelAmount
+m_flSFXDetailFresnelBias
+m_flSFXDetailFresnelExponent
+m_flSFXDetailFresnelScale
 m_flSFXEnvMapAmount
 m_flSFXMetalnessAmount
 m_flSFXNormalAmount
@@ -7246,11 +7290,9 @@ m_hitboxSetName
 m_iAttachType
 m_iControlPoint
 m_inNames
-m_lightCookie
 m_mapCellDesc
 m_mapCursorDesc
 m_mapNodeToNewCursorCount
-m_massControls
 m_materialGroupName
 m_model
 m_modelInput
@@ -7330,6 +7372,7 @@ m_nCPOutputVel
 m_nCPPnt
 m_nCPPosition
 m_nCPReference
+m_nCPRenderCount
 m_nCPSSPosOut
 m_nCPScale
 m_nCPSnapshot
@@ -7339,6 +7382,8 @@ m_nCPin
 m_nCPin == -1
 m_nCacheField
 m_nCallInfoIndex
+m_nCameraRightOffsetField
+m_nCameraUpOffsetField
 m_nCapsuleLightBehavior
 m_nCapsuleLightBehavior == PARTICLE_LIGHT_BEHAVIOR_FOLLOW_DIRECTION || m_nCapsuleLightBehavior == PARTICLE_LIGHT_BEHAVIOR_ROPE
 m_nCapsuleLightBehavior == PARTICLE_LIGHT_BEHAVIOR_FOLLOW_DIRECTION || m_nCapsuleLightBehavior == PARTICLE_LIGHT_BEHAVIOR_TRAILS
@@ -7434,6 +7479,8 @@ m_nFieldOutput
 m_nFieldOutput == PARTICLE_ATTRIBUTE_UNUSED
 m_nFieldOutputAnim
 m_nFieldOutputPrev
+m_nFieldOutputRight
+m_nFieldOutputUp
 m_nFieldScale
 m_nFieldStrength
 m_nFieldVelocity
@@ -7519,7 +7566,6 @@ m_nManualFrameField
 m_nManualSnapshotIndex
 m_nManualTField
 m_nMapType
-m_nMassMode
 m_nMaterialControlPoint
 m_nMaxAllowed
 m_nMaxCP
@@ -7551,6 +7597,7 @@ m_nNoiseModifier
 m_nNoiseOctaves
 m_nNoiseTurbulence
 m_nNoiseType
+m_nNormalField
 m_nNumChildrenToEnable
 m_nNumControlPoints
 m_nNumPointsAlongPath
@@ -7589,6 +7636,7 @@ m_nParticleSelection
 m_nParticleSelection != PARTICLE_SELECTION_LAST
 m_nParticlesToEmit
 m_nParticlesToMaintain
+m_nPathPosition
 m_nPeakStrengthFieldOverride
 m_nPerParticleAlphaRefWindow
 m_nPerParticleAlphaReference
@@ -7670,7 +7718,6 @@ m_nStartCP
 m_nStartControlPointNumber
 m_nStickOnCollisionField
 m_nStrengthFieldOverride
-m_nStride=%d m_pData=%p
 m_nSubModelField
 m_nSubModelFieldType
 m_nTempVarBank
@@ -7862,6 +7909,7 @@ m_vecFwd
 m_vecGravityForce
 m_vecHarmonics
 m_vecHeadColorScale
+m_vecHighCursorLoadNodes
 m_vecHistory
 m_vecHitBoxScale
 m_vecInput
@@ -8054,7 +8102,6 @@ missing
 mod != csgo
 mod != csgo && mod != hlx
 mod != dota
-mod != dota && mod != hlx
 mod != hlx
 mod != hlx || !m_bRefract
 mod != hlx || m_nLightingMode != PARTICLE_LIGHTING_PER_VERTEX
@@ -8084,7 +8131,6 @@ motion vector scale U
 motion vector scale V
 nCursorID
 nEditorID
-nFirstParticle
 nFormat
 nKillPriority
 nL4=nL4=nL4=nL4=IM
@@ -8108,6 +8154,8 @@ noise amount 3
 noise amplitude
 noise coordinate scale
 noise frequency
+noise phase rate (radians per second
+noise rebuild interval (0 = every step
 noise scale 0
 noise scale 1
 noise scale 2
@@ -8117,6 +8165,7 @@ non-RTTI type
 non-uniform scaling
 non_homogenous_forward_layer_only
 normal
+normal field
 normal map offset along path
 normal map offset around cable
 normal texture
@@ -8130,20 +8179,15 @@ normalize output 0/1
 normalize result
 not obeying particle system stencil of failure to parse stencil comparison string %s
 not rendering particle system because of failure ot parse stencil write string %s
-nullptr
+nt$0fA
 num to emit
 num_particles
+n|$ fA
 oD$ fH
-oD$`fA
-oL$@fA
-oL$PfA
 oL( fB
 oL(`fB
-oT$@fA
 object local space axis 0/1
-od$ fA
 od$ fD
-od$pfA
 od(@fB
 of children to enable
 of children to set
@@ -8225,7 +8269,6 @@ oscillation rate
 oscillation rate max
 oscillation rate min
 oscillation start phase
-ot$pfA
 outer angle
 outer cone angle
 outline alpha
@@ -8299,8 +8342,8 @@ particle to use
 particle.collection_name
 particle.particle_count
 particle.renderer
+particle_custom_shader
 particle_id
-particle_instance
 particle_layer_id_whitelist
 particle_powsimd_random_range_exp
 particle_profile
@@ -8380,6 +8423,7 @@ point_4
 pointer
 port_name
 position
+position along beam
 position cache attribute
 position input
 position t value
@@ -8454,12 +8498,10 @@ r_particle_mixed_resolution_viewstart
 r_particle_model_new
 r_particle_model_new8
 r_particle_model_per_thread_count
-r_particle_multiplier
 r_particle_newinput
 r_particle_render_nonsprites_issue_vizquery
 r_particle_render_refreshes_sleep_timer
 r_particle_render_sprites_issue_vizquery
-r_particle_render_test
 r_particle_skip_postsim
 r_particle_timescale
 r_particle_warn_threshold_ms
@@ -8528,7 +8570,6 @@ render attribute
 render attribute name
 render diffuse
 render filter
-render particles 100 times and show perf
 render radius
 render specular
 report_columns
@@ -8599,6 +8640,7 @@ s!IcT
 s%02d:%02d
 s' (%s) -> Chunk%d I%d
 s8HcC H
+s9ffff
 s: %s
 s: allocation of %u too large, max %u
 s: element count overflow (%u
@@ -8705,6 +8747,7 @@ shuffle
 simulated on the GPU
 simulation timescale
 sincosf_stret
+sine noise
 size at which to fade away
 size at which to start fading
 size cull scale
@@ -8793,6 +8836,7 @@ strValue
 strarting transform
 strchr
 strcmp
+streamIcNS_11char_traitsIcEEEE
 strength field
 strength field override
 string
@@ -8819,13 +8863,10 @@ t!fffff
 t"ffffff
 t#fff
 t#ffffff
-t$0HcFXH
-t$0fA
+t$ fD
 t$8tdH
 t$8ucA
 t$8x\H
-t$@HcFdH
-t$@HcFtH
 t$E9wt
 t$Hu#z
 t$Hx`I
@@ -8834,7 +8875,6 @@ t$fff
 t$ffff
 t$lD+t$DL
 t$p f
-t%ffff
 t%fffff
 t&ffffff
 t'ffffff
@@ -8849,21 +8889,18 @@ t-ffff
 t.ffffff
 t/ffff
 t/ffffff
+t0<uu
 t1fffff
 t2ASARj
 t8fffff
-t<fff
 t=fE9'v
-t>fffff
 tBfffff
-tIffff
 tLASARj
 tMffff
 tOffffff
 tS[A\A^A
 tTfffff
 tVASARP
-tWffffff
 tZfff
 table: %u members
 tagName
@@ -8893,6 +8930,7 @@ texture rotation / animation rate scale
 thickness
 third control point location
 third control point number
+thirdparty/tinybvh/inc_tiny_bvh.h
 thread_bss
 thread_data
 thread_vars
@@ -8946,7 +8984,6 @@ treat distance between points as radius
 treat offset as scalar of particle radius
 treat offset as scale of total distance
 tuIcHXH
-tuIcNXH
 turn on optimized particle init
 tvfffff
 twist axis
@@ -8989,7 +9026,6 @@ use local space
 use local system
 use max-luminance blending for sequence
 use neighbor value for modify base
-use new code
 use old code
 use only bounding box
 use particle count as density scale
@@ -9018,7 +9054,6 @@ v6fff
 v:fff
 v:fffff
 v;fff
-vMins
 vXA9v },L
 valid position output control point number
 value to lerp to
@@ -9045,7 +9080,6 @@ vertex lighting tessellation (0-5
 vertical texture offset
 vertical texture scale
 very_fast
-vffff
 view model effect
 visibility maximum
 visibility minimum
@@ -9060,6 +9094,7 @@ void CUtlLeanVectorBase<UtlLinkedListElem_t<CParticleSystemMgr::ParticleMgrReadb
 void CUtlLeanVectorBase<UtlLinkedListElem_t<unsigned int, unsigned short>, unsigned short>::EnsureCapacity(CUtlLeanVectorBase::IndexIntType_t, CapacityBehavior_t) [T = UtlLinkedListElem_t<unsigned int, unsigned short>, I = unsigned short, A = CMemAllocAllocator
 void CUtlLeanVectorImpl<CUtlLeanVectorBase<CUtlMemoryBlockAllocator<char>::MemPage_t>, CUtlMemoryBlockAllocator<char>::MemPage_t>::EnsureUnusedCapacity(CUtlLeanVectorImpl::IndexIntType_t, CUtlLeanVectorImpl::IndexIntType_t, CapacityBehavior_t) [B = CUtlLeanVectorBase<CUtlMemoryBlockAllocator<char>::MemPage_t>, T = CUtlMemoryBlockAllocator<char>::MemPage_t, I = int
 void CUtlLeanVectorImpl<CUtlLeanVectorBase<CUtlMemoryBlockAllocator<std::function<void ()>>::MemPage_t>, CUtlMemoryBlockAllocator<std::function<void ()>>::MemPage_t>::EnsureUnusedCapacity(CUtlLeanVectorImpl::IndexIntType_t, CUtlLeanVectorImpl::IndexIntType_t, CapacityBehavior_t) [B = CUtlLeanVectorBase<CUtlMemoryBlockAllocator<std::function<void ()>>::MemPage_t>, T = CUtlMemoryBlockAllocator<std::function<void ()>>::MemPage_t, I = int
+void TinyBVHFatalError(const char
 volume field
 volume scale
 vpcf66

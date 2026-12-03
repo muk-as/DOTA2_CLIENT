@@ -1,0 +1,91 @@
+<!-- xml reconstructed by Source 2 Viewer 0.0.0.0 - https://valveresourceformat.github.io -->
+<root>
+	<styles>
+		<include src="s2r://panorama/styles/dotastyles.vcss" />
+		<include src="s2r://panorama/styles/hudstyles.vcss" />
+		<include src="s2r://panorama/styles/events/dark_carnival/dark_carnival_shared.vcss" />
+		<include src="s2r://panorama/styles/events/dark_carnival/dota_hud_dark_carnival_inventory_augment_viewer.vcss" />
+	</styles>
+	<snippets>
+		<snippet name="ItemCard">
+			<Panel class="ItemCard">
+				<Panel class="ItemCardHeader">
+					<DOTAItemImage id="ItemImage" />
+					<Label class="ItemName" text="{s:item_name}" />
+				</Panel>
+				<Panel class="SocketContainer" id="SocketContainer" />
+			</Panel>
+		</snippet>
+		<snippet name="StashEntry">
+			<Panel class="StashEntry">
+				<DOTAItemImage id="StashItemImage" class="StashItemImage" scaling="stretch-to-fit-preserve-aspect" />
+				<DOTADarkCarnivalAugmentImage id="StashAugmentImage" class="StashAugmentImage" tooltip="augment" />
+				<Label class="StashCount" text="{d:stash_count}" hittest="false" />
+			</Panel>
+		</snippet>
+		<snippet name="Socket">
+			<Panel class="Socket">
+				<Label class="EmptySocketText" text="#DarkCarnival_InventoryAugmentViewer_EmptySocket" />
+				<DOTADarkCarnivalAugmentDetails id="AugmentDetails" class="InSocket Context_Inventory" />
+			</Panel>
+		</snippet>
+		<snippet name="EldritchTotal">
+			<Panel class="EldritchTotal">
+				<Label class="EldritchTotalName" text="{s:eldritch_total_name}" />
+				<Label class="EldritchTotalValue" text="{s:eldritch_total_value}" />
+			</Panel>
+		</snippet>
+		<snippet name="AugmentTotal">
+			<Panel class="AugmentTotal">
+				<Panel class="AugmentTotalHeader">
+					<DOTAAbilityImage id="AugmentTotalAbilityImage" class="AugmentTotalImage" />
+					<Panel class="AugmentTotalSouvenirIcon">
+						<Panel class="AugmentTotalSouvenirBackground" />
+						<DOTAAbilityImage id="AugmentTotalSouvenirImage" class="AugmentTotalSouvenirImage" scaling="stretch-to-cover-preserve-aspect" />
+					</Panel>
+					<Label class="AugmentTotalName" text="{s:ability_name}" />
+				</Panel>
+				<Panel id="AugmentTotalBody" class="AugmentTotalBody" />
+			</Panel>
+		</snippet>
+	</snippets>
+	<DOTADarkCarnivalInventoryAugmentViewer>
+		<Panel class="InventoryContent">
+			<Panel class="InventoryBackgroundContainer">
+				<Panel class="BackgroundTexture" />
+			</Panel>
+			<Panel class="InventoryMain">
+				<Panel class="Header">
+					<Panel class="HeaderBackgroundTexture" />
+					<Panel class="HeaderText">
+						<Panel class="TitleContainers">
+							<Label class="Title" text="#DarkCarnival_InventoryAugmentViewer_Title" />
+						</Panel>
+					</Panel>
+				</Panel>
+				<Panel class="ItemList" id="ItemList" />
+				<Panel class="StashSection">
+					<Panel class="StashSectionBackgroundTexture" />
+					<Panel class="StashContents">
+						<Panel class="StashHeader">
+							<Label class="StashTitle" text="#DarkCarnival_InventoryAugmentViewer_StashTitle" />
+							<Label class="StashSubtitle" text="#DarkCarnival_InventoryAugmentViewer_StashSubtitle" />
+						</Panel>
+						<Panel class="StashList" id="StashList" />
+					</Panel>
+				</Panel>
+			</Panel>
+			<Panel class="EldritchColumn">
+				<Label class="EldritchTitle" text="#DarkCarnival_InventoryAugmentViewer_EldritchTitle" />
+				<Panel class="EldritchList" id="EldritchList" />
+				<Label class="AugmentTotalsTitle" text="#DarkCarnival_InventoryAugmentViewer_AugmentTotalsTitle" />
+				<Panel class="AugmentTotalsList" id="AugmentTotalsList" />
+			</Panel>
+		</Panel>
+		<Panel class="PopupBorder Thin" hittest="false" />
+		<Panel class="ClosePopupButton" onactivate="DOTADarkCarnivalInventoryAugmentViewerClose()">
+			<Panel class="BorderInner" />
+			<Image class="CloseIcon" src="s2r://panorama/images/control_icons/24px/x_close.vsvg" scaling="stretch-to-fit-preserve-aspect" />
+		</Panel>
+	</DOTADarkCarnivalInventoryAugmentViewer>
+</root>

@@ -11,160 +11,65 @@
 		<include src="s2r://panorama/scripts/play.vts" />
 	</scripts>
 	<snippets>
-		<snippet name="Season_International2020_CustomGamePlaySection">
-			<Panel class="AghanimCustomPlaySection">
-				<Panel class="Divider" />
-				<Panel id="AghanimText">
-					<Label id="AghanimTitle" class="AghanimDescription" text="#DOTA_Aghanim_PlayLabel_Title" />
-					<Label id="AghanimLearnMore" text="#DOTA_LearnMore" onactivate="DOTAAghanimMoreInfo()" />
-				</Panel>
-				<Panel id="DifficultySelector" class="TopBottomFlow">
-					<Label class="DifficultySelectorTitle" text="#DOTA_TI10_EventGame_PlayMenu_SelectDifficuly" />
-					<ToggleButton class="CustomGameDifficultyButton" onactivate="DOTAPlayMenuChangeCustomGameDifficulty()" id="CustomGameDifficulty1">
-						<Panel class="CustomGameLevelIcon" />
-						<Label class="CustomGameDifficultyTitle" text="#TI10_EventGame_AscensionName_0" />
+		<snippet name="Season_Dark_Carnival_CustomGamePlaySection">
+			<Panel class="DarkCarnivalCustomGamePlaySection">
+				<Panel class="DarkCarnivalPlayCurtain" hittest="false" />
+				<DOTAUIEconSetPreview class="DarkCarnivalPlayCogliacci" hittest="false" hittestchildren="false" rotation="20" zoom="80" itemdef="37180" drawbackground="false" displaymode="loadout" environment="full_body_loadout" require-composition-layer="true" suppress-intro-effects="true" />
+				<DOTAParticleScenePanel class="DarkCarnivalPlayEmbers" hittest="false" squarePixels="true" particleName="particles/events/dark_carnival/dark_carnival_dashboard_ash_a.vpcf" particleonly="true" cameraOrigin="0 0 0" lookAt="0 0 0" fov="90" />
+				<Panel class="DarkCarnivalPlayContents">
+					<Label class="DarkCarnivalPlayDescription" text="#DOTA_EventGameName_DarkCarnivalGameMode_Desc" />
+					<Label class="DarkCarnivalPlayLearnMore" text="#DOTA_LearnMore" onactivate="DOTAShowDarkCarnivalPVEInfoPopup()" />
+					<Label class="DarkCarnivalPlaySelectDifficulty" text="#DOTA_TI10_EventGame_PlayMenu_SelectDifficuly" />
+					<ToggleButton class="DarkCarnivalDifficultyButton" onactivate="DOTAPlayMenuChangeCustomGameDifficulty()" id="CustomGameDifficulty1" onmouseover="UIShowTitleTextTooltip( #DOTA_DarkCarnivalGameMode_AscensionName_0, #DOTA_DarkCarnivalGameMode_AscensionModifier_0 );" onmouseout="UIHideTitleTextTooltip();">
+						<DOTADarkCarnivalAscensionBadge tooltiptype="none" badgetype="small" level="1" />
+						<Label class="DarkCarnivalDifficultyTitle" text="#DOTA_DarkCarnivalGameMode_AscensionName_0" />
 					</ToggleButton>
-					<ToggleButton class="CustomGameDifficultyButton" onactivate="DOTAPlayMenuChangeCustomGameDifficulty()" id="CustomGameDifficulty2">
-						<Panel class="CustomGameLevelIcon" />
-						<Label class="CustomGameDifficultyTitle" text="#TI10_EventGame_AscensionName_1" />
-						<Panel class="AscensionModifierIcon" id="Ascension1" />
+					<ToggleButton class="DarkCarnivalDifficultyButton" onactivate="DOTAPlayMenuChangeCustomGameDifficulty()" id="CustomGameDifficulty2" onmouseover="UIShowTitleTextTooltip( #DOTA_DarkCarnivalGameMode_AscensionName_1, #DOTA_DarkCarnivalGameMode_AscensionModifier_1 );" onmouseout="UIHideTitleTextTooltip();">
+						<DOTADarkCarnivalAscensionBadge tooltiptype="none" badgetype="small" level="2" />
+						<Label class="DarkCarnivalDifficultyTitle" text="#DOTA_DarkCarnivalGameMode_AscensionName_1" />
 					</ToggleButton>
-					<ToggleButton class="CustomGameDifficultyButton" onactivate="DOTAPlayMenuChangeCustomGameDifficulty()" id="CustomGameDifficulty3">
-						<Panel class="CustomGameLevelIcon" />
-						<Label class="CustomGameDifficultyTitle" text="#TI10_EventGame_AscensionName_2" />
-						<Panel class="AscensionModifierIcon" id="Ascension1" />
+					<ToggleButton class="DarkCarnivalDifficultyButton" onactivate="DOTAPlayMenuChangeCustomGameDifficulty()" id="CustomGameDifficulty3" onmouseover="UIShowTitleTextTooltip( #DOTA_DarkCarnivalGameMode_AscensionName_2, #DOTA_DarkCarnivalGameMode_AscensionModifier_2 );" onmouseout="UIHideTitleTextTooltip();">
+						<DOTADarkCarnivalAscensionBadge tooltiptype="none" badgetype="small" level="3" />
+						<Label class="DarkCarnivalDifficultyTitle" text="#DOTA_DarkCarnivalGameMode_AscensionName_2" />
 					</ToggleButton>
-					<ToggleButton class="CustomGameDifficultyButton" onactivate="DOTAPlayMenuChangeCustomGameDifficulty()" id="CustomGameDifficulty4">
-						<Panel class="CustomGameLevelIcon" />
-						<Label class="CustomGameDifficultyTitle" text="#TI10_EventGame_AscensionName_3" />
-						<Panel class="AscensionModifierIcon" id="Ascension1" />
-					</ToggleButton>
-					<ToggleButton class="CustomGameDifficultyButton" onactivate="DOTAPlayMenuChangeCustomGameDifficulty()" id="CustomGameDifficulty5">
-						<Panel class="CustomGameLevelIcon" />
-						<Label class="CustomGameDifficultyTitle" text="#TI10_EventGame_AscensionName_4" />
-						<Panel class="AscensionModifierIcon" id="Ascension1" />
-					</ToggleButton>
-					<ToggleButton class="CustomGameDifficultyButton Challenge" onactivate="DOTAPlayMenuChangeCustomGameDifficulty()" id="CustomGameChallengeToggle">
-						<Panel class="CustomGameLevelIcon" />
-						<Panel id="ChallengeText">
-							<Label class="CustomGameDifficultyTitle Challenge Title" text="#TI10_EventGame_ChallengeName_Title" />
-							<Label class="CustomGameDifficultyTitle Challenge Countdown" text="#TI10_EventGame_ChallengeName_Countdown" />
+					<Panel id="ComingSoonDifficultyContainer">
+						<Panel id="ComingSoonDifficulties">
+							<ToggleButton class="DarkCarnivalDifficultyButton" onactivate="DOTAPlayMenuChangeCustomGameDifficulty()" id="CustomGameDifficulty4" onmouseover="UIShowTitleTextTooltip( #DOTA_DarkCarnivalGameMode_AscensionName_3, #DOTA_DarkCarnivalGameMode_AscensionModifier_3 );" onmouseout="UIHideTitleTextTooltip();">
+								<DOTADarkCarnivalAscensionBadge tooltiptype="none" badgetype="small" level="4" />
+								<Label class="DarkCarnivalDifficultyTitle" text="#DOTA_DarkCarnivalGameMode_AscensionName_3" />
+							</ToggleButton>
+							<ToggleButton class="DarkCarnivalDifficultyButton" onactivate="DOTAPlayMenuChangeCustomGameDifficulty()" id="CustomGameDifficulty5" onmouseover="UIShowTitleTextTooltip( #DOTA_DarkCarnivalGameMode_AscensionName_4, #DOTA_DarkCarnivalGameMode_AscensionModifier_4 );" onmouseout="UIHideTitleTextTooltip();">
+								<DOTADarkCarnivalAscensionBadge tooltiptype="none" badgetype="small" level="5" />
+								<Label class="DarkCarnivalDifficultyTitle" text="#DOTA_DarkCarnivalGameMode_AscensionName_4" />
+							</ToggleButton>
+							<ToggleButton class="CustomGameDifficultyButton Challenge" onactivate="DOTAPlayMenuChangeCustomGameDifficulty()" id="CustomGameChallengeToggle">
+								<Panel class="CustomGameLevelIcon" />
+								<Panel id="ChallengeText">
+									<Label class="CustomGameDifficultyTitle Challenge Title" text="#TI10_EventGame_ChallengeName_Title" />
+									<Label class="CustomGameDifficultyTitle Challenge Countdown" text="#TI10_EventGame_ChallengeName_Countdown" />
+								</Panel>
+							</ToggleButton>
+							<ToggleButton class="DarkCarnivalDifficultyButton" onactivate="DOTAPlayMenuChangeCustomGameDifficulty()" id="CustomGameDifficultyInfinite">
+								<DOTADarkCarnivalAscensionBadge id="CustomGameDifficultyInfiniteBadge" tooltiptype="none" badgetype="small" />
+								<Label class="DarkCarnivalDifficultyTitle" text="#DOTA_DarkCarnivalGameMode_AscensionName_Infinite_NoLevel" onmouseover="UIShowTitleTextTooltip( #DOTA_DarkCarnivalGameMode_AscensionName_Infinite_Tooltip, #DOTA_DarkCarnivalGameMode_AscensionModifier_Infinite );" onmouseout="UIHideTitleTextTooltip();" />
+							</ToggleButton>
 						</Panel>
-					</ToggleButton>
-				</Panel>
-				<Button id="BlessingSkillTreeButton" onactivate="DOTAShowBPInternational2020EventGamePage();DOTAPlayPanelCloseButtonClicked(false)">
-					<Panel class="BlessingSkillTreePurchase">
-						<Panel class="BlessingsIcon Left" />
-						<Label class="BlessingsButtonText" text="#DOTA_TI10_EventGame_PlayMenu_BlessingsTree" />
-						<Panel class="BlessingsIcon Right" />
-					</Panel>
-				</Button>
-			</Panel>
-		</snippet>
-		<snippet name="Season_Diretide_CustomGamePlaySection">
-			<Panel class="Diretide2020CustomGamePlaySection">
-				<Panel class="DiretideLogo" />
-				<Label id="DiretideDesc" text="#diretide2020_game_info_brief_description" />
-				<Panel id="DiretideRewardTextContainer">
-					<Label id="DiretideRewardAvailable" class="DiretideRewardText" text="#diretide2020_game_daily_bonus_available" />
-					<Label id="DiretideRewardEarned" class="DiretideRewardText" text="#diretide2020_game_daily_bonus_earned" />
-					<Countdown id="DiretideDailyBonusCountdown">
-						<Label class="DiretideRewardResetText MonoNumbersFont" text="#diretide2020_game_daily_bonus_timer" />
-					</Countdown>
-				</Panel>
-				<Panel id="DiretideInfoButton" onactivate="DOTADiretide2020MoreInfo()">
-					<Label text="#diretide2020_game_info_header_how_to_play" />
-				</Panel>
-			</Panel>
-		</snippet>
-		<snippet name="Season_Spring2021_CustomGamePlaySection">
-			<Panel class="Spring2021CustomGamePlaySection">
-				<Panel class="NemesticeLogo">
-					<DOTAScenePanel class="NemesticeLogoFX" camera="shot_cameraA" map="scenes/events/nemestice/nemestice_logo_fx" particleonly="true" />
-				</Panel>
-				<Label class="NemesticeBrief" text="#DOTA_Nemestice_Brief" />
-				<Panel id="NemesticeInfoButton" onactivate="UIShowCustomLayoutPopup( ReplayPendingPopup, file://{resources}/layout/events/spring_2021_play_details.xml )">
-					<Label text="#DOTA_Nemestice_HowToPlay" />
-				</Panel>
-				<Panel class="NemesticePointSection LeftRightFlow">
-					<Label class="NemesticePointsLabel" text="#DOTA_EventNemestice_EventGamePointsCap" />
-					<Panel class="NemesticeInfoIcon" onmouseover="UIShowTextTooltip( #DOTA_TI8_EventGame_RefreshTime )" onmouseout="UIHideTextTooltip()" />
-				</Panel>
-				<ProgressBar id="PointsProgressBar" class="NemesticePointsProgressBar" />
-				<Label class="NemesticePointsLabel" text="{d:event_game_points_earned} / {d:event_game_point_cap}" />
-			</Panel>
-		</snippet>
-		<snippet name="Season_Fall2021_CustomGamePlaySection">
-			<Panel class="Fall2021CustomGamePlaySection">
-				<Panel class="Divider" />
-				<Panel id="AghanimText">
-					<Label id="AghanimTitle" class="AghanimDescription" text="#DOTA_Aghanim_PlayLabel_Title" />
-					<Label id="AghanimLearnMore" text="#DOTA_LearnMore" onactivate="DOTAAghanimMoreInfo()" />
-				</Panel>
-				<Panel id="DifficultySelector" class="TopBottomFlow">
-					<Label class="DifficultySelectorTitle" text="#DOTA_TI10_EventGame_PlayMenu_SelectDifficuly" />
-					<ToggleButton class="CustomGameDifficultyButton" onactivate="DOTAPlayMenuChangeCustomGameDifficulty()" id="CustomGameDifficulty1">
-						<Panel class="CustomGameLevelIcon" />
-						<Label class="CustomGameDifficultyTitle" text="#TI10_EventGame_AscensionName_0" />
-					</ToggleButton>
-					<ToggleButton class="CustomGameDifficultyButton" onactivate="DOTAPlayMenuChangeCustomGameDifficulty()" id="CustomGameDifficulty2">
-						<Panel class="CustomGameLevelIcon" />
-						<Label class="CustomGameDifficultyTitle" text="#TI10_EventGame_AscensionName_1" />
-						<Panel class="AscensionModifierIcon" id="Ascension1" onmouseover="UIShowTitleTextTooltip( #TI10_EventGame_AscensionName_1, #DOTA_AghsLab_AscensionModifier_1 );" onmouseout="UIHideTitleTextTooltip();" />
-					</ToggleButton>
-					<ToggleButton class="CustomGameDifficultyButton" onactivate="DOTAPlayMenuChangeCustomGameDifficulty()" id="CustomGameDifficulty3">
-						<Panel class="CustomGameLevelIcon" />
-						<Label class="CustomGameDifficultyTitle" text="#TI10_EventGame_AscensionName_2" />
-						<Panel class="AscensionModifierIcon" id="Ascension2" onmouseover="UIShowTitleTextTooltip( #TI10_EventGame_AscensionName_2, #DOTA_AghsLab_AscensionModifier_2 );" onmouseout="UIHideTitleTextTooltip();" />
-					</ToggleButton>
-					<ToggleButton class="CustomGameDifficultyButton" onactivate="DOTAPlayMenuChangeCustomGameDifficulty()" id="CustomGameDifficulty4">
-						<Panel class="CustomGameLevelIcon" />
-						<Label class="CustomGameDifficultyTitle" text="#TI10_EventGame_AscensionName_3" />
-						<Panel class="AscensionModifierIcon" id="Ascension3" onmouseover="UIShowTitleTextTooltip( #TI10_EventGame_AscensionName_3, #DOTA_AghsLab_AscensionModifier_3 );" onmouseout="UIHideTitleTextTooltip();" />
-					</ToggleButton>
-					<ToggleButton class="CustomGameDifficultyButton" onactivate="DOTAPlayMenuChangeCustomGameDifficulty()" id="CustomGameDifficulty5">
-						<Panel class="CustomGameLevelIcon" />
-						<Label class="CustomGameDifficultyTitle" text="#TI10_EventGame_AscensionName_4" />
-						<Panel class="AscensionModifierIcon" id="Ascension4" onmouseover="UIShowTitleTextTooltip( #TI10_EventGame_AscensionName_4, #DOTA_AghsLab_AscensionModifier_4 );" onmouseout="UIHideTitleTextTooltip();" />
-					</ToggleButton>
-					<ToggleButton class="CustomGameDifficultyButton Challenge" onactivate="DOTAPlayMenuChangeCustomGameDifficulty()" id="CustomGameChallengeToggle">
-						<Panel class="CustomGameLevelIcon" />
-						<Panel id="ChallengeText">
-							<Label class="CustomGameDifficultyTitle Challenge Title" text="#TI10_EventGame_ChallengeName_Title" />
-							<Label class="CustomGameDifficultyTitle Challenge Countdown" text="#TI10_EventGame_ChallengeName_Countdown" />
-						</Panel>
-					</ToggleButton>
-				</Panel>
-				<Button id="BlessingSkillTreeButton" onactivate="DOTAShowBPFall2021LabyrinthPage();DOTAPlayPanelCloseButtonClicked(false)">
-					<Panel class="BlessingsIcon Left" />
-					<Label class="BlessingsButtonTextView" text="#DOTA_FALL2021_EventGame_PlayMenu_BlessingsTreeView" />
-					<Panel class="BlessingsPurchase">
-						<Label class="BlessingsButtonTextPurchase" text="#DOTA_FALL2021_EventGame_PlayMenu_BlessingsTreePurchase" />
-						<Panel class="BlessingsButtonTextFragmentsContainer">
-							<Label class="BlessingsButtonTextFragments" text="{d:arcane_fragments}" />
-							<Panel id="AvailableFragmentsIcon" class="BlessingsIcon Purchase" />
-							<Label class="BlessingsButtonTextFragments" text="#DOTA_FALL2021_EventGame_PlayMenu_BlessingsTreeFragments" />
+						<Panel id="ComingSoonDifficultyOverlay">
+							<Image class="DifficultyLockIcon" src="s2r://panorama/images/control_icons/24px/lock.vsvg" />
+							<Image class="SummoningIcon" src="s2r://panorama/images/events/dark_carnival/pve/icons/summoning_icon.vsvg" scaling="stretch-to-cover-preserve-aspect" />
+							<DOTATypewriterText id="ComingSoonCountdown" class="SpecialCountdown PlayMenu" characterdelay="0" />
 						</Panel>
 					</Panel>
-					<Panel class="BlessingsIcon Right" />
-				</Button>
-			</Panel>
-		</snippet>
-		<snippet name="Season_International2022_CustomGamePlaySection">
-			<Panel class="International2022CustomGamePlaySection">
-				<Panel class="Diretide2022Logo" />
-				<Label id="Diretide2022Desc" text="#winter2022_game_info_brief_description" />
-				<Panel id="Diretide2022InfoButton" onactivate="UIShowCustomLayoutPopup( ReplayPendingPopup, file://{resources}/layout/events/winter_2022_play_details.xml )">
-					<Label text="#DOTA_Diretide2022_HowToPlay" />
-				</Panel>
-				<Panel class="International2022CandyWorksContainer" onactivate="DOTAShowBPInternational2022CandyShopPage();DOTAPlayPanelCloseButtonClicked(true);">
-					<Panel class="International2022CandyWorksLeft" />
-					<Panel class="International2022CandyWorksRight">
-						<Label class="International2022OpenCandyWorks" text="#DOTA_International2022_OpenCandyShop" />
-						<Panel class="International2022SackedCandiesRow">
-							<Label class="International2022SackedCandiesCount" text="{d:sacked_candy}" />
-							<Label class="International2022SackedCandiesText" text="#DOTA_International2022_SackedCandies" />
-						</Panel>
+					<Panel class="FillHeight" />
+					<Label text="#DOTA_DarkCarnivalGameMode_Ascension_Infinite_PartyDifficulty" class="PartyLevelText" onmouseover="UIShowTextTooltip( #DOTA_DarkCarnivalGameMode_Ascension_Infinite_PartyDifficulty_Tooltip )" onmouseout="UIHideTextTooltip()" />
+					<Panel class="DarkCarnivalPlayDivider" />
+					<Panel id="DarkCarnivalTutorialToggle">
+						<DOTASettingsCheckbox convar="dota_dark_carnival_game_mode_show_tutorial" text="#DOTA_DarkCarnivalGameMode_ShowTutorial" />
+					</Panel>
+					<Panel class="DarkCarnivalPartyBouns">
+						<Image class="CogsIcon" src="s2r://panorama/images/events/dark_carnival/pve/icons/cogs_icon_small_png.vtex" />
+						<Label id="PartyBonusLabel" text="#DOTA_DarkCarnival_EventGame_PlayMenu_BlessingsPartyBonus" />
+						<Panel class="InfoIcon" onmouseover="UIShowTitleTextTooltip( #DOTA_DarkCarnival_EventGame_PlayMenu_BlessingsPartyBonus_Tooltip_Title, #DOTA_DarkCarnival_EventGame_PlayMenu_BlessingsPartyBonus_Tooltip )" onmouseout="UIHideTitleTextTooltip()" />
 					</Panel>
 				</Panel>
 			</Panel>
@@ -461,13 +366,9 @@
 						<RadioButton id="GameStyle_CustomGames" class="GameStyle LeftRightFlow" group="GameStyleTabGroup" onactivate="DOTAPlaySectionRadioChecked( PLAY_TAB_SECTION_CUSTOM_GAMES );">
 							<Panel class="CustomGameBackgroundImage" />
 							<Label class="CustomGameName" text="{s:active_event_custom_game}" />
+							<Panel class="InfoIcon DarkCarnivalInfo" />
 						</RadioButton>
 						<Panel id="CustomGamesSectionContent" class="TopBottomFlow" />
-					</Panel>
-					<Panel id="DiretideRewardContainer">
-						<Panel id="DiretideRewardIndicator" class="DiretideRewardAvaialble" />
-						<DOTAScenePanel id="RewardAvailableFX" map="scenes/rank_divine_ambient" renderdeferred="false" rendershadows="false" camera="camera_1" hittest="false" particleonly="true" />
-						<Panel id="RewardAvaialbleGleam" />
 					</Panel>
 				</Panel>
 				<Panel id="CoachesChallengeSection" class="PlayTabSection BattlePassSection TopBottomFlow">

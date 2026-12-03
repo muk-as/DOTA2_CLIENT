@@ -2,8 +2,8 @@
 <root>
 	<styles>
 		<include src="s2r://panorama/styles/dotastyles.vcss" />
-		<include src="s2r://panorama/styles/events/monster_hunter/monster_hunter_shared.vcss" />
 		<include src="s2r://panorama/styles/hud/dota_hud_game_end.vcss" />
+		<include src="s2r://panorama/styles/events/dark_carnival/dota_hud_game_end_dark_carnival.vcss" />
 	</styles>
 	<DOTAGameEnd hittest="true">
 		<Panel id="WinLabelContainer" hittest="false">
@@ -17,6 +17,21 @@
 		<Button id="ContinueButton" class="LargeButton ButtonBevel" onactivate="DOTAGameEndContinue()">
 			<Label text="#DOTA_Continue" />
 		</Button>
+		<Panel id="DarkCarnivalWinContainer">
+			<Panel class="DarkCarnivalSplash">
+				<Panel class="SplashBackground">
+					<DOTAScenePanel id="VictoryBackgroundScene" class="DarkCarnivalFX" map="backgrounds/accept_popup_test" camera="shot_camera" hittest="false" particleonly="true" />
+					<Panel class="SplashBackgroundTexture" />
+				</Panel>
+				<Panel class="RopeTile Bottom" />
+				<Panel class="RopeTile Top" />
+				<Panel class="BannerGromment Bottom" />
+				<Panel class="BannerGromment Top" />
+				<Label id="DarkCarnivalVictoryLabel" class="DarkCarnivalVictoryLabel" text="#DarkCarnival_PostGame_Victory" />
+				<Label id="DarkCarnivalDefeatLabel" class="DarkCarnivalVictoryLabel" text="#DarkCarnival_PostGame_Defeat" />
+			</Panel>
+		</Panel>
+		<DOTADarkCarnivalButton id="DarkCarnivalContinueButton" class="Wide" text="#DOTA_Continue" onactivate="DOTAGameEndContinue()" />
 		<Label id="MatchSignoutDelayedLabel" text="#dota_game_end_signout_delayed" hittest="false" />
 	</DOTAGameEnd>
 </root>

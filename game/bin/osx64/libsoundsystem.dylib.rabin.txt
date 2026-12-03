@@ -1,4 +1,4 @@
-0 0   p
+0  00P     0`PP
 0 0 0 0
 0 0 0 255
 0 = use biquad instead of svf, 1 = use vectorized svf, 2 = use scalar svf
@@ -7,34 +7,37 @@
 00   0 0
 000000
 000@ P
-00P     0`PP
 0123456789
 018COscAudioProcessor
 059=@BEGIKLNPRUWY[\\^`begiklnpruwy
 08@P`p
 08x (%s
 09LWiv
+0;V |;H
 0@Thv
 0H`\b 8Ph
 0Ic]0
 0Ic]0D9
 0Icu8H
+0N\n\apN\n
+0\b\nP1\b
 0__function6__baseIF
 0_t=H
+0encoder
 0fffff
 0ffffff
-0max_pulses_table
-0og2lin
-0oise_shape_analysis_FLP
+0k2a_FLP
+0ner_prod
 0p p RAp
-0sb_iCDF
+0quant
+0sertion_sort
+0uct_FLP
 0|t?L
 0|t?Lԗ>6uu?uj
 0|t?uj
 1 - (Sum of Named Sends
 1 - (Sum of all sends
 10IAppSystem
-10IMixFilter
 10_ms
 11CRefCountedI20CRefCountServiceBaseI6CRefMTEE
 11IAudioMixer
@@ -50,6 +53,7 @@
 13579;=?ACEGIKMOQSUWY[]_acegikmoqsuwy
 13CAddonWatcher
 13CBaseToolAttr
+13CGrainSampler
 13CLogForBugBug
 13COversampler2
 13COversampler4
@@ -128,7 +132,7 @@
 17CConcreteToolAttrI18VMixDynamicsBand_t23VMixDynamics3BandDesc_tvE
 17CConcreteToolAttrI18VMixDynamicsBand_t24VMixDualCompressorDesc_tvE
 17CConcreteToolAttrI18VMixEQFilterDesc_t13VMixEQ8Desc_tvE
-17CConcreteToolAttrI20VMixCompressorType_t28VMixDynamicsCompressorDesc_tvE
+17CConcreteToolAttrI20VMixCompressorMode_t28VMixDynamicsCompressorDesc_tvE
 17CConcreteToolAttrI22VMixChannelOperation_t17VMixUtilityDesc_tvE
 17CConcreteToolAttrI22VMixFilterChannelSet_t18VMixEQFilterDesc_tvE
 17CConcreteToolAttrI37VMixSubgraphSwitchInterpolationType_t24VMixSubgraphSwitchDesc_tvE
@@ -181,7 +185,6 @@
 17CSosOperatorFunc1
 17CSosOperatorNoise
 17CSosOperatorTimer
-17CSoundViewerState
 17CVDataFileManagerI25CSosSoundEventGroupSchemaE
 17IAudioCacheHandle
 17IAudioInputStream
@@ -241,11 +244,11 @@
 1ANYckrx
 1CMR]c
 1Ia\t!9Qi
-1NB_iCDF
-1contour
 1f / %.1f
-1rocess
-1ۋs\fL
+1increasing
+1max_pulses_table
+1og2lin
+1terpolate
 1ېIc\aI
 20CAudioDecoderEncoded
 20CAudioDecoderStretch
@@ -272,7 +275,7 @@
 20IToolAttr_TypedValueI16VMixFilterType_tE
 20IToolAttr_TypedValueI16VMixPannerType_tE
 20IToolAttr_TypedValueI17VMixFilterSlope_tE
-20IToolAttr_TypedValueI20VMixCompressorType_tE
+20IToolAttr_TypedValueI20VMixCompressorMode_tE
 20IToolAttr_TypedValueI22VMixChannelOperation_tE
 20IToolAttr_TypedValueI22VMixFilterChannelSet_tE
 20IToolAttr_TypedValueI37VMixSubgraphSwitchInterpolationType_tE
@@ -296,7 +299,7 @@
 21CBaseConcreteToolAttrI18VMixDynamicsBand_t23VMixDynamics3BandDesc_tE
 21CBaseConcreteToolAttrI18VMixDynamicsBand_t24VMixDualCompressorDesc_tE
 21CBaseConcreteToolAttrI18VMixEQFilterDesc_t13VMixEQ8Desc_tE
-21CBaseConcreteToolAttrI20VMixCompressorType_t28VMixDynamicsCompressorDesc_tE
+21CBaseConcreteToolAttrI20VMixCompressorMode_t28VMixDynamicsCompressorDesc_tE
 21CBaseConcreteToolAttrI22VMixChannelOperation_t17VMixUtilityDesc_tE
 21CBaseConcreteToolAttrI22VMixFilterChannelSet_t18VMixEQFilterDesc_tE
 21CBaseConcreteToolAttrI37VMixSubgraphSwitchInterpolationType_t24VMixSubgraphSwitchDesc_tE
@@ -504,7 +507,7 @@
 26CBaseConcreteToolAttrValueI16VMixFilterType_t16VMixFilterDesc_tE
 26CBaseConcreteToolAttrValueI16VMixPannerType_t16VMixPannerDesc_tE
 26CBaseConcreteToolAttrValueI17VMixFilterSlope_t16VMixFilterDesc_tE
-26CBaseConcreteToolAttrValueI20VMixCompressorType_t28VMixDynamicsCompressorDesc_tE
+26CBaseConcreteToolAttrValueI20VMixCompressorMode_t28VMixDynamicsCompressorDesc_tE
 26CBaseConcreteToolAttrValueI22VMixChannelOperation_t17VMixUtilityDesc_tE
 26CBaseConcreteToolAttrValueI22VMixFilterChannelSet_t18VMixEQFilterDesc_tE
 26CBaseConcreteToolAttrValueI37VMixSubgraphSwitchInterpolationType_t24VMixSubgraphSwitchDesc_tE
@@ -578,6 +581,7 @@
 26CVoiceContainerLoopTrigger
 26CVoiceContainerShapedNoise
 26CVoiceContainerVsndTrigger
+26CVoiceContainerWithMarkers
 26SndBeatEventKeyedSndEvts_t
 27CSosOperatorEntityGetHealth
 27CSosOperatorEntityWorldAABB
@@ -604,7 +608,7 @@
 27CToolAttrDirectMemberAccessI16VMixPannerType_t16VMixPannerDesc_tE
 27CToolAttrDirectMemberAccessI17VMixFilterSlope_t16VMixFilterDesc_tE
 27CToolAttrDirectMemberAccessI18VMixDynamicsBand_t24VMixDualCompressorDesc_tE
-27CToolAttrDirectMemberAccessI20VMixCompressorType_t28VMixDynamicsCompressorDesc_tE
+27CToolAttrDirectMemberAccessI20VMixCompressorMode_t28VMixDynamicsCompressorDesc_tE
 27CToolAttrDirectMemberAccessI22VMixChannelOperation_t17VMixUtilityDesc_tE
 27CToolAttrDirectMemberAccessI22VMixFilterChannelSet_t18VMixEQFilterDesc_tE
 27CToolAttrDirectMemberAccessI37VMixSubgraphSwitchInterpolationType_t24VMixSubgraphSwitchDesc_tE
@@ -663,7 +667,7 @@
 27IToolAttrConcreteDataAccessI17VMixFilterSlope_tE
 27IToolAttrConcreteDataAccessI18VMixDynamicsBand_tE
 27IToolAttrConcreteDataAccessI18VMixEQFilterDesc_tE
-27IToolAttrConcreteDataAccessI20VMixCompressorType_tE
+27IToolAttrConcreteDataAccessI20VMixCompressorMode_tE
 27IToolAttrConcreteDataAccessI22VMixChannelOperation_tE
 27IToolAttrConcreteDataAccessI22VMixFilterChannelSet_tE
 27IToolAttrConcreteDataAccessI37VMixSubgraphSwitchInterpolationType_tE
@@ -679,6 +683,7 @@
 28CSosOperatorBeatPatternStart
 28CSosOperatorFindEntityByName
 28CSosOperatorGetCurrentEffect
+28CSosOperatorGetVsndMarkerPos
 28CSosOperatorPauseSoundEvents
 28CSosOperatorPointInSoundArea
 28CSosOperatorRightAngleFloat3
@@ -708,7 +713,7 @@
 29CConcreteToolAttrDirectMemberI16VMixPannerType_t16VMixPannerDesc_tE
 29CConcreteToolAttrDirectMemberI17VMixFilterSlope_t16VMixFilterDesc_tE
 29CConcreteToolAttrDirectMemberI18VMixDynamicsBand_t24VMixDualCompressorDesc_tE
-29CConcreteToolAttrDirectMemberI20VMixCompressorType_t28VMixDynamicsCompressorDesc_tE
+29CConcreteToolAttrDirectMemberI20VMixCompressorMode_t28VMixDynamicsCompressorDesc_tE
 29CConcreteToolAttrDirectMemberI22VMixChannelOperation_t17VMixUtilityDesc_tE
 29CConcreteToolAttrDirectMemberI22VMixFilterChannelSet_t18VMixEQFilterDesc_tE
 29CConcreteToolAttrDirectMemberI37VMixSubgraphSwitchInterpolationType_t24VMixSubgraphSwitchDesc_tE
@@ -787,12 +792,12 @@
 2Jb\n":Rj
 2_3_COEFS
 2_COEFS
+2contour
 2db) %6lli : %s\n
-2delta_iCDF
 2ffff
-2gains_FLP
-2lag_iCDF
-2quant_LTP_gains
+2oise_shape_analysis_FLP
+2rocess
+2sb_iCDF
 3 Hc|3$H
 3$Hc|3(H
 3(Hc|3,H
@@ -875,12 +880,13 @@
 32CVMixDualCompressorProcessorDesc
 32CVMixSteamAudioHRTFProcessorDesc
 32CVMixSubgraphSwitchProcessorDesc
+32CVoiceContainerDiffuseGranulator
 333?H
 333?I
-33CDynamicsCompressorAudioProcessor
 33CSosOperatorGameEntityPerspective
 33CSosOperatorMixGraphInputGetFloat
 33CSosOperatorOpvarGetElementFloat8
+33CSteamAudioProbeDisplayVisualizer
 33CVoiceContainerRealtimeFMSineWave
 33s?31CVoiceContainerDecayingSineWave
 346$Z
@@ -929,18 +935,20 @@
 3CQ`p
 3Hcv\bH
 3Hc|3
-3\a\n06\a\ap7\a\n
+3NB_iCDF
 3\bHc|3\fH
 3\fHc|3
 3_4_COEFS
 3_COEFS
 3_iCDF
+3basic_f
+3delta_iCDF
 3ffff
 3fffff
 3ffffff
-3ulses_per_block
+3lag_iCDF
+3quant_LTP_gains
 4$M;7s
-40CSchemaRegistration_soundsystem_lowlevel
 40CSosGroupActionMemberCountEnvelopeSchema
 40CSosOperatorLogicPerspectiveSwitchString
 40CVMixSteamAudioHybridReverbProcessorDesc
@@ -961,15 +969,12 @@
 4?K\\fw
 4?\aZ4
 4DXgu
-4IIR_FIR
 4Ld\f$<Tl
 4N28CVoiceContainerRandomSampler26CRandomSamplerInstanceViewE
 4_COEFS
 4_iCDF
-4ffff
-4frac_FIR_12
-4idual_energy
-4private
+4gains_FLP
+4ulses_per_block
 5&YA1A
 5&YA1H
 53CKV3Transfer_AssertAlreadyLoadedResourceLoadInterface
@@ -978,43 +983,39 @@
 5FSgr
 5Me\r%=Um
 5_iCDF
-5covar_FLP
-5down_FIR
 5ffff
 5fffff
 5ffffff
-5hur_FLP
+5frac_FIR_12
+5idual_energy
 5s?\b\tq
-5up2_HQ
-5vector_FLP
 6?k 6?t
 6A`<AYARARAp\bp\bp
 6A`<AYARAp\bp\bp
 6EUdt
 6GQ^h
+6IIR_FIR
 6_COEFS
 6_iCDF
-6decoder
+6down_FIR
 6ffff
-6fffff
 6ffffff
-6hell
+6private
 6s?fBbEcJYG[I[NYVP\\B]@f;g<h<u4
-6type_offset
+6up2_HQ
 6uu?Lԗ>0|t?z7
 6uu?uj
 7?NWlv
 7ESbp
 7M;4$s
-7MS_to_LR
-7_offsets
 7bad_function_callE
-7encoder
+7covar_FLP
 7ffff
 7ffffff
-7n_iCDF
-7tereo
-7um_sqr_shift
+7hell
+7hur_FLP
+7type_offset
+7vector_FLP
 8 uLH
 8#,DfA
 8#<sfE
@@ -1062,8 +1063,8 @@
 8Release
 8[A^A
 8_iCDF
-8decode
-8encode
+8_offsets
+8decoder
 8ffff
 8fffff
 8ffffff
@@ -1086,24 +1087,22 @@
 9K0~0A
 9K0~CA
 9K0~VA
+9MS_to_LR
 9O(ufA
 9O(utE
 9O<t\n9O@t
 9O<t\r9O@t\b
-9P(t\nH
 9P\b~OH
 9W$t\f
 9X\b~OH
 9\a~8H
-9find_predictor
-9no_VAD_iCDF
-9only_code_mid_iCDF
+9encoder
+9fffff
+9n_iCDF
 9p veH
-9pred
-9quant_Q13
-9quant_pred
 9r v\eH
-9uniform
+9tereo
+9um_sqr_shift
 9w v\eH
 9whv\eH
 9whv\nH
@@ -1141,17 +1140,19 @@ A9S vqA
 A9T$ v
 A9W v$I
 A9^\btaA
-A9^\buB
+A9^\bu
 A9{ vA
 A;A\bu5A
 A;D$dA
 A;F\bs\vL
-A;G\bt-A
+A;G\bt/A
 A;L$xu
+A;[ }FL
 A;\\$ sdI
 A;\\$HsKI
 A;](ukLc
 A;^ u I
+A;t$0u@I
 ALL_MAX_SEND
 ALL_VOICES
 ANTLR3_EXCEPTION number %d (%08X).\n
@@ -1162,18 +1163,20 @@ ARARARARARARARARARA\\KRAVAp\bRAp
 ARARASARC
 ARARAWAp\bRA
 ARARAYA]ARA
-ARARAYA`+AUAWASASA]A
 ARARAp\bRARARARARARA
 ARASASAp\bRA
 ARASAV
 ARASAp\b`$ARASCRARARAp\bRA[Ap\bRASBp
 ARATASSPAU
 ARAUAp\bRAUARAUARAUARA
+ARAV财6
 ARAWA
+ARAXARA
+ARAXAp\bRA
 ARAXB
 ARAZARAp\b
-ARAZARAp\b[ARAZAp\bRAp\b[ARAZARAp\b`!AVA
-ARAZAp\bRA`IARAp\bSC
+ARAZARAp\b[ARAZAp\bRAp\b[ARAZARAp\b
+ARAZAp\bRA`JC
 ARAZAp\bRAp\bZARAp\bZARAp\bZARAp\b
 ARAZB
 ARA[ARA
@@ -1181,12 +1184,14 @@ ARA[ARAZAp\bRAp\b
 ARA[ARAZAp\bRAp\bZARAp\b
 ARA[ARAZAp\bRAp\bZARAp\bZARAp\b
 ARA[ARAZAp\bRAp\bZARAp\bZARAp\bZARAp\b[ARAZAp\bRAp\bZARAp\b
+ARA[Ap\bRAZAp\bRAp\bZARAp\b[ARAZAp\bRAp\bZARAp\bZARAp\bZARAp\bZARAp\b[ARAZARAp\bZARAp\b[ARAZAp\bRAp\bZAp\bRAp\bZAp\bRAp
 ARA\\B
 ARA`2B
 ARA`@ARASARA
-ARA`DA`?Ap\bRARAp\bp\bSBSARB
+ARA`DA`?Ap\bRARBSBSB]0
 ARA`GBRBYB
 ARBRA
+ARBRAYA`.BUAWASASA
 ARBRAp\b
 ASARAW
 ASATARP
@@ -1198,8 +1203,8 @@ ATAWASAR
 ATPSASAVAWAU
 ATPSASAWAUAV
 AUAQAP
+AUASA
 AUASB
-AUA`!C
 AUBVATATATATATATATATATARAp\bRD
 AUSASAR
 AVAUPAR
@@ -1241,6 +1246,8 @@ AWAVAUATSPI
 AWAVAUATSPL
 AWAVAUATSPLc/A9
 AWAVAUATSPM
+AWAVAUATSPeH
+AWAVAUATSPf
 AWAVAUATSf
 AWAVSA
 AWAVSH
@@ -1257,13 +1264,13 @@ AWAVSPH9
 AWAVSPI
 AWAVSPL
 AWAVSPM
-AXAp\bRA
+AWAVSPeH
 A[Ap\bp\bp
 A\\ARA\\ARA\\ARA\\ARA\\ARA\\ARA\\ARA\\ARA\\ARA\\ARA\\ARA\\ARA\\ARA\\ARA\\ARA\\ARA\\ARA\\ARA\\ARA\\ARA\\ARA\\ARA\\ARA\\ARA\\ARA\\ARA\\ARA\\ARA
 A\b[A
 A\fHcV\bJ
-A^G`K0
 A_Sharp
+A` B`<AYARARAp\bRAp\bp\bp
 A`+AZBSAWAWAp\bRARBp
 A`<AYARARAp\bp\bp
 A`<AYARAp\bp\bp
@@ -1306,18 +1313,19 @@ Ap\bRASGp
 Ap\bRAYAp\bRA
 Ap\bRAZAp\bRATASB
 Ap\bRAZAp\bRAUB` Ap\bRA` ARAZAp\bRA
-Ap\bRAZAp\bRAp\bZARAp\b[ARAZAp\bRAp\bZARAp\bZARAp\bZARAp\bZARAp\b[ARAZARAp\bZARAp\b[ARAZAp\bRAp\bZAp\bRAp\bZARAVA
 Ap\bp\bp RARARA^A^A^A^ARARARARB^A^A^A
 Ap\bp\bp ^A^A^A^A^A^A^A^A^A
 Ap\bp\bp ^Ap\bp ^A^A^A^A^A^A^Ap\bp
 Application is not loaded
 Apply Antialiasing
 Apply cos(angle) * weight before pan law
+Apply makeup gain for non-linear softmax input
 Args: [Asset directory Path
 Args: [Voice Container Path
 Args: record_mic [path to record to in sounds/] \n
 Asampler_event
-Asset was compiled with a later version of the engine than you're running! Please update to latest. %s
+Asset %s is too small to be a compiled vsnd\n
+Asset was compiled with a later version of the engine than you're running! Please update to latest. %s\n
 AssetBrowse
 AssetBrowse( %s
 AssetBrowserSystem_001
@@ -1353,6 +1361,7 @@ AudioMixer
 Auto Make-up Gain
 Available Operators:\n
 A~|wmW
+B31CSmoothCompressorAudioProcessor
 B9|;t
 B=\nW?23CFreeverbAudioProcessor
 B?:oA?4U
@@ -1368,9 +1377,10 @@ BRARARA^A^A^ARARARA^ARA^A^ARARA^ARB^A
 BRBYB
 BROADCAST
 BRR_flags_iCDF_ptr
-BWBp\bXARAXARAXARAXARAXARAXARAXARAXARAXARAXARAXARAXARAXARAXARAXARAXARAXARAXARAXARAXARAXARAXARAXARAXARAXARAXARAXARAXARAXARAXARAXA]A` B`<AYARARAp\bRAp\bp\bp
+BWBp\bXARAXARAXARAXARAXARAXARAXARAXARAXARAXARAXARAXARAXARAXARAXARAXARAXARAXARAXARAXARAXARAXARAXARAXARAXARAXARAXARAXARAXARAXARAXA
 BXAp\bYAZAp\b
 BX~D9
+BZARAp\bZARATAp
 B\bfffff
 B_Q28
 B_lags_stage
@@ -1437,6 +1447,8 @@ By Named Send
 Bytecode instruction
 B~?Nd
 C ;C8r\a
+C ;G H
+C A;A
 C A;F
 C+t!X
 C+t%p
@@ -1455,7 +1467,7 @@ CAudioMorphData
 CAudioPhonemeTag
 CAudioSentence
 CCCCCCCCCC
-CDD9k0t
+CDD9k0t7
 CDSPMixgroupModifier
 CDSPPresetMixgroupModifierTable
 CDspPresetModifierList
@@ -1592,6 +1604,7 @@ CSoundOpSystem::LoadManifestStacksForParsing - Failed to load stack %s: %s
 CSoundOpSystem::LoadManifestStacksForParsing - Missing operator stack manifest %s\n
 CSoundOpSystem::LoadManifestStacksForParsing - stack with empty name
 CSplitScreenSlot
+CSteamAudioProbeDisplayVisualizer
 CStrongHandle
 CSubmix
 CTSQueue corruption
@@ -1613,7 +1626,6 @@ CUtlLeanVector
 CUtlLeanVectorImpl::IndexType_t CUtlLeanVectorImpl<CUtlLeanVectorBase<CPendingInstanceInitialParamValues>, CPendingInstanceInitialParamValues>::AddMultipleToTail(CUtlLeanVectorImpl::IndexIntType_t) [B = CUtlLeanVectorBase<CPendingInstanceInitialParamValues>, T = CPendingInstanceInitialParamValues, I = int
 CUtlLeanVectorImpl::IndexType_t CUtlLeanVectorImpl<CUtlLeanVectorBase<CPendingInstanceParam>, CPendingInstanceParam>::AddMultipleToTail(CUtlLeanVectorImpl::IndexIntType_t) [B = CUtlLeanVectorBase<CPendingInstanceParam>, T = CPendingInstanceParam, I = int
 CUtlLeanVectorImpl::IndexType_t CUtlLeanVectorImpl<CUtlLeanVectorBase<CUtlHashMap<CUtlStringTokenNoRegistration, CUtlVector<unsigned int>>::HashBucket_t>, CUtlHashMap<CUtlStringTokenNoRegistration, CUtlVector<unsigned int>>::HashBucket_t>::AddMultipleToTail(CUtlLeanVectorImpl::IndexIntType_t) [B = CUtlLeanVectorBase<CUtlHashMap<CUtlStringTokenNoRegistration, CUtlVector<unsigned int>>::HashBucket_t>, T = CUtlHashMap<CUtlStringTokenNoRegistration, CUtlVector<unsigned int>>::HashBucket_t, I = int
-CUtlLeanVectorImpl::IndexType_t CUtlLeanVectorImpl<CUtlLeanVectorBase<CUtlHashMap<int, SteamAudioOcclusionVizData_t>::HashBucket_t>, CUtlHashMap<int, SteamAudioOcclusionVizData_t>::HashBucket_t>::AddMultipleToTail(CUtlLeanVectorImpl::IndexIntType_t) [B = CUtlLeanVectorBase<CUtlHashMap<int, SteamAudioOcclusionVizData_t>::HashBucket_t>, T = CUtlHashMap<int, SteamAudioOcclusionVizData_t>::HashBucket_t, I = int
 CUtlLeanVectorImpl::IndexType_t CUtlLeanVectorImpl<CUtlLeanVectorBase<CUtlHashMap<unsigned long long, vcon_SoundCacheMinorUpdateDatum_t>::HashBucket_t>, CUtlHashMap<unsigned long long, vcon_SoundCacheMinorUpdateDatum_t>::HashBucket_t>::AddMultipleToTail(CUtlLeanVectorImpl::IndexIntType_t) [B = CUtlLeanVectorBase<CUtlHashMap<unsigned long long, vcon_SoundCacheMinorUpdateDatum_t>::HashBucket_t>, T = CUtlHashMap<unsigned long long, vcon_SoundCacheMinorUpdateDatum_t>::HashBucket_t, I = int
 CUtlLeanVectorImpl::IndexType_t CUtlLeanVectorImpl<CUtlLeanVectorBase<SoundGuid_t>, SoundGuid_t>::AddMultipleToTail(CUtlLeanVectorImpl::IndexIntType_t) [B = CUtlLeanVectorBase<SoundGuid_t>, T = SoundGuid_t, I = int
 CUtlLeanVectorImpl::IndexType_t CUtlLeanVectorImpl<CUtlLeanVectorBase<float>, float>::AddMultipleToTail(CUtlLeanVectorImpl::IndexIntType_t) [B = CUtlLeanVectorBase<float>, T = float, I = int
@@ -1677,6 +1689,7 @@ CVMixVocoderProcessorDesc
 CVMixVsndInput
 CVSound
 CVSoundFormat_t
+CVSoundMarker
 CVSoundStackScriptTypeManager::Allocate can't parse stack %s\n
 CVSoundStackScriptTypeManager::Allocate stack with empty name\n
 CVoiceContainerAmpedDecayingSineWave
@@ -1686,6 +1699,7 @@ CVoiceContainerBase
 CVoiceContainerBlender
 CVoiceContainerDecayingSineWave
 CVoiceContainerDefault
+CVoiceContainerDiffuseGranulator
 CVoiceContainerEnum
 CVoiceContainerEnvelopeAnalyzer
 CVoiceContainerGenerator
@@ -1713,6 +1727,7 @@ CVoiceContainerTapePlayer
 CVoiceContainerVMixSnd
 CVoiceContainerVsndRadioButton
 CVoiceContainerVsndTrigger
+CVoiceContainerWithMarkers
 CVsndRadioButtonSlot
 CVsndTriggerSlot
 CX뭋CX
@@ -1727,6 +1742,7 @@ Calculation interval ( seconds
 Can't find mix layer %s\n
 Can't find mixgroup name %s for submix\n
 Can't find sound event to remove for %s!\n
+Can't load ADPCM audio data for asset %s\n
 Can't parse mp3 encoding %u\n
 Can't read from type %d for field %s\n
 Can't write to type %d for field %s\n
@@ -1746,6 +1762,7 @@ Class does not allow allocation from its schema binding
 Cleaning up leaked audio capture stream.\n
 Cleaning up leaked audio stream!\n
 Cleanup resources
+Clear every sound filter (mute / solo) rule, whichever front end set it: console, snd_filter, snd_sos_soundevent_filter or VConsole Filter Audio
 Clear the list of deferred soundevents for loading
 ClientLocalServerAccess001
 ClientServerSharedHandleSystem001
@@ -1757,7 +1774,7 @@ Compare the compiled and loaded contents of 2 soundevents
 Compares 2 operator stacks and spews any errors
 Complexity
 Compression Ratio
-Compressor Type
+Compressor Mode
 Connection Offset: %i\n
 Container List
 Container Set
@@ -1806,11 +1823,13 @@ D$ A;D$8r\tA
 D$ uezc
 D$$uUzSA
 D$(u:z8
+D$0I;D$(t
 D$4u~z
 D$8ujzh
 D$<uVzT
 D$@uBz
 D$Du.z
+D$PB:D3P
 D$\\IcL$lH
 D$\bA9L$hH
 D$\bD9x\b~g
@@ -1820,7 +1839,7 @@ D$\bHcU
 D$\fA;D
 D.\bA;G\bL
 D1\bIc?A
-D31CSmoothCompressorAudioProcessor
+D3PC:D5P
 D3\buVzT
 D3\fuBz
 D7hHǄ7
@@ -1832,7 +1851,6 @@ D9h0~0H
 D9k0u
 D9x@u\tA
 D;1tOH
-D;5OnF
 D;\bA;E\btHH
 D;kHu H
 D;wxu-H
@@ -1894,6 +1912,7 @@ Decoder
 Decoder_Size
 Decreased audio mix latency to %.1f ms\n
 Default Container
+Default Container With Markers
 Default: %s\n
 DefaultRuneLocale
 Default_Mix
@@ -1915,6 +1934,7 @@ Did not find valid MixGroups entry in soundmixers.txt\n
 Did not find valid MixLayers entry in soundmixers.txt\n
 Did not find valid SoundMixers entry in soundmixers.txt\n
 Didn't find index %s in list (%d events)\n
+Diffuse Granulator Container
 Diffusion
 Direct Gain
 Disallowed variable name: %s
@@ -1925,6 +1945,8 @@ Distortion feedback
 Divide into channels
 Does Not Play Sound, member of CVoiceContainerDefaultDefault
 Don't contribute to the priority system, but volume is affected by it (bool
+Don't start sound events whose name doesn't contain this (sound filter, start stage solo; ' ' AND, '|' OR, '-' NOT). Replaces other mute / solo rules. "" clears
+Don't start voices whose vsnd doesn't contain this (sound filter, start stage solo; ' ' AND, '|' OR, '-' NOT). Replaces other mute / solo rules
 Double Buffer Source Audio
 Double-save to Member '%s
 Downward Ratio
@@ -1939,6 +1961,7 @@ Duration: %f\n
 Dynamic
 E ӊG0:A0A
 E(fA;E
+E8AǅD
 E9f\bt<A
 E9o\bv
 E9t$\bw\tA
@@ -2145,14 +2168,15 @@ Extraneous token
 EȋE8AiI\f
 EȋMԉ\bI
 Eȋp\\E1
+EȾSFVS
 EЊC@C8D
-EЋ5\ts
-E؋=nO
+F(A;F0u+E
 F(fA;F
+F,A;F4u
+F0AǆD
 F0IcF\fHi
 F21CFilterAudioProcessor
 F4u#z
-F<A;F(ux
 F<fA;E<H
 F@\bt!H
 F@fA;F
@@ -2198,7 +2222,6 @@ F\bNc\f(I
 F\b[A
 F\b]ÐUH
 F\ftJL
-F\n\apH\n
 F_Sharp
 F`HcJ\b
 Facing Voices
@@ -2213,6 +2236,7 @@ Failed to allocate an instance of a class of type '%s
 Failed to allocate an instance of class '%s' (type '%s
 Failed to apply FLC data to resource '%s': %s\n
 Failed to decode %s\n
+Failed to decode MP3 data for asset %s\n
 Failed to get p4 file info for %s\n
 Failed to load sounds/graphs/mixgraphs.vrman
 Failed to load voice container: %s\n
@@ -2293,7 +2317,6 @@ G<fA;E<H
 G@;GD
 GAA:D$A
 GIcG\bIcO\fI
-G\a\t`H\a
 G\b;F\bu
 G\b;F\bu5I
 G\b;F\bu?I
@@ -2363,15 +2386,33 @@ Group Box Mins' Opvar Name
 Group Index: %i does not reference a valid group.\n
 Group: %s\n
 Groups %i: %i\n
-H9C(u8I
-H9C(uBA
-H9CHu
-H9CHu\ff
-H9Cpu
-H9CpuFf
-H9Cpu\vf
+H ;K })L
+H95?{D
+H95H|D
+H95JyD
+H95NzD
+H95V\t
+H95hxD
+H9WpuDf
 H9_\bu!H
+H9p\bu\afA
 H9q\bt\vH
+H9r\bu\tI
+H9spt@A
+H9spu9
+H9spu[f
+H9spu\vf
+H9w u\bfA
+H9w(u
+H9w(u6H
+H9w@u\afA
+H9wHu
+H9wHu\bfA
+H9wHu\ff
+H9w\bu\afA
+H9wpu
+H9wpu\afA
+H9wpu\bfA
 H;T1\bt
 H=vsndu
 HALL Detected \n
@@ -2435,7 +2476,9 @@ HcS\bMc
 HcW\bIc
 HcXPH
 Hc\\2\bH
-Hc\rL\aR
+Hc\r@"E
+Hc\r[.B
+Hc\rhw
 Hc_\bMc
 Hct7\bH
 Hc|3 H
@@ -2451,27 +2494,30 @@ High EQ gain (dB
 HighPass
 Hold Time MS
 HostStateMgr001
+Hp\bp\bSBp
 I could not work out what I was expecting, like so many of us these days!\n
 I0Hcҋ\f
-I9D$ u\bfA
-I9D$8u-fA
-I9D$HH
-I9D$HL
-I9D$Hu\bfA
-I9D$\bu\bfA
-I9D$pH
-I9D$pL
-I9D$pu
-I9D$pu\bfA
-I9EHu\afA
-I9E\bu\afA
-I9Epu\afA
-I9F8u+fA
-I9F\bu\afA
-I9G@u\afA
-I9GHu\afA
-I9G\bu\afA
-I9Gpu\afA
+I9t$8u-fA
+I9t$HH
+I9t$\bu
+I9t$\bu\bfA
+I9t$\bu\efA
+I9t$pH
+I9t$pf
+I9t$pu
+I9t$pu\bfA
+I9uHu\afA
+I9u\bu\afA
+I9upt=A
+I9uptAA
+I9upu5
+I9upu9
+I9upu\afA
+I9v8u+fA
+I9v\bu\afA
+I9vpu\afA
+I9w\bu\afA
+I9wpu\afA
 I;\as=L
 I;\at7A
 I<OXb
@@ -2492,6 +2538,7 @@ INVERSE_TOTAL_SEND
 IPulseSystem_001
 ISndSeqInstruments
 I\b9AX
+I\b\bpJ\b\t
 I`AAp
 Ic4$Ic
 IcAXI9
@@ -2513,7 +2560,6 @@ IcD$\bIc
 IcD$\bMc
 IcD$\fHi
 IcD$`H
-IcD$hH9
 IcD$hI
 IcD$lH
 IcD$xH9
@@ -2522,6 +2568,7 @@ IcE H
 IcE(H9
 IcE\bIc
 IcE`I9
+IcEhH9
 IcEpD9
 IcExH9
 IcF,H9
@@ -2549,7 +2596,6 @@ IcL$@D
 IcL$\bH
 IcL$\fI
 IcL$lH
-IcN\b
 IcNpH9
 IcO H9
 IcOPH9
@@ -2566,7 +2612,6 @@ Ic|$\bH
 If set > 0, overrides how long the decay time is on all mix graphs (in seconds).\n
 If set to 1, report more error found when playing sounds.\n
 If set to >= 0, we will use this mix modifier for source-specific DSP effects. Otherwise we will use the listener DSP value
-Iffff
 Iffffff
 Ignore
 Ignoring reload of '%s' whose only changes are in vsnd_duration\n
@@ -2600,6 +2645,9 @@ Invalid vmix graph %s\n
 Is Oneshot
 IsAutomaticDSP
 IsFinite( flValue
+J }0I
+J }\tI
+J40CSchemaRegistration_soundsystem_lowlevel
 J`u)z
 JcT#`H
 Jc\\ \bH
@@ -2622,16 +2670,18 @@ Keyed Sound Events
 Kffff
 Kffffff
 Knee Width (dB
+L$ I+L
 L$4u\eI
-L$Du(I
 L$Du\eI
 L$\bD9y
 L$\bL9
-L$lu.I
+L$lu'I
 L$lu\eI
 L9(tTI
+L95<9E
 L9q uM
 L=container_sample_curve
+L>N32CVoiceContainerDiffuseGranulator26CDiffuseGranulatorInstanceE
 LFO Amount
 LFO Rate
 LFO Shape
@@ -2650,10 +2700,13 @@ LOG fade out
 LOG_GENERAL
 L\b\f\rfE
 L\b\f\vfD
-L\t\b0N\t
 Late Reflections
 LayerTriH1
 Lc/A9
+Lc5,f
+Lc55\nT
+Lc={\bT
+Lc?A9
 LcW\fIi
 Lc_\bIi
 Lc_\bMc
@@ -2661,6 +2714,7 @@ Lcs(A
 Lcs\bLcc\fL
 LcېHc_\bI
 Left Only
+Legacy vsnd data block is too small (%u bytes, expected at least %u)\n
 Length
 Length (beats
 Length:\t%f\n
@@ -2679,8 +2733,10 @@ List all known sounds
 List all mix groups to dev console
 List all mix layers to dev console
 List all mixers to dev console
+List the sound filter (mute / solo) rules and the front end that set them
 ListenerForwardVector
 Lists the global opvars (opvars of library stacks) with their values: snd_sos_list_global_opvars [stack name filter]. Called from a tool stream tool it replies with them instead (globalOpVar records
+Lists the markers compiled into a vsnd. Usage: vsnd_list_markers <vsnd path
 Lists the operators of each operator stack (library stack) and their fields, by the full names stackValues uses: snd_sos_list_stack_fields [stack name filter] [field name filter] ("" for any stack). Called from a tool stream tool it replies with them instead (stackFields records, one per stack
 Load all the probes from a file and display probes based on the passed on arguments
 LoadKV3Object error: %s\n
@@ -2688,6 +2744,7 @@ LoadKV3ObjectInPlace error: %s\n
 Loading mapping from %s file.\n
 LocalServerClientAccess001
 Localize_001
+Log domain
 LoggingSystem_AddTagToChannel
 LoggingSystem_IsChannelEnabled
 LoggingSystem_Log
@@ -2760,6 +2817,7 @@ Max Index
 Max Source Length (seconds
 Max Target Count
 Max value property name
+Maximum Compression (dB
 Maximum Random Volume DB
 McF\bMcN
 McO\bIcO
@@ -2773,7 +2831,6 @@ Mcg\bMcG\fIcw
 Mco\bIcG\fM
 Mct$ M
 Mct$HA
-Mct$`M
 Mcw0D9
 McwPD9
 McwpD9
@@ -2822,7 +2879,6 @@ Mix (1.0 = wet
 Mix value to blend spatial and non-spatial audio in Dota 2
 Mix2x1: mix gain is INF/NaN (start %f, end %f), command skipped
 MixAudioFrame
-MixBus
 MixGroup %s: %f : %f : %f : %f : %f \n
 MixGroup %s:\n
 MixGroupH1
@@ -2855,9 +2911,9 @@ Modulator Frequency
 Multi Blender
 Multiply
 Music volume
+Mute (they keep running, silently): snd_sos_mute <entry> ...: name (exact sound event), ~text (sound event contains), vsnd:path, vsnd:~text, #guid (one sound event instance). Replaces another front end's rules (snd_filter, snd_sos_soundevent_filter, VConsole Filter Audio). No arguments: list
 Muting INF/NaN checks for audio\n
 MÉChHcKl
-MȉA8fA
 MȉüEЈUыG
 MԋE IcK0H
 N(fA;N
@@ -2913,6 +2969,7 @@ NSt3__110__function6__baseIFvP18CLoopXFadeInstanceRKbEEE
 NSt3__110__function6__baseIFvP18CLoopXFadeInstanceRKfEEE
 NSt3__110__function6__baseIFvP18IAsyncReadRequest220AsyncRequestStatus_tEEE
 NSt3__110__function6__baseIFvP23CParameterBlendInstanceRKfEEE
+NSt3__110__function6__baseIFvPK21ResourceBindingBase_tPK9CSfxTableEEE
 NSt3__110__function6__baseIFvPN25CVoiceContainerGranulator19CGranulatorInstanceERK5Vec3DIfEEEE
 NSt3__110__function6__baseIFvPN25CVoiceContainerGranulator19CGranulatorInstanceERKfEEE
 NSt3__110__function6__baseIFvPN25CVoiceContainerGranulator19CGranulatorInstanceERKiEEE
@@ -2948,7 +3005,8 @@ NSt3__110__function6__funcIZN24CVoiceContainerLoopXFade18BindInstanceParamsERK21
 NSt3__110__function6__funcIZN25CVoiceContainerGranulator15BindSourceParamI5Vec3DIfEEEvR10CUtlVectorINS_10unique_ptrIN19CVoiceContainerBase14CParameterBaseENS_14default_deleteIS9_EEEEi25CUtlVectorMemory_GrowableISC_iLm0EEERK21VoiceParamNamespace_tPKcEUlPNS2_19CGranulatorInstanceERKS5_E_NS_9allocatorISQ_EEFvSN_SP_EEE
 NSt3__110__function6__funcIZN25CVoiceContainerGranulator15BindSourceParamIfEEvR10CUtlVectorINS_10unique_ptrIN19CVoiceContainerBase14CParameterBaseENS_14default_deleteIS7_EEEEi25CUtlVectorMemory_GrowableISA_iLm0EEERK21VoiceParamNamespace_tPKcEUlPNS2_19CGranulatorInstanceERKfE_NS_9allocatorISO_EEFvSL_SN_EEE
 NSt3__110__function6__funcIZN25CVoiceContainerGranulator15BindSourceParamIiEEvR10CUtlVectorINS_10unique_ptrIN19CVoiceContainerBase14CParameterBaseENS_14default_deleteIS7_EEEEi25CUtlVectorMemory_GrowableISA_iLm0EEERK21VoiceParamNamespace_tPKcEUlPNS2_19CGranulatorInstanceERKiE_NS_9allocatorISO_EEFvSL_SN_EEE
-NSt3__110__function6__funcIZN25CVoiceContainerGranulator17Finalize_InternalEPKcE3$_8NS_9allocatorIS5_EEFbvEEE
+NSt3__110__function6__funcIZN25CVoiceContainerGranulator17Finalize_InternalEPKcE3$_8NS_9allocatorIS5_EEFvPK21ResourceBindingBase_tPK9CSfxTableEEE
+NSt3__110__function6__funcIZN25CVoiceContainerGranulator17StartSourceRenderEvE3$_9NS_9allocatorIS3_EEFbvEEE
 NSt3__110__function6__funcIZN25CVoiceContainerGranulator18BindInstanceParamsERK21VoiceParamNamespace_tR10CUtlVectorINS_10unique_ptrIN19CVoiceContainerBase14CParameterBaseENS_14default_deleteIS9_EEEEi25CUtlVectorMemory_GrowableISC_iLm0EEEE3$_0NS_9allocatorISH_EEFvPNS2_19CGranulatorInstanceERKiEEE
 NSt3__110__function6__funcIZN25CVoiceContainerGranulator18BindInstanceParamsERK21VoiceParamNamespace_tR10CUtlVectorINS_10unique_ptrIN19CVoiceContainerBase14CParameterBaseENS_14default_deleteIS9_EEEEi25CUtlVectorMemory_GrowableISC_iLm0EEEE3$_1NS_9allocatorISH_EEFvPNS2_19CGranulatorInstanceERKiEEE
 NSt3__110__function6__funcIZN25CVoiceContainerGranulator18BindInstanceParamsERK21VoiceParamNamespace_tR10CUtlVectorINS_10unique_ptrIN19CVoiceContainerBase14CParameterBaseENS_14default_deleteIS9_EEEEi25CUtlVectorMemory_GrowableISC_iLm0EEEE3$_2NS_9allocatorISH_EEFvPNS2_19CGranulatorInstanceERKfEEE
@@ -2956,18 +3014,23 @@ NSt3__110__function6__funcIZN25CVoiceContainerGranulator18BindInstanceParamsERK2
 NSt3__110__function6__funcIZN25CVoiceContainerGranulator18BindInstanceParamsERK21VoiceParamNamespace_tR10CUtlVectorINS_10unique_ptrIN19CVoiceContainerBase14CParameterBaseENS_14default_deleteIS9_EEEEi25CUtlVectorMemory_GrowableISC_iLm0EEEE3$_4NS_9allocatorISH_EEFvPNS2_19CGranulatorInstanceERKfEEE
 NSt3__110__function6__funcIZN25CVoiceContainerGranulator18BindInstanceParamsERK21VoiceParamNamespace_tR10CUtlVectorINS_10unique_ptrIN19CVoiceContainerBase14CParameterBaseENS_14default_deleteIS9_EEEEi25CUtlVectorMemory_GrowableISC_iLm0EEEE3$_5NS_9allocatorISH_EEFvPNS2_19CGranulatorInstanceERKfEEE
 NSt3__110__function6__funcIZN25CVoiceContainerGranulator18BindInstanceParamsERK21VoiceParamNamespace_tR10CUtlVectorINS_10unique_ptrIN19CVoiceContainerBase14CParameterBaseENS_14default_deleteIS9_EEEEi25CUtlVectorMemory_GrowableISC_iLm0EEEE3$_6NS_9allocatorISH_EEFvPNS2_19CGranulatorInstanceERKfEEE
-NSt3__110__function6__funcIZN25CVoiceContainerGranulator19CGranulatorInstance27EnableSourceDoubleBufferingEvE3$_9NS_9allocatorIS4_EEFbvEEE
+NSt3__110__function6__funcIZN25CVoiceContainerGranulator19CGranulatorInstance27EnableSourceDoubleBufferingEvE4$_10NS_9allocatorIS4_EEFbvEEE
 NSt3__110__function6__funcIZN25CVoiceContainerTapePlayer17Finalize_InternalEPKcE3$_0NS_9allocatorIS5_EEFbvEEE
 NSt3__110__function6__funcIZN28CVoiceContainerRandomSampler17Finalize_InternalEPKcE3$_2NS_9allocatorIS5_EEFbvEEE
 NSt3__110__function6__funcIZN28CVoiceContainerRandomSampler17KickOffRenderWorkEvE3$_0NS_9allocatorIS3_EEFbvEEE
 NSt3__110__function6__funcIZN28CVoiceContainerRandomSampler18BindInstanceParamsERK21VoiceParamNamespace_tR10CUtlVectorINS_10unique_ptrIN19CVoiceContainerBase14CParameterBaseENS_14default_deleteIS9_EEEEi25CUtlVectorMemory_GrowableISC_iLm0EEEE3$_1NS_9allocatorISH_EEFvPNS2_26CRandomSamplerInstanceViewERKiEEE
 NSt3__110__function6__funcIZN31CVoiceContainerParameterBlender18BindInstanceParamsERK21VoiceParamNamespace_tR10CUtlVectorINS_10unique_ptrIN19CVoiceContainerBase14CParameterBaseENS_14default_deleteIS9_EEEEi25CUtlVectorMemory_GrowableISC_iLm0EEEE3$_0NS_9allocatorISH_EEFvP23CParameterBlendInstanceRKfEEE
 NSt3__110__function6__funcIZN31CVoiceContainerParameterBlender18BindInstanceParamsERK21VoiceParamNamespace_tR10CUtlVectorINS_10unique_ptrIN19CVoiceContainerBase14CParameterBaseENS_14default_deleteIS9_EEEEi25CUtlVectorMemory_GrowableISC_iLm0EEEE3$_1NS_9allocatorISH_EEFvP23CParameterBlendInstanceRKfEEE
+NSt3__110__function6__funcIZN32CVoiceContainerDiffuseGranulator17Finalize_InternalEPKcE3$_0NS_9allocatorIS5_EEFvPK21ResourceBindingBase_tPK9CSfxTableEEE
+NSt3__110__function6__funcIZN32CVoiceContainerDiffuseGranulator17StartSourceRenderEvE3$_1NS_9allocatorIS3_EEFbvEEE
 NSt3__110__function6__funcIZN33CVoiceContainerRealtimeFMSineWave18BindInstanceParamsERK21VoiceParamNamespace_tR10CUtlVectorINS_10unique_ptrIN19CVoiceContainerBase14CParameterBaseENS_14default_deleteIS9_EEEEi25CUtlVectorMemory_GrowableISC_iLm0EEEE3$_0NS_9allocatorISH_EEFvPNS2_15CFMSineInstanceERKfEEE
 NSt3__110__function6__funcIZN34CVoiceContainerStaticAdditiveSynth17Finalize_InternalEPKcE3$_7NS_9allocatorIS5_EEFbvEEE
 NSt3__110__function6__funcIZN34CVoiceContainerStaticAdditiveSynth18BindInstanceParamsERK21VoiceParamNamespace_tR10CUtlVectorINS_10unique_ptrIN19CVoiceContainerBase14CParameterBaseENS_14default_deleteIS9_EEEEi25CUtlVectorMemory_GrowableISC_iLm0EEEE3$_5NS_9allocatorISH_EEFvPNS2_26CAdditiveSynthInstanceViewERKiEEE
 NSt3__110__function6__funcIZN34CVoiceContainerStaticAdditiveSynth18BindInstanceParamsERK21VoiceParamNamespace_tR10CUtlVectorINS_10unique_ptrIN19CVoiceContainerBase14CParameterBaseENS_14default_deleteIS9_EEEEi25CUtlVectorMemory_GrowableISC_iLm0EEEE3$_6NS_9allocatorISH_EEFvPNS2_26CAdditiveSynthInstanceViewERKiEEE
+NSt3__113basic_filebufIcNS_11char_traitsIcEEEE
+NSt3__113basic_fstreamIcNS_11char_traitsIcEEEE
 NSt3__117bad_function_callE
+NSt3__120__shared_ptr_emplaceI10CUtlVectorIfi25CUtlVectorMemory_GrowableIfiLm0EEENS_9allocatorIS4_EEEE
 NSt3__120__shared_ptr_emplaceI14CUtlOrderedMapI15CUtlStringToken24VoiceContainerParamMem_t8CDefLessIS2_EiENS_9allocatorIS6_EEEE
 NTf;JT
 NULL m_pSfx
@@ -2977,9 +3040,10 @@ NXf;JX
 NZf;JZ
 N\\O\\NZOt)s(r
 N\\ffffff
-N\a\a@O\a
 N\bA+F$H
 N\bB9T9
+N\b\b`P\b
+N\f1ɀxD
 N^f;J
 Name of the DSP effect / subgraph used
 Name of the mixgroup. TODO: needs to be autopopulated with mixgroups
@@ -3001,6 +3065,7 @@ No DATA block for resource\n
 No MP3 support, can't compile!\n
 No data
 No input data for '%s'. (Empty buffer
+No sound filter (mute / solo) rules\n
 Non-Finite position received by Steam Audio
 Not safe to 'new' this class due to alignment requirements
 Note: Array declaration using table syntax on field %s in stack %s. Please convert.\n
@@ -3033,12 +3098,12 @@ OUTSIDE STREET Detected \n
 O\fD9ɋW\bA
 Obeatpattern_pattern_start
 Occlusion
+Occlusion %.2f
 Occlusion Info
 Occlusion max
 Occlusion min
 Occlusion radius
 Occlusion scale
-Occlusion: %.2f
 Octave
 Octaves shifted
 Offffff
@@ -3056,6 +3121,7 @@ Operator Index: %i\n
 Operator Stack: %s\nDependencies: %i\n
 Operator calc_falloff_curve has invalid distance params - could cause NaN: Sound Event: %s, Operator Stack: %s.\n
 Operator container_sample_curve: Warning: vsnd %s is not yet loaded, queueing for load.\n
+Operator get_vsnd_marker_pos: Warning: vsnd %s is not yet loaded, queueing for load.\n
 Operators: %s -> %s\n
 Opvar Float
 Output %s: %.3f\n
@@ -3067,9 +3133,9 @@ Override
 Oversampling
 P Hǃ0\t
 P Hǃ@\t
-P IcF I
-P IǄ$0
-P IǄ$P
+P IǄ$X
+P IǄ$\b
+P IǄ$h
 P IǇX
 P IǇx
 P000 0 0
@@ -3104,6 +3170,7 @@ PPPPPPPPPPPPP
 PSASARAT
 P\bIcFxH
 P\bMcfxM
+P\n\apP\n
 Panning Control Input Name
 PanoramaTextServices001
 PanoramaUIClient001
@@ -3189,6 +3256,7 @@ PostProcessingSystem_001
 Pre-Roll
 Pre-delay (ms
 Prefilter
+PrettyFont:%s:%d:%d
 Prewview VMIX voice on the game graph, preview will be different!\n
 Print the data associated with the specified soundevent
 Print the default public properties of a specified soundevent. Values do not reflect values set on the soundevent. For that see "snd_print_soundevent
@@ -3254,8 +3322,7 @@ R@20CSoundMixGroupSystem
 RARARARARARARARARARARARARA^A^A
 RARARARARBSARAZAp\bRASARAp\bp
 RARARA`<AYA`6AVA
-RARARA`<AYA`6AVARA
-RARARA`<AYA`6AVARA`<AYA
+RARARA`<AYA`6AVARA`"A`<AYARAp\bp\bp
 RARARA`<AYA`6AVARA`<AYARA`<AYA
 RARARA`<AYA`6AVARA`<AYARA`<AYARA`<AYA
 RARARA`<AYA`6AVARA`<AYARA`<AYARA`<AYARARAp\bp\bp
@@ -3281,6 +3348,7 @@ RARARA`<AYA`<AYA`6AVARA`<AYARA`BA]ARAp\bp\bp
 RARARA`<AYA`<AYA`6AVARA`<AYARAp\bp\bp
 RARARA`<AYA`<AYA`6AVAp\bRAZA`<AYARAp\bp\bp
 RARARA`<AYA`<AYA`6AVAp\bRA`<AYARARAp\bp\bp
+RARARA`<AYA`<AYA`6AVAp\bRA`<AYARA`<AYARA`<AYARA`<AYARAp\bp\bp
 RARARA`<AYA`<AYA`6AVAp\bRA`<AYARAp\bp\bp
 RARARA`<AYA`<AYA`6AVAp\bRA`>A]ARA
 RARAZAp\bRARC
@@ -3291,11 +3359,11 @@ RARA`?A\\A`6AVARA`<AYARAp\bp\bp
 RARA`?A\\A`6AVAp\bRA`<AYARAp\bp\bp
 RARA`BA]A`BA]A`6AVAp\bRAVARA`<AYARARAp\bp\bp
 RATARA
+RATA`"Gp
 RBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRB
 RBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRAYA[AUAYC
 RBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBp\bp p
 RBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBp\bp\bp RAp
-RBRBRBRBRBRBRBRBRBRBRBRBp\bp p
 RBRBRBRBRBRBRBRBRBRBRBTAp\b`/CXAp\bRBXARAXARAXARAXARAXARAXARAXARAXARAXARAXA
 RBRBRBRBRBRBRBRBRBRBp\bp p
 RBRBRBRBRBRBRBRBRBRBp\bp\bp RAp
@@ -3308,7 +3376,6 @@ RBRBRBRBRBRBRDp p
 RBRBRBRBRBRBp\bp p
 RBRBRBRBRBRBp\bp\bp RAp
 RBRBRBRBRBp\bp p
-RBRBRBRBRC
 RBRBRBRBRCp
 RBRBRBRBRCp p p
 RBRBRBRBp\bp p
@@ -3334,7 +3401,6 @@ RKSt9nothrow_t
 RMS Time MS
 ROOM Detected \n
 ROOM_VOICES
-R\n\a0S\n
 Random
 Random Avoid Last
 Random Modulation
@@ -3478,7 +3544,6 @@ SUBGRAPH_INTERPOLATION_TEMPORAL_CROSSFADE
 SUBGRAPH_INTERPOLATION_TEMPORAL_FADE_OUT
 SUBMIX_INDEX
 S\ft$H
-S\n\a@T\n
 S_Init( finish
 S_MixSampleFrames
 S_UpdateVoicesPerFrame
@@ -3496,7 +3561,9 @@ SchemaSystem_001
 SchemaTestExternal_One_001
 SchemaTestExternal_Two_001
 Search Radius to Cluster Soundevents
+Second Attack time Scale (>1
 Second Curve
+Second Release time Scale (>1
 Second Sound
 Seek Immediate
 Select Tone
@@ -3562,6 +3629,9 @@ Size of TRASHSYNTH instance on stack: %d\n
 Size of TRASHSYNTH on stack: %d\n
 SmartPropsSystem_001
 Smooth
+Smooth with Auto-release
+SmoothDual
+SmoothSingle
 SndBeatEventKeyedFloats_t
 SndBeatEventKeyedMidiNotes_t
 SndBeatEventKeyedSndEvts_t
@@ -3582,6 +3652,7 @@ SndSeqMidiStatusNoteOff
 SndSeqMidiStatusNoteOn
 SndSeqMidiStatusPitchBend
 SndSeqMidiStatusProgramChange
+Solo (while anything is soloed only that is heard; mute wins): snd_sos_solo <entry> ...: name (exact sound event), ~text (sound event contains), vsnd:path, vsnd:~text, #guid (one sound event instance). Replaces another front end's rules (snd_filter, snd_sos_soundevent_filter, VConsole Filter Audio). No arguments: list
 Something Weird ( check the BindInstanceParams implementation
 SosActionLimitSortType_t
 SosActionSetParamSortType_t
@@ -3606,6 +3677,7 @@ Sound device in use (changing this does not change the soundsystem
 Sound device synchronization max delay (ms
 Sound device synchronization shift (ms
 Sound disabled\n
+Sound filter rules, from %s:\n
 Sound memory used %3.1f%%, %s bytes used, %s bytes total\n
 Sound merge method (0 == sum and clip, 1 == max, 2 == avg
 Sound operator generating a vsnd: source %s cannot be loaded.\n
@@ -3702,6 +3774,7 @@ Stack Shutdown: Stack: %s : Operator: %s\n
 Stack depth limit hit (%d
 Stack execution list overflow!\n
 Stages
+Standard
 Start
 Start Jitter
 Start Op: EVENT FRAME %s.\n
@@ -3723,6 +3796,7 @@ Steam Audio DimensionProbe Info
 Steam Audio is not enabled
 Steam Audio) Update physics material attribute of a VMAT file. They are used for picking acoustic material property for Steam Audio
 SteamAudio001
+SteamAudioProbeDisplay
 Stop Highest
 Stop Lowest
 Stop a note from a specified sampler
@@ -3737,6 +3811,7 @@ Stops a specified soundevent
 Stops all currently playing patterns
 Stops all soundevents currently on the execution list
 Stops the specified track
+Streaming data for asset %s lies outside the file, asset is truncated or corrupt\n
 Strength
 String Count: %i\n
 String( %s
@@ -3777,6 +3852,7 @@ T *CUtlLeanVectorImpl<CUtlLeanVectorBase<CVMixGraphInput>, CVMixGraphInput>::Ins
 T *CUtlLeanVectorImpl<CUtlLeanVectorBase<CVMixImpulseResponseInput>, CVMixImpulseResponseInput>::InsertBeforeGetPtr(CUtlLeanVectorImpl::IndexType_t, CUtlLeanVectorImpl::IndexIntType_t) [B = CUtlLeanVectorBase<CVMixImpulseResponseInput>, T = CVMixImpulseResponseInput, I = int
 T *CUtlLeanVectorImpl<CUtlLeanVectorBase<CVMixNameInputMeter>, CVMixNameInputMeter>::InsertBeforeGetPtr(CUtlLeanVectorImpl::IndexType_t, CUtlLeanVectorImpl::IndexIntType_t) [B = CUtlLeanVectorBase<CVMixNameInputMeter>, T = CVMixNameInputMeter, I = int
 T *CUtlLeanVectorImpl<CUtlLeanVectorBase<CVMixSubmix>, CVMixSubmix>::InsertBeforeGetPtr(CUtlLeanVectorImpl::IndexType_t, CUtlLeanVectorImpl::IndexIntType_t) [B = CUtlLeanVectorBase<CVMixSubmix>, T = CVMixSubmix, I = int
+T *CUtlLeanVectorImpl<CUtlLeanVectorBase<CVSoundMarker>, CVSoundMarker>::InsertBeforeGetPtr(CUtlLeanVectorImpl::IndexType_t, CUtlLeanVectorImpl::IndexIntType_t) [B = CUtlLeanVectorBase<CVSoundMarker>, T = CVSoundMarker, I = int
 T *CUtlLeanVectorImpl<CUtlLeanVectorBase<std::unique_ptr<CVMixBaseProcessorDesc>>, std::unique_ptr<CVMixBaseProcessorDesc>>::InsertBeforeGetPtr(CUtlLeanVectorImpl::IndexType_t, CUtlLeanVectorImpl::IndexIntType_t) [B = CUtlLeanVectorBase<std::unique_ptr<CVMixBaseProcessorDesc>>, T = std::unique_ptr<CVMixBaseProcessorDesc>, I = int
 T *CUtlLeanVectorImpl<CUtlLeanVectorBase<std::unique_ptr<CVoiceContainerBase>>, std::unique_ptr<CVoiceContainerBase>>::InsertBeforeGetPtr(CUtlLeanVectorImpl::IndexType_t, CUtlLeanVectorImpl::IndexIntType_t) [B = CUtlLeanVectorBase<std::unique_ptr<CVoiceContainerBase>>, T = std::unique_ptr<CVoiceContainerBase>, I = int
 T *CUtlLeanVectorImpl<CUtlLeanVectorBase<unsigned int>, unsigned int>::InsertBeforeGetPtr(CUtlLeanVectorImpl::IndexType_t, CUtlLeanVectorImpl::IndexIntType_t) [B = CUtlLeanVectorBase<unsigned int>, T = unsigned int, I = int
@@ -3808,6 +3884,7 @@ Tape Player
 Target
 Target Value
 TargetCastForModify
+Tbm-Tbm-Tbm-Tbm
 TernaryConditional
 Test depth
 Test nesting voice containers
@@ -3826,9 +3903,9 @@ The soundsystem requires the filesystem to run!\n
 This convar is being accessed prior to ConVar_Register being called
 This is a static additive synth that can scale components of the synth based on how many instances are running
 This is a synth meant to generate whoosh noises
-ThreadGetCurrentId
 ThreadGetCurrentProcessId
 ThreadJoin
+ThreadSetAffinityToSecondaryCoreComplexes
 ThreadSetPriority
 ThreadSleep
 Threshold
@@ -3842,6 +3919,7 @@ Time Signature
 Time: %f pattern: %f glob: %f\n
 Timed ?: %s\n
 Timed Block Limiter
+TinyBVH: %s
 Tokenset: %p\n
 Tone %d on an additive synth container didn't have any envelope specified! This isn't currently supported
 Too few args. Syntax is: generate_trash_synth [name].vsnd [directory_of_sounds].vsnd.\n
@@ -3888,10 +3966,10 @@ Trigger
 Triggering %s with retrigger interval = %f; maximum distance = %f\n
 Triggers
 Trimming grain for %s from %f to %f seconds\n
+True while the sound filter has mute / solo rules: reverting it (sv_cheats 0) clears them. Set by the sound filter
 U?:CU?K
 UA[AWAUAp\bUAUAp\bUARAUARAUA`\\B
 UA`-Cp\bp(p\bp
-UBRBWBXARA[BRBRBRBRBWB
 UNRECOGNIZED
 UNRESOLVED
 Uffffff
@@ -3917,7 +3995,9 @@ Unknown
 Unknown Name
 Unknown field type %s for field %s\n
 Unknown graph input %s\n
+Unmute: snd_sos_unmute <entry> ... (as given to snd_sos_mute). No arguments: unmute all
 Unrecognized function %s
+Unsolo: snd_sos_unsolo <entry> ... (as given to snd_sos_solo). No arguments: unsolo all
 Unsupported KV3 basic type '%s' (%d
 Unsupported version %d for resource '%s' (Expected %d)\n
 Unwanted token '%s' %s
@@ -3946,6 +4026,7 @@ Usage: snd_sos_compare_operator_stacks <stackname> <stackname>\n
 Usage: snd_sos_pause_first_soundevent <soundevent index>\n
 Usage: snd_sos_unpause_soundevent <soundevent index>\n
 Usage: snd_steamaudio_display_probes <reverb|pathing|occlusion|dimensions|materials|off> <display_radius> <optional:always|once|off>\n
+Usage: vsnd_list_markers <vsnd path>\n
 Use Vsnd File
 Use perspective correction for 3D audio only in the frontal directions
 Used stack: %s\n
@@ -3964,6 +4045,7 @@ VAsyncFileSystem2_001
 VAvi001
 VBik001
 VConComm001
+VConsole Filter Audio ignored: cheats aren't allowed here\n
 VData:%s
 VDataChoice
 VDataChoice( %s
@@ -3997,7 +4079,7 @@ VMixAutoControlType_t
 VMixAutoFilterDesc_t
 VMixBoxverbDesc_t
 VMixChannelOperation_t
-VMixCompressorType_t
+VMixCompressorMode_t
 VMixConvolutionDesc_t
 VMixDelayDesc_t
 VMixDiffusorDesc_t
@@ -4172,6 +4254,7 @@ Vmix Convolution node has not yet loaded IR vsnd, but audio is processing; runni
 Voice Container Async Render Work
 Voice Container Base
 Voice Container Default
+Voice Container Default that also carries the labeled markers from its source wav
 Voice Elapsed Time: %f\n
 Voice send to track %s has INF/NaN gains: soundevent %s (%s) origin (%.1f %.1f %.1f) send %f sysvol %f mastervol %f pitch %f maxchange %f, send gains [%s], operator speaker volumes [%s], previous send gains [%s], bad gains zeroed
 Voice send to track %s is INF/NaN (%f): soundevent %s (%s) origin (%.1f %.1f %.1f) sysvol %f mastervol %f roomdsp %f facingdsp %f, send dropped
@@ -4223,6 +4306,7 @@ WARNING: Stack %s had %i stack field overwrite warnings. Set "snd_sos_show_param
 WARNING: snd_sos_soundevent_profile disabled - ignoring!\n
 WAVE1
 WAp\bRAWARAWARAWARAWARAWARAWARAWARAWARAYARAVBWARARARARARARAUA\\AUA\\Ap\bp\bRA
+WBRBWBXARA[BRBRBRBRBWB
 Wall: surface = %s (%.2f), thickness = %.2f\n
 Warning
 Warning:  math_curve_2d in %s : Curve 2d field %s won't cache more than 8 points currently. Increase cache size in sos_op_math.h::CSosOperatorCurve_t \n
@@ -4251,6 +4335,10 @@ When on, silences all DSP mixes
 When visualizing dimensions data at runtime, draw the inside direction
 When visualizing dimensions data at runtime, draw the outisde direction
 When visualizing dimensions data at runtime, draw the size of the space
+When visualizing occlusion data at runtime, draw only the source probes of labeled sounds, not every occlusion probe
+When visualizing occlusion data at runtime, only label sounds whose event name matches this filter (case insensitive; space for AND, '|' for OR, '-' for NOT). Empty labels every sound
+When visualizing occlusion data at runtime, which of the sounds passing the filter are labeled. 0: every sound. 1: only the latest started sound at each location, showing its value without the event name
+When visualizing occlusion data at runtime, which value is labeled. 0: the baked value. 1: the calc_occlusion_info output, for sounds whose stack has that operator. Display only; it doesn't change what is heard
 Width Reflectivity
 Wind Generator Container
 Won't age handle!\n
@@ -4264,15 +4352,23 @@ XIcGPH
 XMc~PM
 X[A^A
 X[]ËG H
+X\t\n Z\t\b
 XdHc@<H
 Xffff
 Xffffff
 Xt6<Hu`H
 Xu&z$H
+Y A;X }7L
 Y22_2
 Y?'WY
 YDiF\f
 Yt?\f:u
+Z A;Y
+Z A;Y |8
+Z A;Y }!L
+Z A;Y }3L
+Z A;Y }HL
+Z A;Y }PL
 Z10DevWarningPKcz
 Z13DebugPrintKV3PK10KeyValues3
 Z13SaveKV3ToFileRK7KV3ID_tS1_PK10KeyValues3P10CUtlStringPKcS8_j
@@ -4321,6 +4417,7 @@ ZN10CUtlString10FixSlashesEc
 ZN10CUtlString12GetForModifyEv
 ZN10CUtlString15FreeMemoryBlockEv
 ZN10CUtlString3SetEPKc
+ZN10CUtlString4TrimEPKc
 ZN10CUtlString5PurgeEv
 ZN10CUtlString6AppendEPKc
 ZN10CUtlString6FormatEPKcz
@@ -4362,12 +4459,15 @@ ZN13CBufferString8MoveFromERS
 ZN13CBufferString8RemoveAtEii
 ZN13CBufferString8TrimTailEPKc
 ZN13CBufferString9SetLengthEibPi
+ZN13CFilterString9SetStringEPKc16FilterStringOp_t18FilterStringCase_t
 ZN13CFilterStringC1EPKc16FilterStringOp_t18FilterStringCase_t
 ZN13VMixEQ8Desc_t22GetAttributeTable_ImplEP10CUtlVectorIP13IBaseToolAttri25CUtlVectorMemory_GrowableIS2_iLm0EEEE14CAttr_m_stages
 ZN13VMixOscDesc_t22GetAttributeTable_ImplEP10CUtlVectorIP13IBaseToolAttri25CUtlVectorMemory_GrowableIS2_iLm0EEEE12CAttr_m_freq
 ZN13VMixOscDesc_t22GetAttributeTable_ImplEP10CUtlVectorIP13IBaseToolAttri25CUtlVectorMemory_GrowableIS2_iLm0EEEE13CAttr_oscType
 ZN13VMixOscDesc_t22GetAttributeTable_ImplEP10CUtlVectorIP13IBaseToolAttri25CUtlVectorMemory_GrowableIS2_iLm0EEEE15CAttr_m_flPhase
 ZN14CAsyncWaveData17StartAsyncLoadingERK17asyncwaveparams_tE3$_0
+ZN14CStrAutoEncode5ClearEv
+ZN14CStrAutoEncode9InitEmptyEv
 ZN14CThreadSwapJob14InternalRunJobEPFvPvES0
 ZN14CThreadSwapJobC1EP17CThreadSwapTarget
 ZN15CCircularBuffer4ReadEPvi
@@ -4552,6 +4652,7 @@ ZN22CSoundEventFieldsQueue18SetSoundEventFieldE16SoundEventGuid_t15CUtlStringTok
 ZN22CSoundEventFieldsQueue19SetSoundEventFieldsE16SoundEventGuid_tPKviEUlvE
 ZN22CVariableBitStringBase6ResizeEi
 ZN22CVariableBitStringBase8FreeIntsEv
+ZN22CVariableBitStringBase9AllocIntsEi
 ZN23VMixDynamics3BandDesc_t22GetAttributeTable_ImplEP10CUtlVectorIP13IBaseToolAttri25CUtlVectorMemory_GrowableIS2_iLm0EEEE15CAttr_m_flDepth
 ZN23VMixDynamics3BandDesc_t22GetAttributeTable_ImplEP10CUtlVectorIP13IBaseToolAttri25CUtlVectorMemory_GrowableIS2_iLm0EEEE16CAttr_m_bandDesc
 ZN23VMixDynamics3BandDesc_t22GetAttributeTable_ImplEP10CUtlVectorIP13IBaseToolAttri25CUtlVectorMemory_GrowableIS2_iLm0EEEE16CAttr_m_flWetMix
@@ -4590,6 +4691,7 @@ ZN25CVoiceContainerGranulator15BindSourceParamI5Vec3DIfEEEvR10CUtlVectorINSt3__1
 ZN25CVoiceContainerGranulator15BindSourceParamIfEEvR10CUtlVectorINSt3__110unique_ptrIN19CVoiceContainerBase14CParameterBaseENS2_14default_deleteIS5_EEEEi25CUtlVectorMemory_GrowableIS8_iLm0EEERK21VoiceParamNamespace_tPKcEUlPNS_19CGranulatorInstanceERKfE
 ZN25CVoiceContainerGranulator15BindSourceParamIiEEvR10CUtlVectorINSt3__110unique_ptrIN19CVoiceContainerBase14CParameterBaseENS2_14default_deleteIS5_EEEEi25CUtlVectorMemory_GrowableIS8_iLm0EEERK21VoiceParamNamespace_tPKcEUlPNS_19CGranulatorInstanceERKiE
 ZN25CVoiceContainerGranulator17Finalize_InternalEPKcE3$_8
+ZN25CVoiceContainerGranulator17StartSourceRenderEvE3$_9
 ZN25CVoiceContainerGranulator18BindInstanceParamsERK21VoiceParamNamespace_tR10CUtlVectorINSt3__110unique_ptrIN19CVoiceContainerBase14CParameterBaseENS4_14default_deleteIS7_EEEEi25CUtlVectorMemory_GrowableISA_iLm0EEEE3$_0
 ZN25CVoiceContainerGranulator18BindInstanceParamsERK21VoiceParamNamespace_tR10CUtlVectorINSt3__110unique_ptrIN19CVoiceContainerBase14CParameterBaseENS4_14default_deleteIS7_EEEEi25CUtlVectorMemory_GrowableISA_iLm0EEEE3$_1
 ZN25CVoiceContainerGranulator18BindInstanceParamsERK21VoiceParamNamespace_tR10CUtlVectorINSt3__110unique_ptrIN19CVoiceContainerBase14CParameterBaseENS4_14default_deleteIS7_EEEEi25CUtlVectorMemory_GrowableISA_iLm0EEEE3$_2
@@ -4597,25 +4699,32 @@ ZN25CVoiceContainerGranulator18BindInstanceParamsERK21VoiceParamNamespace_tR10CU
 ZN25CVoiceContainerGranulator18BindInstanceParamsERK21VoiceParamNamespace_tR10CUtlVectorINSt3__110unique_ptrIN19CVoiceContainerBase14CParameterBaseENS4_14default_deleteIS7_EEEEi25CUtlVectorMemory_GrowableISA_iLm0EEEE3$_4
 ZN25CVoiceContainerGranulator18BindInstanceParamsERK21VoiceParamNamespace_tR10CUtlVectorINSt3__110unique_ptrIN19CVoiceContainerBase14CParameterBaseENS4_14default_deleteIS7_EEEEi25CUtlVectorMemory_GrowableISA_iLm0EEEE3$_5
 ZN25CVoiceContainerGranulator18BindInstanceParamsERK21VoiceParamNamespace_tR10CUtlVectorINSt3__110unique_ptrIN19CVoiceContainerBase14CParameterBaseENS4_14default_deleteIS7_EEEEi25CUtlVectorMemory_GrowableISA_iLm0EEEE3$_6
-ZN25CVoiceContainerGranulator19CGranulatorInstance27EnableSourceDoubleBufferingEvE3$_9
+ZN25CVoiceContainerGranulator19CGranulatorInstance27EnableSourceDoubleBufferingEvE4$_10
 ZN25CVoiceContainerTapePlayer17Finalize_InternalEPKcE3$_0
 ZN28CVoiceContainerRandomSampler17Finalize_InternalEPKcE3$_2
 ZN28CVoiceContainerRandomSampler17KickOffRenderWorkEvE3$_0
 ZN28CVoiceContainerRandomSampler18BindInstanceParamsERK21VoiceParamNamespace_tR10CUtlVectorINSt3__110unique_ptrIN19CVoiceContainerBase14CParameterBaseENS4_14default_deleteIS7_EEEEi25CUtlVectorMemory_GrowableISA_iLm0EEEE3$_1
 ZN28VMixDynamicsCompressorDesc_t22GetAttributeTable_ImplEP10CUtlVectorIP13IBaseToolAttri25CUtlVectorMemory_GrowableIS2_iLm0EEEE16CAttr_m_flWetMix
 ZN28VMixDynamicsCompressorDesc_t22GetAttributeTable_ImplEP10CUtlVectorIP13IBaseToolAttri25CUtlVectorMemory_GrowableIS2_iLm0EEEE17CAttr_m_bPeakMode
+ZN28VMixDynamicsCompressorDesc_t22GetAttributeTable_ImplEP10CUtlVectorIP13IBaseToolAttri25CUtlVectorMemory_GrowableIS2_iLm0EEEE17CAttr_m_fldbRange
+ZN28VMixDynamicsCompressorDesc_t22GetAttributeTable_ImplEP10CUtlVectorIP13IBaseToolAttri25CUtlVectorMemory_GrowableIS2_iLm0EEEE18CAttr_m_bLogDomain
 ZN28VMixDynamicsCompressorDesc_t22GetAttributeTable_ImplEP10CUtlVectorIP13IBaseToolAttri25CUtlVectorMemory_GrowableIS2_iLm0EEEE19CAttr_m_flRMSTimeMS
 ZN28VMixDynamicsCompressorDesc_t22GetAttributeTable_ImplEP10CUtlVectorIP13IBaseToolAttri25CUtlVectorMemory_GrowableIS2_iLm0EEEE21CAttr_m_fldbKneeWidth
+ZN28VMixDynamicsCompressorDesc_t22GetAttributeTable_ImplEP10CUtlVectorIP13IBaseToolAttri25CUtlVectorMemory_GrowableIS2_iLm0EEEE22CAttr_m_bSoftMaxMakeup
 ZN28VMixDynamicsCompressorDesc_t22GetAttributeTable_ImplEP10CUtlVectorIP13IBaseToolAttri25CUtlVectorMemory_GrowableIS2_iLm0EEEE22CAttr_m_flAttackTimeMS
 ZN28VMixDynamicsCompressorDesc_t22GetAttributeTable_ImplEP10CUtlVectorIP13IBaseToolAttri25CUtlVectorMemory_GrowableIS2_iLm0EEEE22CAttr_m_fldbOutputGain
 ZN28VMixDynamicsCompressorDesc_t22GetAttributeTable_ImplEP10CUtlVectorIP13IBaseToolAttri25CUtlVectorMemory_GrowableIS2_iLm0EEEE23CAttr_m_bAutoMakeupGain
 ZN28VMixDynamicsCompressorDesc_t22GetAttributeTable_ImplEP10CUtlVectorIP13IBaseToolAttri25CUtlVectorMemory_GrowableIS2_iLm0EEEE23CAttr_m_flReleaseTimeMS
-ZN28VMixDynamicsCompressorDesc_t22GetAttributeTable_ImplEP10CUtlVectorIP13IBaseToolAttri25CUtlVectorMemory_GrowableIS2_iLm0EEEE23CAttr_m_nCompressorType
+ZN28VMixDynamicsCompressorDesc_t22GetAttributeTable_ImplEP10CUtlVectorIP13IBaseToolAttri25CUtlVectorMemory_GrowableIS2_iLm0EEEE23CAttr_m_nCompressorMode
 ZN28VMixDynamicsCompressorDesc_t22GetAttributeTable_ImplEP10CUtlVectorIP13IBaseToolAttri25CUtlVectorMemory_GrowableIS2_iLm0EEEE24CAttr_m_flSCHighPassFreq
+ZN28VMixDynamicsCompressorDesc_t22GetAttributeTable_ImplEP10CUtlVectorIP13IBaseToolAttri25CUtlVectorMemory_GrowableIS2_iLm0EEEE26CAttr_m_flAttackTime2Scale
 ZN28VMixDynamicsCompressorDesc_t22GetAttributeTable_ImplEP10CUtlVectorIP13IBaseToolAttri25CUtlVectorMemory_GrowableIS2_iLm0EEEE26CAttr_m_flCompressionRatio
+ZN28VMixDynamicsCompressorDesc_t22GetAttributeTable_ImplEP10CUtlVectorIP13IBaseToolAttri25CUtlVectorMemory_GrowableIS2_iLm0EEEE27CAttr_m_flReleaseTime2Scale
 ZN28VMixDynamicsCompressorDesc_t22GetAttributeTable_ImplEP10CUtlVectorIP13IBaseToolAttri25CUtlVectorMemory_GrowableIS2_iLm0EEEE32CAttr_m_fldbCompressionThreshold
 ZN31CVoiceContainerParameterBlender18BindInstanceParamsERK21VoiceParamNamespace_tR10CUtlVectorINSt3__110unique_ptrIN19CVoiceContainerBase14CParameterBaseENS4_14default_deleteIS7_EEEEi25CUtlVectorMemory_GrowableISA_iLm0EEEE3$_0
 ZN31CVoiceContainerParameterBlender18BindInstanceParamsERK21VoiceParamNamespace_tR10CUtlVectorINSt3__110unique_ptrIN19CVoiceContainerBase14CParameterBaseENS4_14default_deleteIS7_EEEEi25CUtlVectorMemory_GrowableISA_iLm0EEEE3$_1
+ZN32CVoiceContainerDiffuseGranulator17Finalize_InternalEPKcE3$_0
+ZN32CVoiceContainerDiffuseGranulator17StartSourceRenderEvE3$_1
 ZN33CVoiceContainerRealtimeFMSineWave18BindInstanceParamsERK21VoiceParamNamespace_tR10CUtlVectorINSt3__110unique_ptrIN19CVoiceContainerBase14CParameterBaseENS4_14default_deleteIS7_EEEEi25CUtlVectorMemory_GrowableISA_iLm0EEEE3$_0
 ZN34CVoiceContainerStaticAdditiveSynth17Finalize_InternalEPKcE3$_7
 ZN34CVoiceContainerStaticAdditiveSynth18BindInstanceParamsERK21VoiceParamNamespace_tR10CUtlVectorINSt3__110unique_ptrIN19CVoiceContainerBase14CParameterBaseENS4_14default_deleteIS7_EEEEi25CUtlVectorMemory_GrowableISA_iLm0EEEE3$_5
@@ -4642,6 +4751,7 @@ ZNK10CUtlStringplEPKc
 ZNK13CBufferString30StartsWith_FastCaseInsensitiveEPKc
 ZNK13CBufferString8EndsWithEPKc
 ZNK13CFilterString15DoesMatchStringEPKc
+ZNK14CStrAutoEncode13PopulateUTF32Ev
 ZNK15CUtlMemoryArena11MemoryBeginEv
 ZNK15CUtlMemoryArena9MemoryEndEv
 ZNK15CUtlSymbolTable12SaveToBufferER10CUtlBuffer
@@ -4651,7 +4761,21 @@ ZNK9KeyValues6GetIntEPKci
 ZNK9KeyValues7FindKeyEPKc
 ZNK9KeyValues7GetNameEv
 ZNKSt3__119__shared_weak_count13__get_deleterERKSt9type_info
+ZNKSt3__16locale9use_facetERNS0_2idE
 ZNKSt9exception4whatEv
+ZNSt3__113basic_istreamIcNS_11char_traitsIcEEED0Ev
+ZNSt3__113basic_istreamIcNS_11char_traitsIcEEED1Ev
+ZNSt3__113basic_ostreamIcNS_11char_traitsIcEEED0Ev
+ZNSt3__113basic_ostreamIcNS_11char_traitsIcEEED1Ev
+ZNSt3__114basic_iostreamIcNS_11char_traitsIcEEED0Ev
+ZNSt3__114basic_iostreamIcNS_11char_traitsIcEEED1Ev
+ZNSt3__114basic_iostreamIcNS_11char_traitsIcEEED2Ev
+ZNSt3__115basic_streambufIcNS_11char_traitsIcEEE5uflowEv
+ZNSt3__115basic_streambufIcNS_11char_traitsIcEEE6xsgetnEPcl
+ZNSt3__115basic_streambufIcNS_11char_traitsIcEEE6xsputnEPKcl
+ZNSt3__115basic_streambufIcNS_11char_traitsIcEEE9showmanycEv
+ZNSt3__115basic_streambufIcNS_11char_traitsIcEEED2Ev
+ZNSt3__118condition_variable10notify_allEv
 ZNSt3__118condition_variableD1Ev
 ZNSt3__119__shared_mutex_base11lock_sharedEv
 ZNSt3__119__shared_mutex_base13unlock_sharedEv
@@ -4660,8 +4784,16 @@ ZNSt3__119__shared_mutex_base6unlockEv
 ZNSt3__119__shared_mutex_baseC1Ev
 ZNSt3__119__shared_weak_count14__release_weakEv
 ZNSt3__119__shared_weak_countD2Ev
+ZNSt3__15mutex4lockEv
+ZNSt3__15mutex6unlockEv
 ZNSt3__15mutexD1Ev
 ZNSt3__16__sortIRNS_6__lessIjjEEPjEEvT0_S5_T
+ZNSt3__16thread4joinEv
+ZNSt3__16threadD1Ev
+ZNSt3__17codecvtIcc11__mbstate_tE2idE
+ZNSt3__19basic_iosIcNS_11char_traitsIcEEED2Ev
+ZNSt8bad_castC1Ev
+ZNSt8bad_castD1Ev
 ZNSt9exceptionD2Ev
 ZPKE?81
 ZSt9terminatev
@@ -4671,8 +4803,15 @@ ZTINSt3__110__function6__baseIFfffEEE
 ZTINSt3__110__function6__baseIFvPfiiiEEE
 ZTINSt3__110__function6__baseIFviiEEE
 ZTINSt3__110__function6__baseIFvvEEE
+ZTINSt3__113basic_filebufIcNS_11char_traitsIcEEEE
+ZTINSt3__113basic_fstreamIcNS_11char_traitsIcEEEE
+ZTINSt3__113basic_istreamIcNS_11char_traitsIcEEEE
+ZTINSt3__113basic_ostreamIcNS_11char_traitsIcEEEE
+ZTINSt3__114basic_iostreamIcNS_11char_traitsIcEEEE
+ZTINSt3__115basic_streambufIcNS_11char_traitsIcEEEE
 ZTINSt3__117bad_function_callE
 ZTINSt3__119__shared_weak_countE
+ZTISt8bad_cast
 ZTISt9exception
 ZTSNSt3__110__function6__baseIFbiiEEE
 ZTSNSt3__110__function6__baseIFbvEEE
@@ -4680,11 +4819,21 @@ ZTSNSt3__110__function6__baseIFfffEEE
 ZTSNSt3__110__function6__baseIFvPfiiiEEE
 ZTSNSt3__110__function6__baseIFviiEEE
 ZTSNSt3__110__function6__baseIFvvEEE
+ZTSNSt3__113basic_filebufIcNS_11char_traitsIcEEEE
+ZTSNSt3__113basic_fstreamIcNS_11char_traitsIcEEEE
 ZTSNSt3__117bad_function_callE
 ZTV31CBufferStringFormatOutputStream
 ZTVN10__cxxabiv117__class_type_infoE
 ZTVN10__cxxabiv120__si_class_type_infoE
 ZTVN10__cxxabiv121__vmi_class_type_infoE
+ZThn16_NSt3__114basic_iostreamIcNS_11char_traitsIcEEED0Ev
+ZThn16_NSt3__114basic_iostreamIcNS_11char_traitsIcEEED1Ev
+ZTv0_n24_NSt3__113basic_istreamIcNS_11char_traitsIcEEED0Ev
+ZTv0_n24_NSt3__113basic_istreamIcNS_11char_traitsIcEEED1Ev
+ZTv0_n24_NSt3__113basic_ostreamIcNS_11char_traitsIcEEED0Ev
+ZTv0_n24_NSt3__113basic_ostreamIcNS_11char_traitsIcEEED1Ev
+ZTv0_n24_NSt3__114basic_iostreamIcNS_11char_traitsIcEEED0Ev
+ZTv0_n24_NSt3__114basic_iostreamIcNS_11char_traitsIcEEED1Ev
 ZW][Rb
 Z\fD9:H
 ZdaPv
@@ -4711,13 +4860,7 @@ a@@PP
 aHcH\bH
 aP?҉O
 aRAp\bRAZAp\bRAp\bTAp\bp
-aSt11align_val_t
-a\a ,\a
-a\a @\a
-a\a0\e\a\t
-a\bP9\a
-a\b\a0\n\b
-a\bpn\a
+a\v6<a\v6<a\v6<a\v6
 accumulate_indexed_speakers
 acket
 adsp_alley_min
@@ -4736,7 +4879,6 @@ adsp_street_min
 adsp_tunnel_min
 adsp_wall_height
 advanced
-af9K`t
 after_first_frame
 ag_range_stage3
 alg_quant
@@ -4784,6 +4926,7 @@ auto_connect_public_fields
 autocorr
 b5\b2\tt\t
 b9\nv!L
+b;Q }FL
 b@333333
 bHHcB0Hc
 bH\vH\v$\t
@@ -4794,7 +4937,11 @@ bMc7M
 bMc>M
 bMcn I
 bO\b5\b9\v
+bSBp\bp\bSBSARB
+bSt11align_val_t
 b[A^A
+b\b0.\b
+b\bp*\b
 b\bʈS2A
 b\n\t2\tL\t
 b\t\afD
@@ -4824,7 +4971,6 @@ band_energies
 bandwidth
 base_operator
 baseline
-bbitexact
 beatpattern_pattern_get_float
 beatpattern_pattern_get_float: pattern is not a float type
 beatpattern_track_set_bpm
@@ -4843,9 +4989,6 @@ bitexact_log2tan
 blend_ratio
 block_equal_priority
 blockpooloffset_t CUtlMemoryBlockAllocator<char>::Alloc(uint) [T = char, Alloc_t = CMemAllocAllocator
-blog2tan
-bmp2Log2
-bnti_collapse
 bool MXR_LoadAllSoundMixers
 bp RARARB^Ap\bp ^A^ARARARASAp\bRARARASA^Ap\bp RB^A
 bp UBp
@@ -4856,7 +4999,7 @@ bp ^A^ARARARA^A^ARARA^A^A^A^A^A^A^A^ARARARARARARARARASAp\bp\bp
 bp ^A^A^A^A^A^A^A
 bp ^A^A^A^A^A^A^A^A^A
 bp ^A^A^A^A^A^A^A^A^A^A^A^A^A^A^ARARARARARARARARARARARARARARARARARARA^ARA^ARA^ARB^A^A^A
-bp ^Ap\bp ^A^A^A^A^A^A^A^A^A^A^ARARARARARARARARARARARARARARARA^ARA^A^A^A^A^A^ARARARARARARA^A^A^A^A^A^A^ARARARARARARARAUAp\bRB^Ap\bp ^A^ARARARA^A^A^A^A^A^A^A^ARARARARARARARARA^ARA^ARA^A^ARARB^A^A^A
+bp ^Ap\bp ^A^A^A^A^A^A^A^A^A^A^ARARARARARARARARARARARARARARARA^ARA^A^A^A^A^A^A^ARARARARARARARA^A^A^A^A^A^A^ARARARARARARARAUAp\bRB^Ap\bp ^A^ARARARA^A^A^A^A^A^A^A^ARARARARARARARARA^ARA^ARA^A^ARARB^A^A^A
 bp(p\bp\bp p\bp\bp
 bs\n1
 buffer too small
@@ -4866,10 +5009,10 @@ builtins._delay
 builtins._delay_override
 builtins._startSample
 builtins._voicegraph
-bunquant
 bzero
 c\bLc~\bM
 c\bqH,\t
+c\t\a0f\t
 calc_angles_facing
 calc_audibility
 calc_closest_point_on_capsule
@@ -4946,6 +5089,7 @@ compute_dense
 compute_gru
 compute_stereo_width
 connected: %s %i
+console
 const
 const_sse
 container_set_param_number
@@ -4981,6 +5125,7 @@ custom_stack
 cxa_allocate_exception
 cxa_atexit
 cxa_begin_catch
+cxa_end_catch
 cxa_guard_abort
 cxa_guard_acquire
 cxa_guard_release
@@ -4998,10 +5143,12 @@ d: %s (%08lx :: %08lx) %s [%.1fs]\n
 d?Z<c
 dFDFBB
 dOffset: %i\n
+d\a\a`e\a
 d\f\v\nfE
 d\n ~mA
 d\n\v\afE
 d\n\v\ffE
+d] "%s"  sample %d  time %.4fs  normalized %.4f\n
 data_type
 debug.bypass
 decode
@@ -5018,6 +5165,7 @@ delay
 delay count
 delay_override
 denormalise_bands
+density
 dequant
 destroy
 detail_label_1
@@ -5136,11 +5284,9 @@ ec_laplace_encode
 ec_tell_frac
 econ_replacement
 editor
-eenergy_finalise
 effff
 efffff
 effffff
-efine_energy
 empty
 empty member name
 encode
@@ -5151,7 +5297,6 @@ encoder_ctl
 end of input
 end of input).\n\t This indicates a poorly specified lexer RULE\n\t or unterminated input element such as: "STRING["]\n
 energy_finalise
-enormalise_vector
 entity_name
 enum_decl
 enum_field
@@ -5159,10 +5304,10 @@ envelope_result
 ep@@PP
 equal_power
 equal_power_amount
+equant
 ergy_FLP
 error %d : %s
-esampling_factor
-eun_analysis
+esearch
 event_name
 event_type
 exclude_group_name
@@ -5174,8 +5319,11 @@ expected <EOF>\n
 expression
 f Async I/O Bumped priority for %s (%8.2f msec)\n
 f Lc{ E
-f"Ic6H
 f$fff
+f$u>fA
+f$uAfA
+f$uBfA
+f(IcV H
 f2+CLI
 f3r>A
 f94St\nH
@@ -5215,7 +5363,7 @@ f\tr\rI
 f_select_table
 facing
 fade_type
-fdense
+fclose
 fdfA;T
 fff?23CDynamicsAudioProcessor
 fff?fff?fff
@@ -5224,11 +5372,13 @@ fffEEE
 fffff
 ffffff
 fffffff
+fflush
 field_name
 field_override
 field_properties
 filterFreq
 filterQ
+find_predictor
 fine_energy
 fixed
 flc_columns
@@ -5247,22 +5397,25 @@ float6
 float64
 float8
 float_max_speakers
-fnormalise_bands
+fmdct
 force_direction
 force_flu_basis
 forward
 fp p RAp
-fpute
 frame
 frame_FLP
 frame_size_select
 frames
-fstereo_width
+fread
+freemphasis
+fseeko
+ftello
 fu:9G\f~5Ic
 function
+fwrite
 g)>3j
 g@Ic_@L
-g\a\a@i\a
+g\b\b@i\b
 g\t\e\r@8F
 g_mastermixlayer:\n
 g_pMemAlloc
@@ -5295,19 +5448,18 @@ get_info
 get_size
 get_system_globals
 get_version_string
+get_vsnd_marker_pos
 gffffff
 gfffffffH
 glue_frames
+grain_ms
+grain_var
 graphName
 greater_than
 greater_than_or_equal
 groups
 gt[A\\A^A
 gxx_personality_v0
-hH9CpH
-hH9Cpu
-hI9D$pu\bfA
-hI9Fpu\afA
 hIcF\bHk
 hIcupH
 hLcohM
@@ -5332,12 +5484,12 @@ iCDF_ptrs
 iffff
 ifft_c
 ignore_import
+ilebufIcNS_11char_traitsIcEEEE
 immediate
 import_public_opvars
 import_stack
 impulseresponse
 in2log
-increasing
 index %i = %i guid : %i dependents \n
 indices
 init_caps
@@ -5821,17 +5973,15 @@ itemType
 itemTypeName
 j?2*j?5
 j\e?s
+jitter
 jjjjjj
 joint_iCDF
-k2a_FLP
 k=E.x=i
 k?P+k
 kBranch
 kIgnore
 kMatch
 key_groups
-khH9Cpu
-l$hMct$`M
 l=25CAutoFilterAudioProcessor
 l?O#m
 l?\eyl
@@ -5839,7 +5989,6 @@ l\b\n\ffE
 l\f\n\nfD
 l\n\n\afE
 l\n\r\afA
-l\t\tPm\t
 l\v\r\rfA
 l_dec_quant
 l`UROM=;98310
@@ -5896,6 +6045,7 @@ m_Behavior_String != kMatch
 m_EditItems
 m_EmphasisSamples
 m_LoopState
+m_Markers
 m_MixCommands
 m_PreviewInputs
 m_PreviewTweak
@@ -5942,6 +6092,7 @@ m_bIsUnderwater
 m_bIsValidForPlayback
 m_bLastTick
 m_bLastTickBeforeClientUpdate
+m_bLogDomain
 m_bLooping
 m_bMatchEventSubString
 m_bOnlyTailsOnFadeOut
@@ -5959,6 +6110,7 @@ m_bScheduleSendTickPacket
 m_bShouldPause
 m_bShouldVoiceDuck
 m_bShouldWraparound
+m_bSoftMaxMakeup
 m_bSolo
 m_bStopCurrentEvents
 m_bStopImmediate
@@ -6007,6 +6159,7 @@ m_fixups
 m_flAmplitude
 m_flAmplitudeJitter
 m_flAttack
+m_flAttackTime2Scale
 m_flAttackTimeMS
 m_flBPM
 m_flBPMFactor
@@ -6030,6 +6183,7 @@ m_flDecayTime
 m_flDefaultValue
 m_flDelay
 m_flDelayGain
+m_flDensity
 m_flDepth
 m_flDiffusion
 m_flDirectGain
@@ -6063,6 +6217,8 @@ m_flGainInDecibels
 m_flGlideTime
 m_flGrainCrossfadeAmount
 m_flGrainLength
+m_flGrainMs
+m_flGrainVar
 m_flHeight
 m_flHighCutoffFreq
 m_flHoldTimeMS
@@ -6070,6 +6226,7 @@ m_flInputDiffusion1
 m_flInputDiffusion2
 m_flInputPan
 m_flInterpolationTime
+m_flJitter
 m_flKey
 m_flLFOAmount
 m_flLFORate
@@ -6105,11 +6262,14 @@ m_flOcclusionScale
 m_flOpvar
 m_flOutputBalance
 m_flOutputGain
+m_flPan
 m_flPhase
 m_flPitch
 m_flPitchShift
+m_flPitchSpread
 m_flPlayBeatMult
 m_flPlaybackJitter
+m_flPosition
 m_flPreDelayMS
 m_flPrefilter
 m_flRMSTimeMS
@@ -6119,6 +6279,7 @@ m_flRatioAbove
 m_flRatioBelow
 m_flRealTime
 m_flRelease
+m_flReleaseTime2Scale
 m_flReleaseTimeMS
 m_flRenderFrameTime
 m_flRenderFrameTimeUnbounded
@@ -6127,12 +6288,17 @@ m_flRenderTime
 m_flResonance
 m_flRetriggerTimeMax
 m_flRetriggerTimeMin
+m_flReverse
 m_flRoomSize
 m_flSCHighPassFreq
+m_flScan
+m_flScatter
 m_flSeekTime
 m_flSend
 m_flSendFacingDSP
 m_flSendRoomDSP
+m_flShape
+m_flShapeSpread
 m_flSize
 m_flSizeMax
 m_flSizeMin
@@ -6140,6 +6306,7 @@ m_flSlopeIncoming
 m_flSlopeOutgoing
 m_flSourceReverbFar
 m_flSourceReverbNear
+m_flSpread
 m_flStartJitter
 m_flStartTime
 m_flStrength
@@ -6178,6 +6345,7 @@ m_fldbLow
 m_fldbMid
 m_fldbNoiseGateThreshold
 m_fldbOutputGain
+m_fldbRange
 m_fldbThresholdAbove
 m_fldbThresholdBelow
 m_flxfade
@@ -6216,7 +6384,7 @@ m_nChannelSet
 m_nChannels
 m_nClientOutputFrames
 m_nCommand
-m_nCompressorType
+m_nCompressorMode
 m_nControlType
 m_nCount
 m_nCurrentTick
@@ -6274,6 +6442,7 @@ m_nRenderHeight
 m_nRenderWidth
 m_nResourceName
 m_nSampleCount
+m_nSampleOffset
 m_nSendOperator
 m_nShape
 m_nSoloNameHash
@@ -6606,6 +6775,7 @@ nCenterNote
 nDenominator
 nGVKUTS[BXIWH\\KbHi:k6s4r7p8
 nH;\asKL
+nL4=nL4=nL4=nL4=IM
 nLc6Lc
 nMaxNote
 nMaxVel
@@ -6623,8 +6793,6 @@ nTries < 10000000
 nType Name: %s\n
 nUpdate SoundEvent: %s\n
 nVF;3
-n\b\a o\b
-n\b\v0n\b
 n\bp`p\bp\bp p\bp\bp
 na_filt_bank_1
 namespace
@@ -6637,25 +6805,28 @@ ndZTNGA:3
 near %s
 near '%c' :\n
 near char(%#02X) :\n
-ner_prod
+nencode
 neutral
+nf9K`t
 nfffff
 nhZNLFE9
+nheck_control_input
 nit_caps
-nlcg_rand
+nlog2tan
 nm\v{\re
-nnner_prod_sse
+nnti_collapse
 no failure reason set
 no stack mem
 no text for the token
+no_VAD_iCDF
 noise_type
 non-RTTI type
 normalise_bands
+normalise_vector
 normalize_spread
 normalize_trig
 not allowed (speaker_config isn't headphones
 not_equal
-nreemphasis
 ntrol
 null_container.vsnd
 nullfield
@@ -6670,6 +6841,7 @@ occlusion_db_loss
 offffff
 on_first_frame
 onality
+only_code_mid_iCDF
 opFields
 op_pvq_search_c
 op_pvq_search_sse2
@@ -6880,7 +7052,9 @@ output_events_matching
 output_excitation
 output_final_delay
 output_float
+output_found
 output_frame_time
+output_gain
 output_goto_count
 output_guid
 output_has_envelope
@@ -6936,6 +7110,7 @@ output_name
 output_next_awake
 output_next_gap
 output_normalized
+output_normalized_position
 output_not_selected
 output_occlusion
 output_occlusion_value
@@ -6990,6 +7165,7 @@ output_success
 output_tail_volume
 output_team
 output_threshold_result
+output_time_position
 output_time_to_event
 output_time_to_next_syncpoint
 output_time_to_start
@@ -7027,6 +7203,7 @@ output_y_max
 output_y_min
 output_z
 overwrite
+ownmix
 oz>!km
 p H9s
 p p RAp
@@ -7043,7 +7220,6 @@ p p\bp REp\bp\bp(p(RDp\bp RERDp p0p\bpXp\bp\bp(p(p\bp\bp(p(RCp p p0RDp p0p\bp\bp
 p(p p p
 p(p p\bp RAp
 p0p00@0
-p8SIRAp\bp
 p?IGq?|\fr
 p@@PP
 p@@PP@0
@@ -7055,6 +7231,9 @@ pSamples
 pSource != nullptr
 pVelocityZones
 pXRATAp\bTAXAp\bYAp\bRAp\bp
+p\a\a@s\a
+p\bVAp\bRA
+p\bZARAWB
 p\bZARAZARA
 p\b`eAp\bRARARARARARA\\0
 p\bp ^A
@@ -7064,6 +7243,7 @@ p\bp\bp RAp
 p\bp\bp ^A^A^ARARARARA^A^ARARA^ARA^A^ARARA^ARB^A^A^Ap\bp ^A^A^A^A^A^A^A^A^A^A^A^ARAp\bp
 p\bp\bp(p(p
 p\bp\bp(p\bp
+p`Lch`M
 parallel filters
 paramName
 parameter
@@ -7086,6 +7266,7 @@ pitch.cos
 pitch.sin
 pitch_downsample
 pitch_search
+pitch_spread
 play_event_type
 playback
 player
@@ -7100,7 +7281,7 @@ pp@@PP`0
 pply_sine_window_FLP
 ppp@@PP
 pppp@@PP
-pppppp
+ppppp8SIRAp\bp
 ppppppp
 pppppppp
 ppppppppPP
@@ -7130,6 +7311,7 @@ processorDisabled
 processors
 property_group
 property_help
+pt\t\tPu\t
 ptrs_Q7
 public
 public.%s
@@ -7148,15 +7330,17 @@ public_field_name
 public_opvar
 pulses
 pvq_search
+q ;r }\tI
 q\ra\fQ\vU\r{\r
 qangle
 qfefkv
 qke_XRLF@93
-quant
+quant_Q13
 quant_all_bands
 quant_coarse_energy
 quant_energy_finalise
 quant_fine_energy
+quant_pred
 queue_event_type
 qxs?L
 qxs?z7
@@ -7177,6 +7361,7 @@ random_pan
 random_volume
 random_weighted
 range
+rdense
 recording_dump.wav
 red_coefs_FLP
 reference_operator
@@ -7197,8 +7382,9 @@ resources
 resourcesystem
 retrigger_current_event
 reverb
+reverse
 rf[QG<4
-rframe_size_select
+rforward_c
 ri`XPH@92
 riggers
 right_down
@@ -7214,14 +7400,14 @@ right_side2
 roll.cos
 roll.sin
 round_to_int
-rownmix
 rpath/libsoundsystem.dylib
 rpath/libtier0.dylib
-rual_inner_prod_sse
+rpute
 run_analysis
 run_voicecontainer_async
 s %s %s
 s %s %s %s
+s %s (%s stage)\n
 s %s =%s\n
 s %s audio contains INF/NaN at index %d (%d samples
 s (%s %s x%d)\n
@@ -7230,8 +7416,11 @@ s : %p\n
 s : %s
 s : param size = %i, field size = %i\n
 s : vol: %4.2f, sndlvl: %4.2f \n
+s ;p }:L
+s ;p }U
 s = %f\n
 s = %s: %i : %i : %i : %i : %i : %i\n
+s A;Z
 s Operator Fields: %i\n
 s allocation count overflow
 s allocation count overflow( %llu + %llu > %llu )\n
@@ -7245,12 +7434,17 @@ s%s%i
 s%s%llu
 s%s%s
 s%s%u
+s' is not a loaded sound event (added anyway)\n
+s' is not a sound event instance (#<guid>)\n
+s' is not a sound event name\n
+s': nothing to match\n
 s(%08x):Pausing: %s (%08x) : elapsed time: %.2fs\n
 s(%08x):Stopping: %s (%08x) : elapsed time: %.2fs\n
 s) %d
 s, UNKNOWN %i
 s0~\rH
 s0~\tH
+s: %d marker(s), %u sample frames at %d Hz, duration %.4fs\n
 s: %f\n
 s: %s
 s: %s %s
@@ -7267,6 +7461,7 @@ s: invalid nBeforeIndex %lld\n
 s: invalid nSize %lld\n
 s: max element overflow, cur count %u + %u\n
 s: member count overflow (%u)\n
+s: no markers, not a CVoiceContainerWithMarkers\n
 s: no space for allocation of %u\n
 s: params.pSfx is NULL.\n
 s::Execute: Can't find operator stack %s in %s\n
@@ -7284,13 +7479,14 @@ s\nOperator Count: %i\nField Count: %i\n
 s] %s : src %d : vol %.2f : time %.3f\n
 samples
 samples_per_frame
+sampling_factor
 saw_down
 saw_up
 scale_ctrl_FLP
 scale_iCDF
+scatter
 scheduled
 scripts/soundmixers.txt
-search
 seeding
 seek_immediate
 sendOperator
@@ -7299,9 +7495,7 @@ sequence_track_name
 sequencer_LFO unable to find sequence track %s\n
 sequencer_mod_LFO
 sequencer_mod_curve_2d_4knot
-sertion_sort
-shH9Cpu
-shH9Cpu[f
+shape_spread
 shared with the container
 shrink
 sideChain
@@ -7602,6 +7796,9 @@ snd_sos_calc_angle_debug
 snd_sos_capture_soundevent_overwrites
 snd_sos_compare_operator_stacks
 snd_sos_enable_nan_check
+snd_sos_filter_clear
+snd_sos_filter_has_rules
+snd_sos_filter_list
 snd_sos_flush_operators
 snd_sos_get_operator_field_info
 snd_sos_hide_simple_parameter_overwrite_warnings
@@ -7611,6 +7808,7 @@ snd_sos_list_global_opvars
 snd_sos_list_operator_updates
 snd_sos_list_stack_fields
 snd_sos_max_event_base_depth
+snd_sos_mute
 snd_sos_opvar_debug
 snd_sos_pause_soundevent
 snd_sos_pause_system
@@ -7658,6 +7856,7 @@ snd_sos_show_soundevent_param_overwrite
 snd_sos_show_soundevent_start
 snd_sos_show_track_list
 snd_sos_show_voice_elapsed_time
+snd_sos_solo
 snd_sos_soundevent_constellation_debug
 snd_sos_soundevent_constellation_replenish_max_fraction
 snd_sos_soundevent_deferred_interval_time
@@ -7674,7 +7873,9 @@ snd_sos_stop_soundevent_index
 snd_sos_stop_track
 snd_sos_test_soundmessage
 snd_sos_tools_detailed_debugging
+snd_sos_unmute
 snd_sos_unpause_soundevent
+snd_sos_unsolo
 snd_sos_update_server_message %s
 snd_soundevent_clear_deferred
 snd_soundmixer
@@ -7691,6 +7892,10 @@ snd_spatialize_lerp
 snd_steamaudio_display_dimension_data_inside
 snd_steamaudio_display_dimension_data_outside
 snd_steamaudio_display_dimension_data_size
+snd_steamaudio_display_occlusion_filter
+snd_steamaudio_display_occlusion_mode
+snd_steamaudio_display_occlusion_source_probes_only
+snd_steamaudio_display_occlusion_value
 snd_steamaudio_display_probes
 snd_steamaudio_enable_reverb
 snd_steamaudio_perspective_correction_front_only
@@ -7799,6 +8004,7 @@ spiral_bounce
 spiral_even
 spiral_even_bounce
 spline
+spread
 spreading_decision
 square
 stabilize
@@ -7819,6 +8025,7 @@ steamaudio_compute_reverb
 steamaudio_remap_ir
 stereo
 stereo_itheta
+stereo_width
 stopVoice
 stop_oldest
 stop_previous
@@ -7831,6 +8038,7 @@ stopping_stops_current_events
 stopsound
 strchr
 strcmp
+streamIcNS_11char_traitsIcEEEE
 strerror
 string
 string0
@@ -7854,6 +8062,7 @@ stubs
 sub_pattern_name
 submix_name
 success
+svsnd:%s%s
 sx~\rH
 sync_start_type
 sync_track_name
@@ -7874,7 +8083,6 @@ t#ffff
 t#ffffff
 t$Hc\vI9
 t$`A9t
-t$`Mcl$`I
 t$fff
 t$fffff
 t$ffffff
@@ -7922,7 +8130,6 @@ tD;w\fvoI
 tDfff
 tFfffff
 tGffffff
-tHLc%Y
 tLc\nLc
 tMH9s\bu
 tPAǄ$L\t
@@ -7950,27 +8157,27 @@ t\tL93u
 t\v9r u
 t\vA9FHtQ
 t\vIcF8Li
+t\v[A^A
 t_Mc>L
 table: %u members
+tbitexact
 tell_frac
-tencode
 tereo_itheta
-terpolate
 test_modifier
 test_primary
 test_voice_container_nesting
 test_voice_containers
 test_water
 tf_select_table
-tfir_c
 tgfff
-theck_control_input
+thirdparty/tinybvh/inc_tiny_bvh.h
 thread_data
 thread_vars
 threshold
 threshold_type
 time slice ms
 tlv_bootstrap
+tmp2Log2
 tonality_analysis_init
 tonality_analysis_reset
 tonality_get_info
@@ -7986,13 +8193,17 @@ track_stop
 trigger
 trigger%02d
 tsD9x\b
+tunquant
 tw\\IcD
 t{E9}hH
+tۋ\rU\t
 u AVAR
 u IǄ$h
 u!Hǃh
+u"Iǅh
 u%fǃd
 u&z$L9
+u'HǇh
 u(AVATL
 u(IcE H
 u1ffffff
@@ -8004,17 +8215,17 @@ uVIcD$lH
 u\afD9P\fu
 u\n9S u
 u\nA9Fl
-u\rz\vA
 u_z]ffff
-uct_FLP
-uhI9Epu\afA
+ual_inner_prod_sse
 uint16
 uint32
 uint64
 ulses
+un_analysis
 unable to register all schema data: %s\n
 undefined
 unexpected input...\n  expected one of
+uniform
 unknown
 unknown KV3 basic type '%s' (%d
 unknown error
@@ -8066,6 +8277,7 @@ util_timer
 util_timer_ramp
 util_usable_float_range
 utocorrelation_FLP
+u}Hǃh
 uËẺE
 uƋEĉE
 v9?Gw8?Q
@@ -8080,10 +8292,12 @@ vI\n?\tg\t2\t
 vIcN\bH
 vXA9v },L
 v\r[A
+v\t\ap\v\t
 v`A9v
 v`Ic~d
 values
 variable_cutoff
+vconsole
 vdspE1
 vector
 vector2
@@ -8094,17 +8308,17 @@ vectorws
 velocity_zones
 very_fast
 vfffff
-vforward_c
+vfir_c
 virtual CSfxTable *CVSoundTypeManager::CreateProceduralSfx(const char *, std::unique_ptr<CVoiceContainerBase
 virtual CSfxTable *CVSoundTypeManager::GetSfx(const char *, bool, VMIX_MEMTYPE
 virtual void CAudioDecoderWave::OnCachedDataAvailable
 virtual void CHRTFAudioProcessor::Process(CAudioMixBuffer *, CAudioMixBuffer *, int, const AudioState_t
 virtual void CSosOperatorFalloffTail::Execute(void *, CSosOperatorStack *, int) const
+vlcg_rand
 vm\vm\vH\vP
 vm\vm\vm\vH\vm\vm\v
 vm\vm\vm\vm\v
 vm\vm\vm\vm\vH\v
-vmdct
 vmhfjov
 vmix_apply_effect
 vmix_debug_list
@@ -8132,6 +8346,7 @@ vmix_voicegraph_name_input
 vmix_voicegraph_output_float
 vmix_vsnd_info
 vng]VPKFA;5
+vnner_prod_sse
 voiceA
 voice_containers_get_instance_args
 voice_containers_get_instance_params
@@ -8161,6 +8376,7 @@ void CVMixMasterVoiceList::InitMainGraph(const char
 void CVMixPreviewManager::VMixTableInit
 void ReportNonFiniteAudio(const char
 void S_Init( start
+void TinyBVHFatalError(const char
 vol: %3.2f
 volume
 volume%02d
@@ -8169,6 +8385,8 @@ vrman
 vsnd_c
 vsnd_duration
 vsnd_files
+vsnd_list_markers
+vsnd_list_markers: failed to load %s\n
 vsnd_pause_with_game
 vsndevtsI
 vsndgen_DecayingSineWave_%d
@@ -8190,7 +8408,7 @@ wXA9w
 w\bA9^\bu
 w\bKcD
 w\b]ËO\bD
-w\fAǄ$8
+w\bfff
 w\nǃ \t
 w\nǃ8\t
 w\nǃH\t
@@ -8202,6 +8420,7 @@ w\vAǆh
 w\vAǆp
 w\vAǇ0
 w\vAǇ\b
+w\vAǇp
 wait_for_track
 wait_gap
 warped_autocorrelation_FLP
@@ -8211,14 +8430,13 @@ wcv?uj
 weights_field_name
 weights_laroia
 wexpander
-whI9Gpu
-whI9Gpu\afA
 with_ec
 wph_YSNHB<6
 wrapper
 wrapper_FLP
 wsqnmcb_OD420
 wwgEbDgxvvfGb
+x }AH
 x$D97
 x'9wX~"H
 x(Hc@ H
@@ -8240,10 +8458,10 @@ x[A^A
 x\b[A
 xcorr_kernel_sse
 xe\\Y]fv
-xhH9ppH
 xnbUH<1
 xp_rotation
 xrga[UNHB<6
+y }89
 y?$Cz
 y?M\fo
 y?Zzy
@@ -8254,4 +8472,5 @@ yffffff
 yslf`ZTMGA;5
 ysteresis_decision
 z?Mbz?H5z
+z\bE9}<u%A
 zċN0;J0u

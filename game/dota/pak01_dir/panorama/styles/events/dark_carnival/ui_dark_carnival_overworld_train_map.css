@@ -12,10 +12,9 @@
 @define PathVerticalOffset: 42px;
 @define RoomContentsPadding: 0px;
 @define Act2IntroCameraHoldDuration: 1.0;
+@define Act2IntroRoomZoomDuration: 6.0;
 @define Act2IntroCameraBlendDuration: 4.0;
-@define Act2IntroFarViewHoldDuration: 0.3;
-@define Act2IntroRoomZoomDuration: 2.0;
-@define Act2IntroDialogueDelay: 2;
+@define Act2IntroDialogueDelay: 6;
 @define EditModeRoomNodeAlignmentEdgeMargins: 90;
 @define EditModeRoomNodeAlignmentMaxInnerDistance: 110;
 @define EditModeRoomNodeAlignmentVertical: -18;
@@ -294,6 +293,25 @@
 	
 }
 
+@keyframes 'PulseNodeFinished'
+{
+	0%
+	{
+		transform: translateX( -120px ) translateY( -120px );
+	}
+	
+	40%
+	{
+		transform: translateX( -120px ) translateY( -124px );
+	}
+	
+	100%
+	{
+		transform: translateX( -120px ) translateY( -120px );
+	}
+	
+}
+
 .Node
 {
 	width: 240px;
@@ -301,8 +319,15 @@
 	overflow: noclip;
 	transition-timing-function: ease-in-out;
 	transition-property: transform;
-	transition-duration: 0.3s;
+	transition-duration: 0.2s;
 	transform: translateX( -120px ) translateY( -120px );
+}
+
+.Node.PathJustCompleted
+{
+	animation-name: PulseNodeFinished;
+	animation-duration: 0.3s;
+	animation-iteration-count: 1;
 }
 
 .Node #GodRaysParticleContainer,.Node #NodeUnlockButtonContainer
@@ -451,7 +476,7 @@
 	opacity-brush: gradient( linear, 0% 20%, 0% 100%, from( goldLight ), to( goldDark ) );
 }
 
-.Node.Completing .TokensUnlockContainer
+.Node.Completing .TokensUnlockContainer,.Node.Completing #NodeUnlockButtonContainer
 {
 	visibility: collapse;
 }
@@ -856,6 +881,24 @@
 	vertical-align: center;
 	y: -14px;
 	background-image: url("s2r://panorama/images/events/dark_carnival/overworld/gift_icon_large_png.vtex");
+	background-size: 90%;
+	background-repeat: no-repeat;
+	background-position: center bottom;
+}
+
+.Node.pve #NodeReward,.Node.pve_cogliacci #NodeReward
+{
+	visibility: collapse;
+}
+
+.Node.pve #NodeContents,.Node.pve_cogliacci #NodeContents
+{
+	width: 100px;
+	height: 100px;
+	horizontal-align: center;
+	vertical-align: center;
+	y: -14px;
+	background-image: url("s2r://panorama/images/events/dark_carnival/overworld/encounter_pve_png.vtex");
 	background-size: 90%;
 	background-repeat: no-repeat;
 	background-position: center bottom;
@@ -1606,6 +1649,11 @@
 	transition-duration: 0.6s;
 }
 
+.Act2IntroRoomZoom #MapPaths,.Act2IntroRoomZoom .Room .RoomNodes,.Act2IntroRoomZoom .Room .PathEffects
+{
+	opacity: 0;
+}
+
 .TrainCar
 {
 	opacity: 0.001;
@@ -1860,13 +1908,13 @@
 	horizontal-align: center;
 }
 
-.RoomConnection.ShowsPathTokens #TokensContainer,.RoomConnection.ShowsPathTokens #TokensContainerLabel
+.RoomConnection.ShowsPathTokens #TokensContainer,.RoomConnection.ShowsPathTokens #TokensContainerLabel,.RoomConnection.EpilogueConnector #TokensContainer,.RoomConnection.EpilogueConnector #TokensContainerLabel
 {
 	visibility: visible;
 	vertical-align: bottom;
 }
 
-.RoomConnection.ShowsPathTokens #TokensContainerLabel,.RoomConnection.ShowsPathTokens #TokensContainerLabelLabel
+.RoomConnection.ShowsPathTokens #TokensContainerLabel,.RoomConnection.ShowsPathTokens #TokensContainerLabelLabel,.RoomConnection.EpilogueConnector #TokensContainerLabel,.RoomConnection.EpilogueConnector #TokensContainerLabelLabel
 {
 	horizontal-align: center;
 	text-align: center;
@@ -1876,18 +1924,18 @@
 	text-transform: uppercase;
 }
 
-.RoomConnection.ShowsPathTokens #TokensContainer
+.RoomConnection.ShowsPathTokens #TokensContainer,.RoomConnection.EpilogueConnector #TokensContainer
 {
 	ui-scale: 70%;
 	margin-bottom: 66px;
 }
 
-.RoomConnection.ShowsPathTokens #TokensContainerLabel
+.RoomConnection.ShowsPathTokens #TokensContainerLabel,.RoomConnection.EpilogueConnector #TokensContainerLabel
 {
 	margin-bottom: 52px;
 }
 
-.RoomConnection.ShowsPathTokens .RoomCoupler
+.RoomConnection.ShowsPathTokens .RoomCoupler,.RoomConnection.EpilogueConnector .RoomCoupler
 {
 	width: 100%;
 	height: 100%;
@@ -1897,10 +1945,15 @@
 	wash-color: goldLight;
 }
 
-.RoomConnection.ShowsPathTokens #RoomConnectionHitbox
+.RoomConnection.ShowsPathTokens #RoomConnectionHitbox,.RoomConnection.EpilogueConnector #RoomConnectionHitbox
 {
 	width: 170px;
 	height: 130px;
+}
+
+.RoomConnection.EpilogueConnector.Up .RoomCoupler
+{
+	background-image: url("s2r://panorama/images/events/dark_carnival/overworld/coupler_tickets_required_madness_png.vtex");
 }
 
 .RoomConnection.Act2LeftBranch .RoomCoupler
@@ -1915,6 +1968,39 @@
 	background-image: url("s2r://panorama/images/events/dark_carnival/overworld/coupler_act2_branch_right_png.vtex");
 	wash-color: none;
 	img-shadow: 2px 0px 12px black;
+}
+
+.JustFinishedArena .RoomConnection.Act2LeftBranch,.JustFinishedArena .RoomConnection.Act2RightBranch
+{
+	animation-name: FlashConnections;
+	animation-duration: 1s;
+	animation-iteration-count: 3;
+}
+
+.JustFinishedArena .RoomConnection.ShowsPathTokens #TokensContainer
+{
+	animation-name: FlashConnections;
+	animation-duration: 1s;
+	animation-iteration-count: 3;
+}
+
+@keyframes 'FlashConnections'
+{
+	0%
+	{
+		brightness: 1;
+	}
+	
+	30%
+	{
+		brightness: 4;
+	}
+	
+	100%
+	{
+		brightness: 1;
+	}
+	
 }
 
 @keyframes 'fadeIn'
@@ -2486,6 +2572,12 @@
 	text-shadow: 0px 2px 4px 1 rgba(0, 0, 0, 0.6);
 }
 
+.LockedContainer DOTATypewriterText.LockedText
+{
+	width: fit-children;
+	height: fit-children;
+}
+
 @keyframes 'YouAreHereGlow'
 {
 	100%
@@ -2504,7 +2596,12 @@
 
 #YouAreHereBg.PointingLeft,#YouAreHere.PointingLeft
 {
-	transform: scaleX( -1 ) translateX( 40px ) translateY( 20px );
+	transform: translateX( 40px ) translateY( 20px );
+}
+
+#YouAreHereBg.PointingLeft Image,#YouAreHere.PointingLeft Image
+{
+	transform: scaleX( -1 ) ;
 }
 
 #YouAreHereBg Image,#YouAreHere Image
@@ -2531,7 +2628,7 @@
 
 .ZoomedOut #YouAreHere.PointingLeft
 {
-	transform: scale3d( -1.7, 1.7, 1 ) translateX( 40px ) translateY( 20px );
+	transform: scale3d( 1.7, 1.7, 1 ) translateX( 40px ) translateY( 20px );
 }
 
 .TrainNav

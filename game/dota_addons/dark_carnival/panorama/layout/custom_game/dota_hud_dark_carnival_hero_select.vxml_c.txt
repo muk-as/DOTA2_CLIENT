@@ -1,0 +1,214 @@
+<!-- xml reconstructed by Source 2 Viewer 0.0.0.0 - https://valveresourceformat.github.io -->
+<root>
+	<styles>
+		<include src="s2r://panorama/styles/dotastyles.vcss" />
+		<include src="s2r://panorama/styles/hudstyles.vcss" />
+		<include src="s2r://panorama/styles/events/dark_carnival/dark_carnival_shared.vcss" />
+		<include src="s2r://panorama/styles/custom_game/dota_hud_dark_carnival_hero_select.vcss" />
+	</styles>
+	<scripts>
+		<include src="s2r://panorama/scripts/util.vts" />
+		<include src="s2r://panorama/scripts/sequence_actions.vts" />
+		<include src="s2r://panorama/scripts/custom_game/dota_hud_dark_carnival_hero_select.vts" />
+	</scripts>
+	<snippets>
+		<snippet name="DarkCarnivalHeroCard">
+			<Panel class="HeroCard" onactivate="DOTADarkCarnivalHeroCardActivated()" onmouseover="DOTADarkCarnivalHeroCardMouseOver()" onmouseout="DOTADarkCarnivalHeroCardMouseOut()" hittestchildren="false">
+				<DOTAHeroImage id="HeroImage" class="HeroCardImage" heroimagestyle="portrait" scaling="stretch-to-cover-preserve-aspect" />
+				<Image class="HeroCardLockIcon" src="s2r://panorama/images/control_icons/24px/lock.vsvg" />
+			</Panel>
+		</snippet>
+		<snippet name="DarkCarnivalHeroSelectPlayer">
+			<Panel class="HeroSelectPlayer">
+				<DOTAHeroImage id="PlayerHeroImage" class="PlayerHeroImage" heroimagestyle="landscape" scaling="stretch-to-cover-preserve-aspect" />
+				<Panel class="PlayerText">
+					<Label class="PlayerName" text="{s:player_name}" />
+					<Label class="PlayerHeroName" text="{s:hero_name}" />
+				</Panel>
+			</Panel>
+		</snippet>
+	</snippets>
+	<DOTADarkCarnivalHeroSelect>
+		<DOTAScenePanel id="BackgroundMap" class="" map="maps/scenes/hero_picking_screen" squarePixels="true" particleonly="false" renderdeferred="true" deferredalpha="false" camera="camera" light="dashboard_light" antialias="true" pin-fov="vertical" rotateonmousemove="true" yawmin="0" yawmax="0" pitchmin="0" pitchmax="0" />
+		<Panel class="MapShadow Left" hittest="false" />
+		<Panel class="MapShadow Right" hittest="false" />
+		<Panel class="HeroSelectContents" hittest="false">
+			<Panel class="HeroSelectHeader" hittest="false">
+				<Panel class="SubtitleContainer">
+					<Label class="TitleSmall EventSubtitle" text="#DOTA_DarkCarnival_Act2GameModeTitle" />
+				</Panel>
+				<Label class="HeroSelectTimer" text="{s:time_remaining}" />
+			</Panel>
+		</Panel>
+		<Image class="Curtain Left" src="s2r://panorama/images/events/dark_carnival/overworld/curtain_png.vtex" scaling="stretch-to-fit-preserve-aspect" hittest="false" />
+		<Image class="Curtain Right" src="s2r://panorama/images/events/dark_carnival/overworld/curtain_png.vtex" scaling="stretch-to-fit-preserve-aspect" hittest="false" />
+		<Panel class="LogoContainer">
+			<Image class="DarkCarnivalLogo" src="s2r://panorama/images/events/dark_carnival/logos/dark_carnival_emblem_act2_png.vtex" scaling="stretch-to-fit-preserve-aspect" />
+		</Panel>
+		<Panel id="StagePlayers" class="StagePlayers" hittest="false">
+			<Panel id="StagePlayer0" class="StagePlayer Slot0">
+				<Label class="StagePlayerName" text="{g:dota_filtered_string:player_name}" />
+				<Image class="CheckIcon" src="s2r://panorama/images/control_icons/24px/check_fancy.vsvg" />
+			</Panel>
+			<Panel id="StagePlayer1" class="StagePlayer Slot1">
+				<Label class="StagePlayerName" text="{g:dota_filtered_string:player_name}" />
+				<Image class="CheckIcon" src="s2r://panorama/images/control_icons/24px/check_fancy.vsvg" />
+			</Panel>
+			<Panel id="StagePlayer2" class="StagePlayer Slot2">
+				<Label class="StagePlayerName" text="{g:dota_filtered_string:player_name}" />
+				<Image class="CheckIcon" src="s2r://panorama/images/control_icons/24px/check_fancy.vsvg" />
+			</Panel>
+			<Panel id="StagePlayer3" class="StagePlayer Slot3">
+				<Label class="StagePlayerName" text="{g:dota_filtered_string:player_name}" />
+				<Image class="CheckIcon" src="s2r://panorama/images/control_icons/24px/check_fancy.vsvg" />
+			</Panel>
+		</Panel>
+		<Panel id="TeamPlayers" class="DarkCarnivalTeamPlayers" hittest="false">
+			<DOTAHudHeroPickingPlayer id="TeamPlayer0" class="Slot0" />
+			<DOTAHudHeroPickingPlayer id="TeamPlayer1" class="Slot1" />
+			<DOTAHudHeroPickingPlayer id="TeamPlayer2" class="Slot2" />
+			<DOTAHudHeroPickingPlayer id="TeamPlayer3" class="Slot3" />
+		</Panel>
+		<Panel class="BottomSection">
+			<Panel class="BottomSectionBackgroundContainer">
+				<Panel class="BottomSectionBackground">
+					<Panel class="BottomSectionBackgroundTexture" />
+				</Panel>
+				<Panel class="RopeTile" />
+				<Panel class="BannerGromment" />
+			</Panel>
+			<Panel class="HeroPickerContainer">
+				<Label class="HeroPickerTitle titleFont" text="#DarkCarnival_HeroSelect_Title" />
+				<Panel id="HeroPicker" class="HeroPicker">
+					<Panel class="AttributeColumn StrengthColumn">
+						<Panel class="AttributeHeader">
+							<Image class="AttributeIcon" src="s2r://panorama/images/primary_attribute_icons/primary_attribute_icon_strength_psd.vtex" />
+							<Label class="AttributeName" text="#DOTA_HeroSelectorCategory_PrimaryAttribute_Strength" />
+						</Panel>
+						<Panel id="StrengthHeroes" class="AttributeHeroes" />
+					</Panel>
+					<Panel class="AttributeColumn AgilityColumn">
+						<Panel class="AttributeHeader">
+							<Image class="AttributeIcon" src="s2r://panorama/images/primary_attribute_icons/primary_attribute_icon_agility_psd.vtex" />
+							<Label class="AttributeName" text="#DOTA_HeroSelectorCategory_PrimaryAttribute_Agility" />
+						</Panel>
+						<Panel id="AgilityHeroes" class="AttributeHeroes" />
+					</Panel>
+					<Panel class="AttributeColumn IntelligenceColumn">
+						<Panel class="AttributeHeader">
+							<Image class="AttributeIcon" src="s2r://panorama/images/primary_attribute_icons/primary_attribute_icon_intelligence_psd.vtex" />
+							<Label class="AttributeName" text="#DOTA_HeroSelectorCategory_PrimaryAttribute_Intelligence" />
+						</Panel>
+						<Panel id="IntelligenceHeroes" class="AttributeHeroes" />
+					</Panel>
+					<Panel class="AttributeColumn UniversalColumn">
+						<Panel class="AttributeHeader">
+							<Image class="AttributeIcon" src="s2r://panorama/images/primary_attribute_icons/primary_attribute_icon_all_psd.vtex" />
+							<Label class="AttributeName" text="#DOTA_HeroSelectorCategory_PrimaryAttribute_All" />
+						</Panel>
+						<Panel id="UniversalHeroes" class="AttributeHeroes" />
+					</Panel>
+					<Button id="RandomButton" class="RandomButton ButtonPrimary" onactivate="DOTADarkCarnivalPickRandomHero()">
+						<Panel class="RandomButtonContents">
+							<Image class="RandomIcon" src="s2r://panorama/images/control_icons/24px/randomize.vsvg" texturewidth="48px" textureheight="48px" />
+							<Label text="#random" />
+						</Panel>
+					</Button>
+				</Panel>
+				<DOTADarkCarnivalButton id="PickButton" class="PickButton Wide" text="#DarkCarnival_HeroSelect_LockInHero" onactivate="DOTADarkCarnivalLockInHero()" />
+			</Panel>
+			<Panel class="PostPickContainer">
+				<Label class="PostPickTitle titleFont" text="#DarkCarnival_HeroSelect_PostPickTitle" />
+				<Panel class="BlessingsContainer">
+					<Label class="BlessingsIntroduction" text="#DOTA_DarkCarnivalBlessings_HeroSelectActionsHelp" />
+					<Panel class="BlessingsActionsContainer">
+						<Button id="BlessingsButton" class="HeroSelectButton BlessingsButton" onactivate="DOTADarkCarnivalToggleBlessings()">
+							<Panel class="WoodTexture" />
+							<Panel class="ButtonBorder" />
+							<Label class="LabelMedium" text="#DarkCarnival_HeroSelect_BlessingsButton" />
+						</Button>
+						<Button id="LoadoutButton" class="HeroSelectButton LoadoutButton" onactivate="DOTADarkCarnivalToggleLoadout()">
+							<Panel class="WoodTexture" />
+							<Panel class="ButtonBorder" />
+							<Label class="LabelMedium" text="#DOTA_Hero_Selection_LoadoutTab" />
+						</Button>
+					</Panel>
+				</Panel>
+				<DOTADarkCarnivalButton id="ReadyButton" html="true" class="ReadyButton Wide" text="#DarkCarnival_HeroSelect_ReadyUp" onactivate="DOTADarkCarnivalReadyUp()" />
+			</Panel>
+		</Panel>
+		<Panel id="HeroInspectColumn">
+			<DOTAHeroInspect id="HeroInspect" />
+			<DOTAChat id="Chat" class="PreGameChat HideHelpPanel HideChatHelpButton SmallerEmoticonsContainer" chatstyle="hudpregame" />
+		</Panel>
+		<Panel class="LockInContainer" />
+		<Button id="DashboardButton" onactivate="DOTAHUDShowDashboard();" />
+		<Button id="SettingsRebornButton" onactivate="DOTAShowSettingsRebornPopup();" />
+		<Panel id="BlessingsOverlay" class="BlessingsOverlay" acceptsfocus="true" oncancel="DOTADarkCarnivalCloseBlessings()">
+			<Panel class="BlessingsOverlayBody">
+				<Panel class="BlessingsOverlayBodyContents">
+					<Panel class="BlessingsBackgroundContainer">
+						<Panel class="BackgroundTexture" />
+					</Panel>
+					<DOTADarkCarnivalBlessings id="Blessings" eventid="EVENT_ID_DARK_CARNIVAL" />
+				</Panel>
+				<Panel class="PopupBorder" hittest="false" />
+				<Panel class="ClosePopupButton" onactivate="DOTADarkCarnivalToggleBlessings()">
+					<Panel class="BorderInner" />
+					<Image class="CloseIcon" src="s2r://panorama/images/control_icons/24px/x_close.vsvg" scaling="stretch-to-fit-preserve-aspect" />
+				</Panel>
+			</Panel>
+		</Panel>
+		<Panel id="LoadoutOverlay" class="LoadoutOverlay" acceptsfocus="true" oncancel="DOTADarkCarnivalCloseLoadout()">
+			<Panel class="LoadoutOverlayBody">
+				<Panel class="LoadoutOverlayBodyContents">
+					<Panel class="LoadoutBackgroundContainer">
+						<Panel class="BackgroundTexture" />
+					</Panel>
+					<DOTALargeModelLoadout id="LoadoutModel" class="LoadoutModel" />
+					<DOTACosmeticPicker id="LoadoutCosmeticPicker" class="LoadoutCosmeticPicker" />
+				</Panel>
+				<Panel class="PopupBorder" hittest="false" />
+				<Panel class="ClosePopupButton" onactivate="DOTADarkCarnivalToggleLoadout()">
+					<Panel class="BorderInner" />
+					<Image class="CloseIcon" src="s2r://panorama/images/control_icons/24px/x_close.vsvg" scaling="stretch-to-fit-preserve-aspect" />
+				</Panel>
+			</Panel>
+		</Panel>
+		<Panel id="UnlockPopup" class="UnlockPopup">
+			<Panel class="UnlockPopupBody">
+				<Panel class="UnlockBackgroundContainer">
+					<Panel class="BackgroundTexture" />
+				</Panel>
+				<Panel class="UnlockBodyContents">
+					<Label class="UnlockPopupTitle" text="#DarkCarnival_HeroSelect_UnlockTitle" />
+					<DOTAHeroImage id="UnlockHeroImage" class="UnlockHeroImage" heroimagestyle="portrait" scaling="stretch-to-cover-preserve-aspect" />
+					<Panel class="UnlockPopupButtons">
+						<Button id="UnlockConfirmButton" class="UnlockConfirmButton" onactivate="DOTADarkCarnivalConfirmHeroUnlock()">
+							<Panel class="UnlockConfirmButtonContents">
+								<Label class="UnlockConfirmButtonLabel LabelLarge" text="#DarkCarnival_HeroSelect_UnlockConfirm" />
+								<Panel class="BlessingCurrencyIcon" />
+								<Label class="UnlockPopupCost" text="#DarkCarnival_HeroSelect_UnlockCost" />
+							</Panel>
+						</Button>
+					</Panel>
+					<Label class="UnlockPopupBalance" html="true" text="#DarkCarnival_HeroSelect_UnlockBalance" />
+					<Label class="UnlockPopupNotEnough" text="#DOTA_DarkCarnivalBlessingLevelError_NotEnoughCurrency" />
+					<Button class="UnlockCancelButton">
+						<Label text="#DOTA_Cancel" class="LabelMedium" onactivate="DOTADarkCarnivalCancelHeroUnlock()" />
+					</Button>
+				</Panel>
+				<Panel class="PopupBorder" hittest="false" />
+				<Panel class="ClosePopupButton" onactivate="DOTADarkCarnivalCancelHeroUnlock()">
+					<Panel class="BorderInner" />
+					<Image class="CloseIcon" src="s2r://panorama/images/control_icons/24px/x_close.vsvg" scaling="stretch-to-fit-preserve-aspect" />
+				</Panel>
+			</Panel>
+		</Panel>
+		<Panel id="LoadingCover" hittest="false">
+			<Panel class="LoadingScreenBackground" />
+			<Image class="DarkCarnivalLogoLoadingScreen en" src="s2r://panorama/images/events/dark_carnival/logos/dark_carnival_emblem_act2_tall_png.vtex" scaling="stretch-to-fit-preserve-aspect" />
+		</Panel>
+		<Panel id="PickOutroFade" hittest="false" />
+	</DOTADarkCarnivalHeroSelect>
+</root>

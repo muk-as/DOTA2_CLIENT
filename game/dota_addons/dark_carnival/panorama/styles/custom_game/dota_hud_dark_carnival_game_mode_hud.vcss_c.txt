@@ -1,0 +1,4410 @@
+/* Prettified by Source 2 Viewer 0.0.0.0 - https://valveresourceformat.github.io */
+
+DOTADarkCarnivalGameHud
+{
+	width: 100%;
+	height: 100%;
+}
+
+@define goldGradient: gradient( linear, 0% 50%, 0% 65%, from( #FFD34E ), to( #CE9B42 ) );
+@define obolsGradient: gradient( linear, 0% 50%, 0% 65%, from( #bc85ff ), to( #8d5ce7 ) );
+@define goldDark: #977656;
+@define goldLight: #FFDFB7;
+.GoldText
+{
+	color: goldGradient;
+}
+
+.InnerPanelBackground
+{
+	ignore-parent-flow: true;
+	width: 100%;
+	height: 100%;
+	border-image-source: url("s2r://panorama/images/events/dark_carnival/pve/hud/inner_panel_border_darker_png.vtex");
+	border-width: 10px;
+	border-image-slice: 20px;
+}
+
+.InnerPanelBackground .InnerPanelBackgroundInner
+{
+	width: 100%;
+	height: 100%;
+	background-color: rgba(0, 0, 0, 0.7);
+}
+
+.TopBar
+{
+	horizontal-align: center;
+}
+
+.TopBar #EscapeFX
+{
+	horizontal-align: center;
+	width: 600px;
+	height: 250px;
+	visibility: collapse;
+}
+
+.DebugRoshan .TopBar #EscapeFX,.Roshan .TopBar #EscapeFX
+{
+	visibility: visible;
+}
+
+.FinalRound .TopBar #EscapeFX
+{
+	visibility: collapse;
+}
+
+.TopBar .TopBarBackground
+{
+	width: 720px;
+}
+
+.TopBar #TopBarRoundNumber
+{
+	horizontal-align: center;
+	color: gradient( linear, 0% 00%, 0% 100%, from( #FFDFB7 ), to( #977656 ) );
+	text-shadow: 0px 2px 12px 4 black;
+	font-weight: semi-bold;
+	font-size: 20px;
+	letter-spacing: 1.5px;
+	brightness: 1.5;
+	border-radius: 1px;
+	transform: translateY( 22px );
+	transition-property: transform, brightness;
+	transition-duration: 0.2s;
+}
+
+.Round .TopBar #TopBarRoundNumber,.RoundComplete .TopBar #TopBarRoundNumber,.Airlock.PhaseTimerVisible .TopBar #TopBarRoundNumber,.RoundSetup.PhaseTimerVisible .TopBar #TopBarRoundNumber
+{
+	transform: translateY( 0px ) scale3d( 0.7, 0.7, 1 );
+	brightness: 1;
+}
+
+.FinalRound .TopBar #TopBarRoundNumber
+{
+	transform: translateY( 22px );
+	brightness: 1;
+}
+
+.TopBar #UpNextLabel
+{
+	horizontal-align: center;
+	color: gradient( linear, 0% 00%, 0% 100%, from( #FFDFB7 ), to( #977656 ) );
+	text-shadow: 0px 1px 6px 2 black;
+	font-size: 12px;
+	transform: translateY( 70px );
+	visibility: collapse;
+}
+
+.Airlock .TopBar #UpNextLabel
+{
+	visibility: visible;
+}
+
+.TopBar .TopBarTimerContainer
+{
+	horizontal-align: center;
+	margin-top: 17px;
+	opacity: 0;
+	transition-property: opacity;
+	transition-duration: 0.2s;
+}
+
+.Round .TopBar .TopBarTimerContainer,.RoundComplete .TopBar .TopBarTimerContainer,.Airlock .TopBar .TopBarTimerContainer,.RoundSetup.PhaseTimerVisible .TopBar .TopBarTimerContainer
+{
+	opacity: 1;
+}
+
+.FinalRound .TopBar .TopBarTimerContainer
+{
+	visibility: collapse;
+}
+
+.TopBar .TopBarTimerContainer .TopBarTimer
+{
+	horizontal-align: center;
+	font-family: titleFont;
+	text-align: center;
+	color: white;
+	font-size: 28px;
+	text-shadow: 0px 0px 0px 2 #3a1c11;
+}
+
+.TopBar .TopBarTimerContainer .TopBarTimer.Glow
+{
+	color: #3a1c11;
+	text-shadow: 0px 0px 12px 0 #ffd98c3f;
+}
+
+.DebugRoshan .TopBar .TopBarTimerContainer .TopBarTimer,.Roshan .TopBar .TopBarTimerContainer .TopBarTimer
+{
+	visibility: collapse;
+}
+
+.TopBar .TopBarTimerContainer .TopBarEscape
+{
+	horizontal-align: center;
+	font-family: titleFont;
+	text-align: center;
+	color: white;
+	font-size: 24px;
+	text-shadow: 0px 0px 12px 0 #ffd98c3f;
+	visibility: collapse;
+}
+
+.DebugRoshan .TopBar .TopBarTimerContainer .TopBarEscape,.Roshan .TopBar .TopBarTimerContainer .TopBarEscape
+{
+	visibility: visible;
+}
+
+.TopBar .TopBarLevelWonStars
+{
+	horizontal-align: center;
+	margin-top: 38px;
+}
+
+.Airlock .TopBar .TopBarLevelWonStars,.Gym .TopBar .TopBarLevelWonStars,.InEventRound .TopBar .TopBarLevelWonStars,.FinalRound .TopBar .TopBarLevelWonStars
+{
+	visibility: collapse;
+}
+
+.InEventRound.combat_13_holdout_stadium .TopBar .TopBarLevelWonStars
+{
+	visibility: visible;
+}
+
+.TopBar .TopBarLevelWonStars .TopBarStarsBackground
+{
+	horizontal-align: center;
+	width: 260px;
+	height: 140px;
+	margin-top: -10px;
+}
+
+.TopBar .TopBarLevelWonStars .LevelWonStars
+{
+	flow-children: right;
+	horizontal-align: center;
+	margin-top: 30px;
+}
+
+.TopBar .TopBarLevelWonStars .LevelWonStars .LevelWonStar
+{
+	margin: 0px 2px;
+}
+
+.TopBar .TopBarLevelWonStars .LevelWonStars .LevelWonStar .StarImage
+{
+	width: 42px;
+	height: width-percentage(100%);
+	background-image: url("s2r://panorama/images/events/dark_carnival/pve/hud/completion_star_off_png.vtex");
+	background-size: cover;
+}
+
+.TopBar .TopBarLevelWonStars .LevelWonStars .LevelWonStar .StarImageFilled
+{
+	width: 42px;
+	height: width-percentage(100%);
+	background-image: url("s2r://panorama/images/events/dark_carnival/pve/hud/completion_star_on_png.vtex");
+	background-size: cover;
+	clip: radial( 50% 50%, 0deg, 0deg );
+}
+
+.TopBar .TopBarLevelWonStars .LevelWonStars .LevelWonStar.Achieved .StarImage
+{
+	background-image: url("s2r://panorama/images/events/dark_carnival/pve/hud/completion_star_on_png.vtex");
+	visibility: collapse;
+}
+
+.TopBar .TopBarLevelWonStars .LevelWonStars .LevelWonStar.Achieved .StarImageFilled
+{
+	animation-name: LevelWonStarFilled;
+	animation-duration: 0.8s;
+	animation-timing-function: linear;
+	animation-iteration-count: 1;
+	brightness: 2;
+}
+
+.TopBar .TopBarCurtains
+{
+	width: 170px;
+	height: 68px;
+	horizontal-align: center;
+	saturation: .90;
+	margin-left: 2px;
+	opacity-mask: url("s2r://panorama/images/events/dark_carnival/pve/hud/dark_carnival_topbar_curtain_mask_psd.vtex");
+}
+
+.TopBar #TopBarCurtainsOpen
+{
+	visibility: visible;
+}
+
+.Airlock .TopBar #TopBarCurtainsOpen
+{
+	visibility: collapse;
+}
+
+.TopBar #TopBarCurtainsClose
+{
+	visibility: collapse;
+}
+
+.Airlock .TopBar #TopBarCurtainsClose
+{
+	visibility: visible;
+}
+
+.DevDebug
+{
+	margin-top: 60px;
+	vertical-align: top;
+	horizontal-align: right;
+	width: fit-children;
+	height: fit-children;
+	flow-children: right;
+	transition-property: transform;
+	transition-duration: 0.2s;
+	transition-timing-function: ease-in-out;
+	visibility: collapse;
+}
+
+.DevDebug.ShowDebugUI
+{
+	visibility: visible;
+}
+
+.DevDebugCollapsed .DevDebug
+{
+	transform: translateX( 152px );
+}
+
+#DevDebugDrawerToggle
+{
+	width: 80px;
+	height: 40px;
+	background-color: black;
+	border: 1px solid purple;
+	border-right: 0px;
+	vertical-align: center;
+}
+
+#DevDebugDrawerToggle:hover
+{
+	background-color: #2a0a2a;
+}
+
+#DevDebugDrawerToggle Label
+{
+	horizontal-align: center;
+	vertical-align: center;
+	text-align: center;
+	color: whitesmoke;
+}
+
+.DevDebugContents
+{
+	padding-left: 2px;
+	width: 150px;
+	height: fit-children;
+	flow-children: down;
+	border: 1px solid purple;
+}
+
+.DevDebug Label
+{
+	font-size: 12px;
+}
+
+.DevDebug #RoundNumberEntry
+{
+	width: 50px;
+	height: 30px;
+}
+
+#RoundReward
+{
+	height: 250px;
+	width: 250px;
+	horizontal-align: left;
+	vertical-align: center;
+	background-color: darkslategray;
+	visibility: collapse;
+	flow-children: down;
+}
+
+#RoundReward.ShowRewardEndScreen
+{
+	visibility: visible;
+}
+
+.DevCheats
+{
+	flow-children: down;
+	horizontal-align: left;
+	vertical-align: bottom;
+	margin: 4px;
+	padding: 2px;
+	width: 100%;
+	background-color: black;
+	border: 1px solid purple;
+}
+
+.DevCheats Button
+{
+	margin: 4px;
+	padding: 4px;
+	background-color: #ffffff11;
+	border: 1px solid gray;
+}
+
+.DevCheats Button:hover
+{
+	background-color: #ffffff22;
+}
+
+.DevCheats Button:hover Label
+{
+	color: whitesmoke;
+}
+
+.DevCheats Button:active
+{
+	brightness: 0.5;
+}
+
+.DevCheats Label
+{
+	vertical-align: center;
+}
+
+.TestRoundControls
+{
+	width: 100%;
+	margin: 10px 4px;
+}
+
+.TestRoundGoButton
+{
+	min-width: 50px;
+	min-height: 35px;
+}
+
+.TestRoundGoButton Label
+{
+	horizontal-align: center;
+	vertical-align: center;
+	text-transform: uppercase;
+	font-size: 10px;
+}
+
+#Currency
+{
+	horizontal-align: right;
+	vertical-align: bottom;
+}
+
+.HUDFlipped #Currency
+{
+	horizontal-align: left;
+}
+
+#Currency .CurrencyBackground
+{
+	width: 220px;
+}
+
+.HUDFlipped #Currency .CurrencyBackground
+{
+	transform: scaleX( -1 );
+}
+
+#Currency .CurrencyContents
+{
+	vertical-align: bottom;
+	horizontal-align: right;
+	padding: 8px;
+	width: 164px;
+}
+
+.HUDFlipped #Currency .CurrencyContents
+{
+	horizontal-align: left;
+}
+
+#Currency .CurrencyContents .ShopButtonBorder
+{
+	width: 100%;
+	border-width: 48px 40px 0px 40px;
+	border-image-slice: 100% 96px 0px 96px;
+	border-image-repeat: stretch;
+	border-image-source: url("s2r://panorama/images/events/dark_carnival/pve/hud/shop_button_border_png.vtex");
+	border-radius: 4px;
+	background-color: gradient( radial, 50% 0%, 0% 0%, 80% 90%, from( #000000 ), to( #000000 ) );
+	box-shadow: 0px 1px 4px rgba(0, 0, 0, 0.4);
+	brightness: 0.2;
+	saturation: 0;
+	transition-property: transform, opacity, brightness, background-color, box-shadow;
+	transition-duration: 0.05s, 0.1s;
+}
+
+.ShopkeeperAvailable #Currency .CurrencyContents .ShopButtonBorder
+{
+	background-color: gradient( radial, 50% 0%, 0% 0%, 80% 90%, from( #493072 ), to( #120a18 ) );
+	box-shadow: 0px 2px 20px rgba(0, 0, 0, 0.8);
+	brightness: 1;
+	saturation: 1;
+}
+
+.ShopkeeperAvailable #Currency .CurrencyContents .ShopButtonBorder:hover
+{
+	background-color: gradient( radial, 50% 0%, 0% 0%, 80% 90%, from( #6a41ac ), to( #120a18 ) );
+}
+
+.InShopPhase #Currency .CurrencyContents .ShopButtonBorder
+{
+	background-color: gradient( radial, 50% 0%, 0% 0%, 80% 90%, from( #8d5b23 ), to( #1d090d ) );
+}
+
+.InShopPhase #Currency .CurrencyContents .ShopButtonBorder:hover
+{
+	background-color: gradient( radial, 50% 0%, 0% 0%, 80% 90%, from( #b67429 ), to( #1d090d ) );
+}
+
+#Currency .CurrencyContents .ShopButtonBorder:active
+{
+	brightness: 0.5;
+	transform: scale3d( 0.97, 0.97, 1 );
+}
+
+#Currency .CurrencyContents .CurrencyType
+{
+	horizontal-align: center;
+	vertical-align: center;
+	flow-children: right;
+	margin: 0px 14px 4px;
+}
+
+#Currency .CurrencyContents .CurrencyType Label
+{
+	vertical-align: center;
+	font-size: 28px;
+	font-weight: semi-bold;
+	text-shadow: 0px 2px 12px black;
+	letter-spacing: 1px;
+	height: 33px;
+	text-overflow: shrink;
+}
+
+#Currency .CurrencyContents .CurrencyType .CurrencyIcon
+{
+	width: 36px;
+	vertical-align: center;
+	margin-right: 4px;
+	margin-top: -1px;
+	img-shadow: 0px 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+.CurrencyIcon.Ticket
+{
+	margin-top: 2px;
+}
+
+.TicketText
+{
+	color: deeppink;
+}
+
+.PlayerPortraitsContainer .DarkCarnivalPortraitsBackground
+{
+	width: 600px;
+	margin-left: -36px;
+}
+
+.PlayerPortraitsContainer #PlayerPortraits
+{
+	vertical-align: top;
+	horizontal-align: left;
+	flow-children: right;
+	margin-top: 7px;
+	margin-left: 160px;
+}
+
+.PlayerPortraitsContainer .DashboardButtons
+{
+	flow-children: right;
+	margin-left: 8px;
+	margin-top: 12px;
+}
+
+.PlayerPortraitsContainer .DashboardButtons .DashboardButton
+{
+	tooltip-position: bottom;
+	width: 30px;
+	height: 30px;
+	background-repeat: no-repeat;
+	background-size: 100%;
+	margin-top: 0px;
+	margin-bottom: 0px;
+	margin-left: 8px;
+	margin-right: 8px;
+	vertical-align: middle;
+	horizontal-align: center;
+	background-position: center;
+	opacity: 0.5;
+	wash-color: #CDF;
+	img-shadow: 0px 0px 3px 3 black;
+	transition-property: opacity;
+	transition-duration: 0.2s;
+}
+
+.PlayerPortraitsContainer .DashboardButtons .DashboardButton:hover
+{
+	opacity: 1.0;
+	wash-color: white;
+}
+
+.PlayerPortraitsContainer .DashboardButtons #DashboardButton
+{
+	background-image: url("s2r://panorama/images/control_icons/return_to_game_png.vtex");
+	transform: scaleY(-1);
+}
+
+.PlayerPortraitsContainer .DashboardButtons #SettingsRebornButton
+{
+	background-image: url("s2r://panorama/images/control_icons/24px/settings.vsvg");
+	background-size: 27px;
+	margin-top: 2px;
+	background-texture-size: 48px;
+}
+
+.PlayerPortraitsContainer .DashboardButtons #ToggleScoreboardButton
+{
+	background-image: url("s2r://panorama/images/control_icons/hamburger_png.vtex");
+	background-size: 26px;
+}
+
+.PlayerPortrait
+{
+	flow-children: down;
+	margin-right: -2px;
+}
+
+.PlayerPortrait.Dead #HeroImage
+{
+	saturation: 0;
+}
+
+.PlayerPortrait.Respawning .PlayerPortraitContainer .RespawnTimer
+{
+	visibility: visible;
+}
+
+.PlayerPortrait.NoRespawn .PlayerLives
+{
+	visibility: collapse;
+}
+
+.PlayerPortrait.Disconnected #HeroImage
+{
+	opacity: 0.5;
+}
+
+.PlayerPortrait.Disconnected .PlayerPortraitContainer .DisconnectIcon
+{
+	opacity: 1;
+}
+
+.PlayerPortrait.LocalPlayer .PlayerPortraitContainer
+{
+	ui-scale: 108%;
+}
+
+.PlayerPortrait.LocalPlayer #HeroHealth_Left
+{
+	background-color: gradient( linear, 0% 0%, 0% 100%, from( #83f456 ), to( #6fa13a ) );
+}
+
+.PlayerPortrait .PlayerPortraitContainer
+{
+	width: 96px;
+	height: 54px;
+	opacity-mask: url("s2r://panorama/images/events/dark_carnival/pve/masks/portrait_mask_png.vtex");
+	ui-scale: 80%;
+}
+
+.PlayerPortrait .PlayerPortraitContainer .PlayerPortraitBorder
+{
+	-s2-mix-blend-mode: screen;
+	opacity: 0.05;
+}
+
+.PlayerPortrait .PlayerPortraitContainer .DisconnectIcon
+{
+	width: 67px;
+	height: 20px;
+	horizontal-align: center;
+	vertical-align: center;
+	background-image: url("s2r://panorama/images/hud/reborn/icon_disconnect_png.vtex");
+	background-repeat: no-repeat;
+	background-size: 100%;
+	opacity: 0;
+}
+
+.PlayerPortrait .PlayerPortraitContainer .RespawnTimer
+{
+	visibility: collapse;
+	horizontal-align: center;
+	vertical-align: center;
+	text-align: center;
+	color: white;
+	font-size: 24px;
+	font-family: monospaceNumbersFont;
+	font-weight: bold;
+	text-shadow: 0px 0px 0px 3.0 #000000;
+}
+
+.PlayerPortrait .PlayerPortraitContainer #HeroHealth
+{
+	horizontal-align: right;
+	width: 90px;
+	height: 5px;
+	border-radius: 0px;
+	box-shadow: 0px 1px 0px rgba(0, 0, 0, 0.6);
+}
+
+.PlayerPortrait .PlayerPortraitContainer #HeroHealth #HeroHealth_Left
+{
+	background-color: gradient( linear, 0% 0%, 0% 100%, from( #75E533 ), to( #397e12 ) );
+}
+
+.PlayerPortrait .PlayerPortraitContainer #HeroHealth #HeroHealth_Right
+{
+	background-color: black;
+}
+
+.PlayerPortrait .PlayerPortraitContainer .PlayerColor
+{
+	width: 100%;
+	height: 2px;
+	vertical-align: bottom;
+	background-color: gradient( linear, 0% 0%, 100% 0%, from( #888888 ), color-stop( 0.12, #ffffff ), color-stop( 0.85, #ffffff ), to( #888888 ) );
+	box-shadow: 0px -1px 0px rgba(0, 0, 0, 0.8);
+	border-top: 1px solid rgba(255, 255, 255, 0.5);
+	visibility: collapse;
+	wash-color: HeroSlot0Color;
+	wash-color: HeroSlot1Color;
+	wash-color: HeroSlot2Color;
+	wash-color: HeroSlot3Color;
+}
+
+.PlayerPortrait .PlayerLives
+{
+	horizontal-align: center;
+	margin-top: -12px;
+	margin-left: -4px;
+	flow-children: left;
+	padding: 0px 8px;
+}
+
+.PlayerPortrait .PlayerLives .LifeHeart
+{
+	margin-left: -9px;
+	margin-right: -9px;
+}
+
+.PlayerPortrait .PlayerLives .LifeHeart.Missing .LivesIcon
+{
+	background-image: url("s2r://panorama/images/events/dark_carnival/pve/icons/lives_empty_png.vtex");
+	brightness: 1;
+}
+
+.PlayerPortrait .PlayerLives .LifeHeart .LivesIcon
+{
+	width: 34px;
+	height: 34px;
+	background-image: url("s2r://panorama/images/events/dark_carnival/pve/icons/lives_png.vtex");
+	background-size: cover;
+	brightness: 1.2;
+}
+
+.GoldContainer
+{
+	flow-children: right;
+	horizontal-align: left;
+	vertical-align: bottom;
+	margin-bottom: 80px;
+	padding: 8px;
+}
+
+.GoldContainer Image
+{
+	height: 40px;
+}
+
+.GoldContainer Label
+{
+	font-size: 24px;
+	font-weight: semi-bold;
+	color: goldenrod;
+	vertical-align: middle;
+	min-width: 200px;
+	margin-left: 4px;
+}
+
+.TimerPanel
+{
+	horizontal-align: right;
+}
+
+.TimerPanel Label
+{
+	font-size: 60px;
+	color: white;
+	vertical-align: middle;
+	horizontal-align: center;
+}
+
+#TimeRemainingContainer
+{
+	margin: 4px;
+	width: 70px;
+	height: 70px;
+	border-radius: 50%;
+	background-color: gray;
+}
+
+.RoundInfoContainer
+{
+	flow-children: down;
+	horizontal-align: center;
+	vertical-align: top;
+	padding: 0px 260px 80px;
+	visibility: collapse;
+}
+
+.RoundInfoContainer Label
+{
+	text-align: center;
+	horizontal-align: center;
+}
+
+.BossActive .RoundInfoContainer
+{
+	visibility: visible;
+}
+
+.RoundTimer,.Roshan .AirlockText
+{
+	visibility: visible;
+}
+
+.Roshan .RoundTimer,.AirlockText
+{
+	visibility: collapse;
+}
+
+.SouvenirContainer
+{
+	width: 220px;
+	vertical-align: bottom;
+	horizontal-align: right;
+	margin-right: 240px;
+	flow-children: down;
+}
+
+.SouvenirContainer .SouvenirList
+{
+	flow-children: right-wrap;
+	vertical-align: center;
+	horizontal-align: center;
+	margin: 10px;
+}
+
+.SouvenirContainer .SouvenirList .SouvenirIcon
+{
+	margin: 4px -10px;
+	width: 64px;
+	height: 64px;
+}
+
+.SouvenirContainer .SouvenirList .SouvenirIcon.DropTarget
+{
+	z-index: 1;
+}
+
+.SouvenirContainer .SouvenirList .SouvenirIcon.DropTarget .SouvenirIconDropTarget
+{
+	opacity: 1;
+	border: 2px solid #7dff8f;
+}
+
+.SouvenirContainer .SouvenirList .SouvenirIcon.DropTarget .SouvenirIconBackground
+{
+	img-shadow: 0px 0px 24px #7dff8f;
+}
+
+.SouvenirContainer .SouvenirList .SouvenirIcon.InvalidDropTarget .SouvenirIconDropTarget
+{
+	opacity: 1;
+	border: 1px solid #ff6b6b;
+}
+
+.SouvenirContainer .SouvenirList .SouvenirIcon.InvalidDropTarget .SouvenirImage
+{
+	saturation: 0;
+	brightness: 0.2;
+}
+
+.SouvenirContainer .SouvenirList .SouvenirIcon.InvalidDropTarget .SouvenirIconBackground
+{
+	img-shadow: 0px 0px 24px #ff6b6b;
+}
+
+.SouvenirContainer .SouvenirList .SouvenirIcon .SouvenirIconBackground
+{
+	width: 100%;
+	height: 100%;
+	background-image: url("s2r://panorama/images/events/dark_carnival/pve/hud/souvenir_background_png.vtex");
+	background-size: cover;
+	background-position: center;
+	img-shadow: 0px 2px 12px black;
+	transition-property: img-shadow;
+	transition-duration: 0.1s;
+}
+
+.SouvenirContainer .SouvenirList .SouvenirIcon .SouvenirImage
+{
+	width: 100%;
+	height: 100%;
+	tooltip-position: top;
+	border-radius: 50%;
+	margin: 8px;
+	border: 2px solid black;
+	transition-property: saturation, brightness;
+	transition-duration: 0.1s;
+}
+
+.SouvenirContainer .SouvenirList .SouvenirIcon .SouvenirIconDropTarget
+{
+	width: 100%;
+	height: 100%;
+	border-radius: 50%;
+	margin: 10px;
+	border: 0px solid transparent;
+	transition-property: opacity, border;
+	transition-duration: 0.1s;
+	opacity: 0;
+}
+
+.SouvenirContainer .SouvenirList .SouvenirIcon .SouvenirCooldown
+{
+	width: 100%;
+	height: 100%;
+	margin: 8px;
+	visibility: collapse;
+}
+
+.SouvenirContainer .SouvenirList .SouvenirIcon.InCooldown .SouvenirCooldown
+{
+	visibility: visible;
+}
+
+.SouvenirContainer .SouvenirList .SouvenirIcon .SouvenirCooldownOverlay
+{
+	width: 100%;
+	height: 100%;
+	border-radius: 50%;
+	background-color: #000000DD;
+}
+
+.SouvenirContainer .SouvenirList .SouvenirIcon .SouvenirCooldownTimer
+{
+	width: 100%;
+	vertical-align: center;
+	text-align: center;
+	text-overflow: shrink;
+	font-size: 24px;
+	color: white;
+	text-shadow: 0px 0px 6px 6 #000000;
+}
+
+.SouvenirContainer .SouvenirList .SouvenirLevel
+{
+	visibility: collapse;
+	horizontal-align: center;
+	vertical-align: bottom;
+	border-radius: 40px;
+	text-align: center;
+	padding: 2px;
+	width: 26px;
+	height: 26px;
+	background-color: black;
+	border: 1px solid white;
+	border-brush: gradient( linear, 0% 0%, 0% 100%, from( #665033 ), to( #4A2F2B ) );
+	font-size: 16px;
+	font-weight: semi-bold;
+	color: #fff1c8;
+	text-shadow: 0px 0px 8px #F25700;
+}
+
+.SouvenirContainer .SouvenirLabelContainer
+{
+	width: 90%;
+	vertical-align: bottom;
+	horizontal-align: center;
+	flow-children: right;
+	margin-bottom: -8px;
+}
+
+.SouvenirContainer .SouvenirLabelContainer .Dash
+{
+	width: fill-parent-flow(1);
+	height: 1px;
+	vertical-align: center;
+	background-color: gradient( linear, 0% 0%, 100% 0%, from( #FFDFB7 ), to( #FFDFB700 ) );
+	opacity: 0.1;
+}
+
+.SouvenirContainer .SouvenirLabelContainer .Dash.Left
+{
+	transform: scaleX( -1 );
+}
+
+.SouvenirContainer .SouvenirLabelContainer .SouvenirLabel
+{
+	vertical-align: center;
+	text-transform: uppercase;
+	font-size: 15px;
+	color: gradient( linear, 0% 10%, 0% 100%, from( #FFF2DF ), color-stop( 0.5, #CCBF9D ), to( #8c9cb4 ) );
+	font-weight: semi-bold;
+	letter-spacing: 1.5px;
+	margin: 0px 8px;
+	text-shadow: 0px 2px 12px black;
+}
+
+.SouvenirContainer .SouvenirLabelContainer .InfoIcon
+{
+	img-shadow: 0px 2px 12px black;
+	tooltip-position: top;
+	margin-left: -5px;
+	width: 17px;
+}
+
+#NotificationContainer
+{
+	horizontal-align: center;
+	vertical-align: center;
+	width: 100%;
+	height: 100%;
+	z-index: 1000;
+}
+
+.Notification
+{
+	opacity-brush: gradient( linear, 0% 0%, 100% 0%, from( #ffffff00 ), color-stop( 0.1, #ffffff33, color-stop( 0.2, #ffffffcc, color-stop( 0.5, #ffffffee, color-stop( 0.8, #ffffffcc, color-stop( 0.9, #ffffff33, to( #ffffff00 ) );
+	width: 800px;
+	horizontal-align: center;
+	vertical-align: top;
+	margin-top: 120px;
+	padding-top: 40px;
+	transform-origin: 50% 60%;
+	opacity: 0;
+	animation-name: ObjectivesIntroBackground;
+	animation-duration: 3s;
+	animation-iteration-count: 1;
+	animation-timing-function: ease-out;
+}
+
+.Notification .NotificationBackground
+{
+	width: 100%;
+	height: 100%;
+	margin: 7px 0px;
+	opacity: 0.8;
+	background-color: gradient( linear, 0% 0%, 0% 100%, from( #2a224a ), to( #120b1a ) );
+}
+
+.OptionalObjectiveNotification.Notification .NotificationBackground
+{
+	background-color: gradient( linear, 0% 0%, 0% 100%, from( #4d421f ), to( #271a0c ) );
+}
+
+.EDarkCarnivalNotificationType_TimeRemaining.Notification .NotificationBackground,.EDarkCarnivalNotificationType_OptionalObjectiveFailed.Notification .NotificationBackground
+{
+	background-color: gradient( linear, 0% 0%, 0% 100%, from( #5c2722 ), to( #1a0b0b ) );
+}
+
+.EDarkCarnivalNotificationType_OptionalObjectiveCompleted.Notification .NotificationBackground,.EDarkCarnivalNotificationType_UnicycleRaceGo.Notification .NotificationBackground
+{
+	background-color: gradient( radial, 50% 0%, 0% 0%, 60% 100%, from( #184226 ), to( #061c18 ) );
+}
+
+.Notification .NotificationBackground .NotificationBackgroundTexture
+{
+	width: 100%;
+	height: 100%;
+	background-image: url("s2r://panorama/images/events/dark_carnival/textures/texture_fabric_png.vtex");
+	-s2-mix-blend-mode: overlay;
+	background-size: 250px;
+}
+
+.Notification .LivesIcon
+{
+	ignore-parent-flow: true;
+	horizontal-align: center;
+	width: 44px;
+	margin-top: -8px;
+	visibility: collapse;
+}
+
+.EDarkCarnivalNotificationType_LastLife.Notification .LivesIcon
+{
+	visibility: visible;
+}
+
+.Notification .RopeTile
+{
+	width: 100%;
+	height: 4px;
+	background-image: url("s2r://panorama/images/events/dark_carnival/pve/hud/rope_tile_horizontal_png.vtex");
+	background-size: 12px 6px;
+	brightness: 2;
+	contrast: 1.01;
+	margin: 7px 0px;
+}
+
+.Notification .RopeTile.Bottom
+{
+	vertical-align: bottom;
+}
+
+.Notification .BannerGromment
+{
+	width: 18px;
+	height: 18px;
+	background-image: url("s2r://panorama/images/events/dark_carnival/pve/hud/banner_grommet_png.vtex");
+	background-size: cover;
+	horizontal-align: center;
+}
+
+.Notification .BannerGromment.Bottom
+{
+	vertical-align: bottom;
+	brightness: 0.6;
+}
+
+.Notification .NotificationLabel
+{
+	width: 100%;
+	color: white;
+	text-transform: uppercase;
+	horizontal-align: center;
+	vertical-align: center;
+	text-align: center;
+	letter-spacing: 1px;
+	font-size: 34px;
+	text-overflow: shrink;
+	font-family: titleFont;
+	text-shadow: 0px 0px 12px 0 #ffd98c3f;
+}
+
+.EDarkCarnivalNotificationType_TimeRemaining.Notification .NotificationLabel,.EDarkCarnivalNotificationType_OptionalObjectiveFailed.Notification .NotificationLabel
+{
+	text-shadow: 0px 0px 12px 0 #ff8c8c3f;
+}
+
+.EDarkCarnivalNotificationType_OptionalObjectiveCompleted.Notification .NotificationLabel,.EDarkCarnivalNotificationType_UnicycleRaceGo.Notification .NotificationLabel
+{
+	text-shadow: 0px 0px 12px 0 #8cffcb3f;
+}
+
+.Notification .NotificationLabelContainer
+{
+	width: 100%;
+	flow-children: down;
+	horizontal-align: center;
+	vertical-align: center;
+	margin: 32px 0px;
+}
+
+.Notification .NotificationDescription
+{
+	width: 100%;
+	color: #e0d2b8;
+	horizontal-align: center;
+	text-align: center;
+	font-size: 18px;
+	text-overflow: shrink;
+	margin-top: -6px;
+	visibility: collapse;
+}
+
+.OptionalObjectiveNotification.Notification .NotificationDescription,.EDarkCarnivalNotificationType_TeamWipe.Notification .NotificationDescription
+{
+	visibility: visible;
+}
+
+.Notification .OptionalObjectiveNotificationTitle
+{
+	border-radius: 20px;
+	padding: 2px 8px;
+	horizontal-align: center;
+	border: 2px solid white;
+	border-brush: gradient( linear, 0% 00%, 0% 100%, from( #665033 ), to( #4A2F2B ) );
+	background-color: #131321;
+	box-shadow: 0px 2px 6px -2px rgba(0, 0, 0, 0.8);
+	margin-top: -2px;
+	visibility: collapse;
+}
+
+.OptionalObjectiveNotification.Notification .OptionalObjectiveNotificationTitle
+{
+	visibility: visible;
+}
+
+.Notification .OptionalObjectiveNotificationTitle .OptionalObjectiveTitle
+{
+	font-size: 12px;
+	text-align: center;
+	vertical-align: center;
+	horizontal-align: center;
+	text-overflow: shrink;
+	color: gradient( linear, 0% 20%, 0% 100%, from( goldLight ), to( goldDark ) );
+	font-family: defaultFont;
+	text-transform: uppercase;
+	letter-spacing: 1px;
+}
+
+.EDarkCarnivalNotificationType_OptionalObjectiveStarted.Notification .OptionalObjectiveNotificationTitle
+{
+	border-brush: gradient( linear, 0% 00%, 0% 100%, from( #c78d35 ), to( #5b462a ) );
+	background-color: #21180d;
+}
+
+.EDarkCarnivalNotificationType_OptionalObjectiveCompleted.Notification .OptionalObjectiveNotificationTitle
+{
+	border-brush: gradient( linear, 0% 0%, 0% 100%, from( #20743c ), to( #184226 ) );
+	background-color: #052008;
+}
+
+.EDarkCarnivalNotificationType_OptionalObjectiveFailed.Notification .OptionalObjectiveNotificationTitle
+{
+	border-brush: gradient( linear, 0% 0%, 0% 100%, from( #d61b1b ), to( #811414 ) );
+	background-color: #330c0c;
+}
+
+.Notification.SmallerNotification
+{
+	width: 600px;
+}
+
+.Notification.SmallerNotification .NotificationLabelContainer
+{
+	margin: 24px 0px;
+}
+
+.Notification.SmallerNotification .NotificationLabel
+{
+	font-size: 22px;
+}
+
+.Notification.OptionalObjectiveNotification
+{
+	vertical-align: top;
+}
+
+.Notification.EDarkCarnivalNotificationType_TeamWipe
+{
+	width: 1000px;
+	vertical-align: center;
+	margin-top: -160px;
+}
+
+.Notification.EDarkCarnivalNotificationType_TeamWipe .NotificationLabel
+{
+	font-size: 44px;
+}
+
+.Notification.EDarkCarnivalNotificationType_TeamWipe .NotificationDescription
+{
+	font-size: 22px;
+}
+
+.RoundStartingNotification
+{
+	horizontal-align: center;
+	height: 480px;
+	flow-children: down;
+	animation-name: StageSignAnimation;
+	animation-duration: 3s;
+	animation-timing-function: ease-out;
+	animation-fill-mode: both;
+}
+
+.RoundStartingNotification .StageSignRope
+{
+	horizontal-align: center;
+	width: 8px;
+	height: fill-parent-flow(1);
+	background-image: url("s2r://panorama/images/events/dark_carnival/pve/hud/rope_tile_png.vtex");
+	background-size: 8px 16px;
+	border-radius: 16px;
+	z-index: 1;
+}
+
+.RoundStartingNotification .StageSignContainer
+{
+	horizontal-align: center;
+	vertical-align: bottom;
+	margin-top: -104px;
+}
+
+.RoundStartingNotification .StageSignContainer .StageSignBackground
+{
+	width: 1060px;
+	height: 380px;
+	horizontal-align: center;
+	vertical-align: center;
+}
+
+.RoundStartingNotification .StageSignContainer .StageSignText
+{
+	flow-children: down;
+	horizontal-align: center;
+	vertical-align: center;
+	width: 66%;
+	y: -24px;
+}
+
+.RoundStartingNotification .StageSignContainer .StageSignText .StageSignNumber
+{
+	horizontal-align: center;
+	text-align: center;
+	color: gradient( linear, 0% 00%, 0% 100%, from( #FFDFB7 ), to( #977656 ) );
+	text-shadow: 0px 2px 12px black;
+	margin-bottom: -4px;
+}
+
+.RoundStartingNotification .StageSignContainer .StageSignText .StageSignName
+{
+	horizontal-align: center;
+	width: 100%;
+	height: 52px;
+	text-overflow: shrink;
+	text-align: center;
+	color: white;
+	font-weight: normal;
+	font-size: 36px;
+	text-shadow: 0px 0px 12px 0 #ffd98c3f;
+}
+
+@keyframes 'StageSignAnimation'
+{
+	0%
+	{
+		opacity: 0;
+		transform: translateY( -400px );
+	}
+	
+	10%
+	{
+		opacity: 1;
+		transform: translateY( 0px );
+	}
+	
+	20%
+	{
+		transform: translateY( -12px );
+	}
+	
+	90%
+	{
+		opacity: 1;
+		transform: translateY( -12px );
+	}
+	
+	95%
+	{
+		opacity: 1;
+		transform: translateY( 0px );
+	}
+	
+	100%
+	{
+		opacity: 0;
+		transform: translateY( -100px );
+	}
+	
+}
+
+.EliteSpawnedNotification
+{
+	flow-children: down;
+}
+
+.EliteSpawnedNotification .EliteSpawned
+{
+	margin-top: 25px;
+	vertical-align: top;
+	font-size: 15px;
+	text-transform: uppercase;
+}
+
+.EliteSpawnedNotification .EliteName
+{
+	vertical-align: top;
+	font-size: 50px;
+}
+
+@keyframes 'ObjectivesIntro'
+{
+	0%
+	{
+		opacity: 0;
+		transform: scale3d(1.5, 1.5, 1);
+	}
+	
+	8%
+	{
+		opacity: 1;
+		transform: scale3d(1.2, 1.2, 1);
+	}
+	
+	92%
+	{
+		opacity: 1;
+		transform: scale3d(1.1, 1.1, 1);
+	}
+	
+	100%
+	{
+		opacity: 0;
+		transform: scale3d(0.9, 0.9, 1);
+	}
+	
+}
+
+@keyframes 'ObjectivesIntroBackground'
+{
+	0%
+	{
+		opacity: 0;
+		transform: scale3d(1.8, 1.8, 1);
+	}
+	
+	8%
+	{
+		opacity: 1;
+		transform: scale3d(1.1, 1.1, 1);
+	}
+	
+	92%
+	{
+		opacity: 1;
+		transform: scale3d(1, 1, 1);
+	}
+	
+	100%
+	{
+		opacity: 0;
+		transform: scale3d(0.8, 0.8, 1);
+	}
+	
+}
+
+.ObjectivesLogShadow
+{
+	vertical-align: bottom;
+	width: 400px;
+	height: 800px;
+	background-color: gradient( radial, 100% 100%, 0% 0%, 100% 100%, from( rgba(19, 21, 23, 0.9) ), color-stop( 0.6, rgba(19, 24, 19, 0.75) ), to( rgba(0, 0, 0, 0) ) );
+	opacity: 0.7;
+	horizontal-align: left;
+	transform: scaleX( -1 );
+}
+
+.MinimapRight .ObjectivesLogShadow
+{
+	horizontal-align: right;
+	transform: scaleX( 1 );
+}
+
+.RoundProgressContainer
+{
+	flow-children: down;
+	horizontal-align: center;
+	margin-top: 130px;
+}
+
+.RoundProgress
+{
+	width: 560px;
+	flow-children: down;
+	horizontal-align: center;
+	vertical-align: bottom;
+}
+
+.RoundProgress Label
+{
+	font-size: 24px;
+	color: white;
+	font-family: titleFont;
+	text-shadow: 0px 0px 12px 0 #ffd98c3f;
+	text-align: center;
+}
+
+.ScoreProgress Label
+{
+	visibility: collapse;
+}
+
+.RoundProgress .RoundProgressEliteTitle
+{
+	font-size: 18px;
+	color: #e1be78;
+	visibility: collapse;
+}
+
+.BossProgress.HasEliteTitle .RoundProgressEliteTitle
+{
+	visibility: visible;
+}
+
+.RoundProgressBarContainer
+{
+	width: 100%;
+}
+
+.RoundProgressBarContainer #RoundProgressBar,.RoundProgressBarContainer #RoundProgressDamageBar,.RoundProgressBarContainer .RoundProgressBarBackground,.RoundProgressBarContainer .RoundProgressBarForground
+{
+	width: 100%;
+	height: 40px;
+}
+
+.RoundProgressBarContainer .RoundProgressBarBackground
+{
+	background-image: url("s2r://panorama/images/events/dark_carnival/pve/hud/bosshealthbar_background_png.vtex");
+	background-size: cover;
+}
+
+.RoundProgressBarContainer #RoundProgressBar,.RoundProgressBarContainer #RoundProgressDamageBar
+{
+	border-radius: 0px;
+	background-color: none;
+	opacity-mask: url("s2r://panorama/images/events/dark_carnival/pve/hud/bosshealthbar_mask_png.vtex");
+}
+
+.RoundProgressBarContainer .RoundProgressBarForground
+{
+	background-image: url("s2r://panorama/images/events/dark_carnival/pve/hud/bosshealthbar_forground_png.vtex");
+	background-size: cover;
+}
+
+.BossProgress #RoundProgressBar_Left
+{
+	background-image: url("s2r://panorama/images/events/dark_carnival/pve/hud/bosshealthbar_fill_png.vtex");
+	background-size: 16px 40px;
+	wash-color: #ff3932;
+	brightness: 2;
+}
+
+.BossProgress.BlueBossBar #RoundProgressBar_Left
+{
+	wash-color: #3a8cff;
+}
+
+.ScoreProgress #RoundProgressBar_Left
+{
+	background-image: url("s2r://panorama/images/events/dark_carnival/pve/hud/bosshealthbar_fill_png.vtex");
+	background-size: 16px 40px;
+	wash-color: #e8b33a;
+}
+
+#RoundProgressDamageBar_Left
+{
+	background-color: white;
+}
+
+.ScoreProgress #RoundProgressDamageBar
+{
+	visibility: collapse;
+}
+
+.BossStaggerBarContainer
+{
+	horizontal-align: center;
+	width: 512px;
+	margin-top: -8px;
+}
+
+.BossStaggerBarContainer #BossStaggerBar,.BossStaggerBarContainer .BossStaggerBarBackground,.BossStaggerBarContainer .BossStaggerBarForground
+{
+	width: 100%;
+	height: 20px;
+}
+
+.BossStaggerBarContainer .BossStaggerBarBackground
+{
+	background-image: url("s2r://panorama/images/events/dark_carnival/pve/hud/staggerbar_background_png.vtex");
+	background-size: cover;
+}
+
+.BossStaggerBarContainer #BossStaggerBar
+{
+	opacity-mask: url("s2r://panorama/images/events/dark_carnival/pve/hud/staggerbar_mask_png.vtex");
+}
+
+.BossStaggerBarContainer .BossStaggerBarForground
+{
+	background-image: url("s2r://panorama/images/events/dark_carnival/pve/hud/staggerbar_forground_png.vtex");
+	background-size: cover;
+}
+
+.BossStaggerBarContainer .BossStaggerBarLabel
+{
+	horizontal-align: center;
+	vertical-align: center;
+	font-size: 12px;
+	font-weight: bold;
+	text-transform: uppercase;
+	letter-spacing: 1px;
+	text-shadow: 0px 0px 12px 0 #ffd98c3f;
+}
+
+#BossStaggerBar
+{
+	background-color: none;
+	border-radius: 0px;
+}
+
+#BossStaggerBar_Left
+{
+	background-image: url("s2r://panorama/images/events/dark_carnival/pve/hud/bosshealthbar_fill_png.vtex");
+	background-size: 8px 16px;
+	wash-color: #ffad32;
+	background-position: center;
+	brightness: 4;
+}
+
+.RoundProgressThresholds
+{
+	width: 100%;
+	height: 40px;
+}
+
+.RoundProgressThreshold
+{
+	height: 100%;
+}
+
+.RoundProgressThresholdLine
+{
+	width: 2px;
+	height: 18px;
+	margin-top: 8px;
+	horizontal-align: center;
+	background-color: gradient( linear, 45% 0%, 55% 0%, from( #ffec3e ), to( #aba023 ) );
+	opacity-brush: gradient( linear, 0% 0%, 0% 100%, from( #ffffff ), to( #6f6f6f ) );
+}
+
+.ScoreProgress .RoundProgressThresholdLine
+{
+	background-color: rgba(255, 255, 255, 0.35);
+}
+
+.ScoreProgress .Reached .RoundProgressThresholdLine
+{
+	background-color: white;
+}
+
+.RoundProgressThresholdStar
+{
+	width: 22px;
+	height: 22px;
+	position: 0px 42px 0px;
+	horizontal-align: center;
+	visibility: collapse;
+	background-image: url("s2r://panorama/images/events/dark_carnival/pve/hud/completion_star_off_png.vtex");
+	background-size: contain;
+	background-repeat: no-repeat;
+	background-position: center;
+}
+
+.ScoreProgress .RoundProgressThresholdStar
+{
+	visibility: visible;
+}
+
+.ScoreProgress .Reached .RoundProgressThresholdStar
+{
+	background-image: url("s2r://panorama/images/events/dark_carnival/pve/hud/completion_star_on_png.vtex");
+}
+
+#PlayerWarningContainer
+{
+	width: 100%;
+	height: 100%;
+	horizontal-align: center;
+	vertical-align: center;
+}
+
+.Notification.PlayerWarning
+{
+	vertical-align: bottom;
+	margin-top: 0px;
+	margin-bottom: 235px;
+	padding-top: 0px;
+	height: 80px;
+}
+
+.PlayerWarning .NotificationLabelContainer
+{
+	margin: 0px;
+}
+
+.Notification.PlayerWarning,.PlayerWarning .NotificationBackground,.PlayerWarning .NotificationBackgroundTexture,.PlayerWarning .NotificationLabel,.PlayerWarning .RopeTile,.PlayerWarning .BannerGromment
+{
+	opacity: 1;
+	animation-name: none;
+}
+
+#OverlayMapContainer
+{
+	vertical-align: bottom;
+	horizontal-align: left;
+	opacity: 1;
+	overflow: noclip;
+}
+
+#OverlayMapContainer .OverlayMapBackground,#OverlayMapContainer .OverlayMapForground,#OverlayMapContainer .OverlayMapFrame
+{
+	width: 290px;
+	height: width-percentage(100%);
+	transform: scaleX( -1 );
+}
+
+#OverlayMapContainer #dark_carnival_minimap_face
+{
+	width: 100px;
+	height: 80px;
+	background-image: url("s2r://panorama/images/events/dark_carnival/pve/hud/dark_carnival_minimap_forground_face_psd.vtex");
+	background-size: cover;
+	horizontal-align: left;
+	vertical-align: top;
+	margin-left: 57px;
+	overflow: noclip;
+	animation-name: MinimapFaceShutter;
+	animation-duration: 14s;
+	animation-timing-function: linear;
+	animation-iteration-count: infinite;
+}
+
+#OverlayMapContainer .MinimapCurtains
+{
+	width: 220px;
+	height: width-percentage(100%);
+	horizontal-align: left;
+	vertical-align: bottom;
+	margin-bottom: 2px;
+	saturation: .96;
+}
+
+#OverlayMapContainer #MinimapCurtainsOpen
+{
+	visibility: visible;
+}
+
+.Airlock #OverlayMapContainer #MinimapCurtainsOpen
+{
+	visibility: collapse;
+}
+
+#OverlayMapContainer #MinimapCurtainsClose
+{
+	visibility: collapse;
+}
+
+.Airlock #OverlayMapContainer #MinimapCurtainsClose
+{
+	visibility: visible;
+}
+
+#OverlayMapContainer #dark_carnival_minimap_stars
+{
+	width: 113px;
+	height: 36px;
+	background-image: url("s2r://panorama/images/events/dark_carnival/pve/hud/dark_carnival_minimap_forground_stars_psd.vtex");
+	background-size: cover;
+	horizontal-align: left;
+	vertical-align: top;
+	margin-left: 51px;
+	margin-top: 33px;
+	overflow: noclip;
+	animation-name: StarShake;
+	animation-duration: 14s;
+	animation-timing-function: linear;
+	animation-iteration-count: infinite;
+}
+
+#OverlayMapContainer .OverlayMapGear
+{
+	width: 45px;
+	height: 45px;
+}
+
+#OverlayMapContainer .OverlayMapGearSmall
+{
+	width: 38px;
+	height: 38px;
+}
+
+#OverlayMapContainer #dark_carnival_minimap_gear_r2,#OverlayMapContainer #dark_carnival_minimap_gear_l2,#OverlayMapContainer #dark_carnival_minimap_gear_r1,#OverlayMapContainer #dark_carnival_minimap_gear_l1
+{
+	background-size: cover;
+	horizontal-align: left;
+	vertical-align: top;
+	animation-name: GearTick;
+	animation-duration: 12s;
+	animation-timing-function: linear;
+	animation-iteration-count: infinite;
+}
+
+#OverlayMapContainer #dark_carnival_minimap_gear_r1
+{
+	background-image: url("s2r://panorama/images/events/dark_carnival/pve/hud/dark_carnival_minimap_gear_r1_psd.vtex");
+	margin-left: 50px;
+	margin-top: 24px;
+	animation-direction: reverse;
+}
+
+#OverlayMapContainer #dark_carnival_minimap_gear_l1
+{
+	background-image: url("s2r://panorama/images/events/dark_carnival/pve/hud/dark_carnival_minimap_gear_r1_psd.vtex");
+	margin-left: 123px;
+	margin-top: 24px;
+}
+
+#OverlayMapContainer #dark_carnival_minimap_gear_r2,#OverlayMapContainer #dark_carnival_minimap_gear_l2
+{
+	animation-name: GearTickSmall;
+	animation-duration: 7.2s;
+	animation-timing-function: linear;
+	animation-iteration-count: infinite;
+}
+
+#OverlayMapContainer #dark_carnival_minimap_gear_r2
+{
+	background-image: url("s2r://panorama/images/events/dark_carnival/pve/hud/dark_carnival_minimap_gear_r2_psd.vtex");
+	margin-left: 156px;
+	margin-top: 46px;
+}
+
+#OverlayMapContainer #dark_carnival_minimap_gear_l2
+{
+	background-image: url("s2r://panorama/images/events/dark_carnival/pve/hud/dark_carnival_minimap_gear_r2_psd.vtex");
+	margin-left: 25px;
+	margin-top: 46px;
+	animation-direction: reverse;
+}
+
+#OverlayMapContainer .OverlayMapFrame,#OverlayMapContainer .OverlayMapForground
+{
+	background-size: cover;
+	overflow: noclip;
+	height: 100%;
+	width: 100%;
+}
+
+#OverlayMapContainer .OverlayMapForground
+{
+	background-image: url("s2r://panorama/images/events/dark_carnival/pve/hud/dark_carnival_minimap_forground_psd.vtex");
+}
+
+#OverlayMapContainer .OverlayMapFrame
+{
+	background-image: url("s2r://panorama/images/events/dark_carnival/pve/hud/dark_carnival_minimap_forground_frame_psd.vtex");
+}
+
+#OverlayMapContainer #OverlayMap
+{
+	width: 200px;
+	height: 200px;
+	opacity: 1;
+	horizontal-align: left;
+	vertical-align: bottom;
+	margin: 11px;
+	border-radius: 1px;
+}
+
+.HUDFlipped #OverlayMapContainer #OverlayMap
+{
+	transform: scaleX( -1 );
+}
+
+.HUDFlipped #OverlayMapContainer
+{
+	horizontal-align: right;
+	transform: scaleX( -1 );
+}
+
+@keyframes 'MinimapFaceShutter'
+{
+	0%
+	{
+		transform: translateY( 0px );
+	}
+	
+	62.5%
+	{
+		transform: translateY( 0px );
+	}
+	
+	65.625%
+	{
+		transform: translateY( -5px );
+	}
+	
+	66.25%
+	{
+		transform: translateY( -4px );
+	}
+	
+	68.75%
+	{
+		transform: translateY( -4px );
+	}
+	
+	71.875%
+	{
+		transform: translateY( -9px );
+	}
+	
+	72.5%
+	{
+		transform: translateY( -8px );
+	}
+	
+	75%
+	{
+		transform: translateY( -8px );
+	}
+	
+	78.125%
+	{
+		transform: translateY( -13px );
+	}
+	
+	78.75%
+	{
+		transform: translateY( -12px );
+	}
+	
+	81.25%
+	{
+		transform: translateY( -12px );
+	}
+	
+	84.375%
+	{
+		transform: translateY( -17px );
+	}
+	
+	85%
+	{
+		transform: translateY( -16px );
+	}
+	
+	92.5%
+	{
+		transform: translateY( -16px );
+	}
+	
+	93.125%
+	{
+		transform: translateY( -17px );
+	}
+	
+	93.75%
+	{
+		transform: translateY( -17px );
+	}
+	
+	94.375%
+	{
+		transform: translateY( 2px );
+	}
+	
+	95%
+	{
+		transform: translateY( -2px );
+	}
+	
+	95.625%
+	{
+		transform: translateY( 1px );
+	}
+	
+	96.25%
+	{
+		transform: translateY( 0px );
+	}
+	
+	100%
+	{
+		transform: translateY( 0px );
+	}
+	
+}
+
+@keyframes 'StarShake'
+{
+	0%
+	{
+		transform: translateX( 0px ) translateY( 0px ) rotateZ( 0deg );
+	}
+	
+	65%
+	{
+		transform: translateX( 0px ) translateY( 0px ) rotateZ( 0deg );
+	}
+	
+	65.625%
+	{
+		transform: translateX( 1px ) translateY( 0px ) rotateZ( 0deg );
+	}
+	
+	66.25%
+	{
+		transform: translateX( -1px ) translateY( 0px ) rotateZ( 0deg );
+	}
+	
+	66.875%
+	{
+		transform: translateX( 0px ) translateY( 0px ) rotateZ( 0deg );
+	}
+	
+	71.25%
+	{
+		transform: translateX( 0px ) translateY( 0px ) rotateZ( 0deg );
+	}
+	
+	71.875%
+	{
+		transform: translateX( 1px ) translateY( 0px ) rotateZ( 0deg );
+	}
+	
+	72.5%
+	{
+		transform: translateX( -1px ) translateY( 0px ) rotateZ( 0deg );
+	}
+	
+	73.125%
+	{
+		transform: translateX( 0px ) translateY( 0px ) rotateZ( 0deg );
+	}
+	
+	77.5%
+	{
+		transform: translateX( 0px ) translateY( 0px ) rotateZ( 0deg );
+	}
+	
+	78.125%
+	{
+		transform: translateX( 1px ) translateY( 0px ) rotateZ( 0deg );
+	}
+	
+	78.75%
+	{
+		transform: translateX( -1px ) translateY( 0px ) rotateZ( 0deg );
+	}
+	
+	79.375%
+	{
+		transform: translateX( 0px ) translateY( 0px ) rotateZ( 0deg );
+	}
+	
+	83.75%
+	{
+		transform: translateX( 0px ) translateY( 0px ) rotateZ( 0deg );
+	}
+	
+	84.375%
+	{
+		transform: translateX( 1px ) translateY( 0px ) rotateZ( 0deg );
+	}
+	
+	85%
+	{
+		transform: translateX( -1px ) translateY( 0px ) rotateZ( 0deg );
+	}
+	
+	85.625%
+	{
+		transform: translateX( 0px ) translateY( 0px ) rotateZ( 0deg );
+	}
+	
+	95%
+	{
+		transform: translateX( 0px ) translateY( 0px ) rotateZ( 0deg );
+	}
+	
+	95.625%
+	{
+		transform: translateX( 0px ) translateY( -3px ) rotateZ( -2deg );
+	}
+	
+	96.25%
+	{
+		transform: translateX( 0px ) translateY( 0px ) rotateZ( 1.5deg );
+	}
+	
+	96.875%
+	{
+		transform: translateX( 1px ) translateY( 0px ) rotateZ( -1deg );
+	}
+	
+	97.5%
+	{
+		transform: translateX( -1px ) translateY( 0px ) rotateZ( 0.5deg );
+	}
+	
+	98.125%
+	{
+		transform: translateX( 0px ) translateY( 0px ) rotateZ( 0deg );
+	}
+	
+	100%
+	{
+		transform: translateX( 0px ) translateY( 0px ) rotateZ( 0deg );
+	}
+	
+}
+
+@keyframes 'GearTick'
+{
+	0%
+	{
+		transform: rotateZ(0deg) ;
+	}
+	
+	3%
+	{
+		transform: rotateZ(18deg) ;
+	}
+	
+	5%
+	{
+		transform: rotateZ(18deg) ;
+	}
+	
+	8%
+	{
+		transform: rotateZ(36deg) ;
+	}
+	
+	10%
+	{
+		transform: rotateZ(36deg) ;
+	}
+	
+	13%
+	{
+		transform: rotateZ(54deg) ;
+	}
+	
+	15%
+	{
+		transform: rotateZ(54deg) ;
+	}
+	
+	18%
+	{
+		transform: rotateZ(72deg) ;
+	}
+	
+	20%
+	{
+		transform: rotateZ(72deg) ;
+	}
+	
+	23%
+	{
+		transform: rotateZ(90deg) ;
+	}
+	
+	25%
+	{
+		transform: rotateZ(90deg) ;
+	}
+	
+	28%
+	{
+		transform: rotateZ(108deg) ;
+	}
+	
+	30%
+	{
+		transform: rotateZ(108deg) ;
+	}
+	
+	33%
+	{
+		transform: rotateZ(126deg) ;
+	}
+	
+	35%
+	{
+		transform: rotateZ(126deg) ;
+	}
+	
+	38%
+	{
+		transform: rotateZ(144deg) ;
+	}
+	
+	40%
+	{
+		transform: rotateZ(144deg) ;
+	}
+	
+	43%
+	{
+		transform: rotateZ(162deg) ;
+	}
+	
+	45%
+	{
+		transform: rotateZ(162deg) ;
+	}
+	
+	48%
+	{
+		transform: rotateZ(180deg) ;
+	}
+	
+	50%
+	{
+		transform: rotateZ(180deg) ;
+	}
+	
+	53%
+	{
+		transform: rotateZ(198deg) ;
+	}
+	
+	55%
+	{
+		transform: rotateZ(198deg) ;
+	}
+	
+	58%
+	{
+		transform: rotateZ(216deg) ;
+	}
+	
+	60%
+	{
+		transform: rotateZ(216deg) ;
+	}
+	
+	63%
+	{
+		transform: rotateZ(234deg) ;
+	}
+	
+	65%
+	{
+		transform: rotateZ(234deg) ;
+	}
+	
+	68%
+	{
+		transform: rotateZ(252deg) ;
+	}
+	
+	70%
+	{
+		transform: rotateZ(252deg) ;
+	}
+	
+	73%
+	{
+		transform: rotateZ(270deg) ;
+	}
+	
+	75%
+	{
+		transform: rotateZ(270deg) ;
+	}
+	
+	78%
+	{
+		transform: rotateZ(288deg) ;
+	}
+	
+	80%
+	{
+		transform: rotateZ(288deg) ;
+	}
+	
+	83%
+	{
+		transform: rotateZ(306deg) ;
+	}
+	
+	85%
+	{
+		transform: rotateZ(306deg) ;
+	}
+	
+	88%
+	{
+		transform: rotateZ(324deg) ;
+	}
+	
+	90%
+	{
+		transform: rotateZ(324deg) ;
+	}
+	
+	93%
+	{
+		transform: rotateZ(342deg) ;
+	}
+	
+	95%
+	{
+		transform: rotateZ(342deg) ;
+	}
+	
+	98%
+	{
+		transform: rotateZ(360deg) ;
+	}
+	
+	100%
+	{
+		transform: rotateZ(360deg) ;
+	}
+	
+}
+
+@keyframes 'GearTickSmall'
+{
+	0%
+	{
+		transform: rotateZ(0deg);
+	}
+	
+	5%
+	{
+		transform: rotateZ(-30deg);
+	}
+	
+	8.33%
+	{
+		transform: rotateZ(-30deg);
+	}
+	
+	13.33%
+	{
+		transform: rotateZ(-60deg);
+	}
+	
+	16.67%
+	{
+		transform: rotateZ(-60deg);
+	}
+	
+	21.67%
+	{
+		transform: rotateZ(-90deg);
+	}
+	
+	25%
+	{
+		transform: rotateZ(-90deg);
+	}
+	
+	30%
+	{
+		transform: rotateZ(-120deg);
+	}
+	
+	33.33%
+	{
+		transform: rotateZ(-120deg);
+	}
+	
+	38.33%
+	{
+		transform: rotateZ(-150deg);
+	}
+	
+	41.67%
+	{
+		transform: rotateZ(-150deg);
+	}
+	
+	46.67%
+	{
+		transform: rotateZ(-180deg);
+	}
+	
+	50%
+	{
+		transform: rotateZ(-180deg);
+	}
+	
+	55%
+	{
+		transform: rotateZ(-210deg);
+	}
+	
+	58.33%
+	{
+		transform: rotateZ(-210deg);
+	}
+	
+	63.33%
+	{
+		transform: rotateZ(-240deg);
+	}
+	
+	66.67%
+	{
+		transform: rotateZ(-240deg);
+	}
+	
+	71.67%
+	{
+		transform: rotateZ(-270deg);
+	}
+	
+	75%
+	{
+		transform: rotateZ(-270deg);
+	}
+	
+	80%
+	{
+		transform: rotateZ(-300deg);
+	}
+	
+	83.33%
+	{
+		transform: rotateZ(-300deg);
+	}
+	
+	88.33%
+	{
+		transform: rotateZ(-330deg);
+	}
+	
+	91.67%
+	{
+		transform: rotateZ(-330deg);
+	}
+	
+	96.67%
+	{
+		transform: rotateZ(-360deg);
+	}
+	
+	100%
+	{
+		transform: rotateZ(-360deg);
+	}
+	
+}
+
+@keyframes 'SpinGear_l1'
+{
+	0%
+	{
+		transform: rotateZ( 0deg ) translateX(123px) translateY(24px);
+	}
+	
+	50%
+	{
+		transform: rotateZ( 180deg ) translateX(123px) translateY(24px);
+	}
+	
+	100%
+	{
+		transform: rotateZ( 360deg ) translateX(123px) translateY(24px);
+	}
+	
+}
+
+.MinimapImage
+{
+	width: 5px;
+	height: 5px;
+	background-image: url("s2r://panorama/images/interface/minimap_creep_icon_psd.vtex");
+	background-position: center;
+	background-size: contain;
+	z-index: 0;
+}
+
+.MinimapImage.Enemy
+{
+	width: 8px;
+	height: 8px;
+	wash-color: red;
+}
+
+.MinimapImage.npc_dota_building_airlock_indicator
+{
+	width: 22px;
+	height: 22px;
+	background-image: url("s2r://panorama/images/interface/airlock_indicator_png.vtex");
+	background-position: center;
+	background-size: contain;
+	opacity: 1;
+	z-index: 1;
+	wash-color: #0f0;
+}
+
+.MinimapImage.npc_dota_cosmic_roshan
+{
+	width: 22px;
+	height: 22px;
+	background-image: url("s2r://panorama/images/hud/icon_roshan_psd.vtex");
+	background-position: center;
+	background-size: contain;
+	opacity: 1;
+	z-index: 10;
+	wash-color: rgb(194, 80, 255);
+}
+
+.MinimapImage.npc_dota_dark_carnival_capture_point
+{
+	width: 16px;
+	height: 16px;
+	background-image: url("s2r://panorama/images/interface/minimap_objective_capture_point_png.vtex");
+	background-position: center;
+	background-size: contain;
+	opacity: 1;
+	z-index: 10;
+	wash-color: #0f0;
+}
+
+.MinimapImage.npc_dota_dark_carnival_channel_outpost
+{
+	width: 16px;
+	height: 16px;
+	background-image: url("s2r://panorama/images/interface/minimap_objective_outpost_png.vtex");
+	background-position: center;
+	background-size: contain;
+	opacity: 1;
+	z-index: 10;
+	wash-color: #0f0;
+}
+
+.MinimapImage.npc_dota_dark_carnival_press_button
+{
+	width: 16px;
+	height: 16px;
+	background-image: url("s2r://panorama/images/interface/minimap_objective_button_png.vtex");
+	background-position: center;
+	background-size: contain;
+	opacity: 1;
+	z-index: 10;
+	wash-color: #0f0;
+}
+
+.MinimapImage.npc_dota_dark_carnival_escort_vip,.MinimapImage.npc_dota_dark_carnival_defend_vip
+{
+	width: 16px;
+	height: 16px;
+	background-image: url("s2r://panorama/images/interface/minimap_objective_vip_png.vtex");
+	background-position: center;
+	background-size: contain;
+	opacity: 1;
+	z-index: 10;
+	wash-color: #0f0;
+}
+
+.MinimapImage.npc_dota_dark_carnival_escort_waypoints
+{
+	width: 16px;
+	height: 16px;
+	background-image: url("s2r://panorama/images/interface/minimap_objective_rune_png.vtex");
+	background-position: center;
+	background-size: contain;
+	opacity: 1;
+	z-index: 10;
+	wash-color: #0f0;
+}
+
+.MinimapImage.npc_dota_dark_carnival_retrieval_object
+{
+	width: 16px;
+	height: 16px;
+	background-image: url("s2r://panorama/images/interface/minimap_objective_rune_png.vtex");
+	background-position: center;
+	background-size: contain;
+	opacity: 1;
+	z-index: 10;
+	wash-color: #0f0;
+}
+
+.MinimapImage.npc_dota_dark_carnival_rescue_prison
+{
+	width: 16px;
+	height: 16px;
+	background-image: url("s2r://panorama/images/interface/minimap_objective_prison_png.vtex");
+	background-position: center;
+	background-size: contain;
+	opacity: 1;
+	z-index: 10;
+	wash-color: #0f0;
+}
+
+.MinimapImage.npc_dota_pugna_nether_ward
+{
+	width: 16px;
+	height: 16px;
+	background-image: url("s2r://panorama/images/hud/reborn/ping_icon_enemyward_psd.vtex");
+	background-position: center;
+	background-size: contain;
+	opacity: 1;
+	z-index: 1;
+}
+
+.MinimapImage.Enemy.ConsideredHero
+{
+	width: 18px;
+	height: 18px;
+	background-image: url("s2r://panorama/images/interface/minimap_boss_icon_png.vtex");
+	wash-color: white;
+	background-position: center;
+	background-size: contain;
+	opacity: 1;
+	z-index: 1;
+}
+
+.MinimapImage.Enemy.Elite
+{
+	width: 21px;
+	height: 21px;
+	background-image: url("s2r://panorama/images/interface/minimap_boss_elite_icon_png.vtex");
+	animation-name: ElitePulse;
+	animation-duration: 1.5s;
+	animation-timing-function: linear;
+	animation-iteration-count: infinite;
+}
+
+.MinimapImage.Enemy.ConsideredHero.npc_dota_axe_automaton,.MinimapImage.Enemy.ConsideredHero.npc_dota_lich_automaton,.MinimapImage.Enemy.ConsideredHero.npc_dota_life_stealer_automaton,.MinimapImage.Enemy.ConsideredHero.npc_dota_morphling_automaton,.MinimapImage.Enemy.ConsideredHero.npc_dota_pugna_automaton,.MinimapImage.Enemy.ConsideredHero.npc_dota_sven_automaton,.MinimapImage.Enemy.ConsideredHero.npc_dota_tidehunter_automaton,.MinimapImage.Enemy.ConsideredHero.npc_dota_boss_cogliacci
+{
+	width: 24px;
+	height: 24px;
+	wash-color: none;
+	z-index: 2;
+}
+
+.MinimapImage.Enemy.ConsideredHero.npc_dota_axe_automaton
+{
+	background-image: url("s2r://panorama/images/heroes/icons/npc_dota_hero_axe_carnival_png.vtex");
+}
+
+.MinimapImage.Enemy.ConsideredHero.npc_dota_lich_automaton
+{
+	background-image: url("s2r://panorama/images/heroes/icons/npc_dota_hero_lich_carnival_png.vtex");
+}
+
+.MinimapImage.Enemy.ConsideredHero.npc_dota_life_stealer_automaton
+{
+	background-image: url("s2r://panorama/images/heroes/icons/npc_dota_hero_life_stealer_carnival_png.vtex");
+}
+
+.MinimapImage.Enemy.ConsideredHero.npc_dota_morphling_automaton
+{
+	background-image: url("s2r://panorama/images/heroes/icons/npc_dota_hero_morphling_carnival_png.vtex");
+}
+
+.MinimapImage.Enemy.ConsideredHero.npc_dota_pugna_automaton
+{
+	background-image: url("s2r://panorama/images/heroes/icons/npc_dota_hero_pugna_carnival_png.vtex");
+}
+
+.MinimapImage.Enemy.ConsideredHero.npc_dota_sven_automaton
+{
+	background-image: url("s2r://panorama/images/heroes/icons/npc_dota_hero_sven_carnival_png.vtex");
+}
+
+.MinimapImage.Enemy.ConsideredHero.npc_dota_tidehunter_automaton
+{
+	background-image: url("s2r://panorama/images/heroes/icons/npc_dota_hero_tidehunter_carnival_png.vtex");
+}
+
+.MinimapImage.Enemy.ConsideredHero.npc_dota_boss_cogliacci
+{
+	background-image: url("s2r://panorama/images/heroes/icons/npc_dota_hero_ringmaster_png.vtex");
+}
+
+.MinimapImage.Enemy.ConsideredHero.npc_dota_boss_aghanim
+{
+	width: 39px;
+	height: 33px;
+	background-image: url("s2r://panorama/images/interface/aghs_minimap_icon_png.vtex");
+	wash-color: none;
+	z-index: 2;
+}
+
+@keyframes 'ElitePulse'
+{
+	0%
+	{
+		img-shadow: 0px 0px 0px #a634ff;
+	}
+	
+	40%
+	{
+		img-shadow: 0px 0px 5px #a634ff;
+	}
+	
+	50%
+	{
+		img-shadow: 0px 0px 5px #b984e3;
+	}
+	
+	60%
+	{
+		img-shadow: 0px 0px 5px #a634ff;
+	}
+	
+	100%
+	{
+		img-shadow: 0px 0px 0px #a634ff;
+	}
+	
+}
+
+#OverlayMap DOTAHeroImage
+{
+	width: 20px;
+	height: 20px;
+	opacity: 1.5;
+	z-index: 2;
+}
+
+.OverlayMapCurtain
+{
+	width: 101px;
+	height: 201px;
+	vertical-align: bottom;
+	margin-bottom: 10px;
+	transition-property: width;
+	transition-duration: 1.2s;
+	transition-timing-function: cubic-bezier(0.85, 0, 0.15, 1);
+	visibility: collapse;
+}
+
+.OverlayMapCurtain.LeftCurtain
+{
+	horizontal-align: left;
+	margin-left: 10px;
+}
+
+.OverlayMapCurtain.RightCurtain
+{
+	horizontal-align: right;
+	margin-right: 78px;
+}
+
+.OverlayMapCurtainOpen .OverlayMapCurtain
+{
+	width: 0;
+}
+
+#EventSnippetContainer
+{
+	height: 100%;
+	padding-right: 120px;
+	background-color: gradient( radial, 0% 0%, 0% 0%, 100% 100%, from( #040405ff ), color-stop( 0.5, #040405bb ), to( #04040500 ) );
+	visibility: collapse;
+}
+
+.InEventRound #EventSnippetContainer
+{
+	visibility: visible;
+}
+
+.EventRoundPanel
+{
+	vertical-align: top;
+	width: 280px;
+	padding: 16px;
+	margin: 12px;
+	margin-top: 100px;
+	flow-children: down;
+	visibility: collapse;
+}
+
+.EventRoundPanel.EventRoundPopulated
+{
+	visibility: visible;
+}
+
+.EventRoundPanel .EventRoundTitleComtainer
+{
+	width: 104%;
+	overflow: noclip;
+	horizontal-align: center;
+	margin-top: 8px;
+	margin-bottom: -8px;
+}
+
+.EventRoundPanel .EventRoundTitleComtainer .EventRoundTitleBannerImage
+{
+	width: 100%;
+	border-width: 60px 40px 0px 40px;
+	border-image-slice: 100% 100px 0px 100px;
+	border-image-repeat: stretch;
+	border-image-source: url("s2r://panorama/images/events/dark_carnival/pve/hud/title_banner_dark_png.vtex");
+}
+
+.EventRoundPanel .EventRoundTitleComtainer .EventRoundTitle
+{
+	horizontal-align: center;
+	vertical-align: center;
+	y: -7px;
+	color: gradient( linear, 0% 10%, 0% 100%, from( #FFF2DF ), color-stop( 0.5, #CCBF9D ), to( #8c9cb4 ) );
+	font-family: titleFont;
+	font-weight: semi-bold;
+	font-size: 16px;
+	text-shadow: 0px 2px 8px 0 black;
+}
+
+.EventRoundPanel .EventRoundObjective
+{
+	width: 100%;
+	font-size: 15px;
+	line-height: 1.3;
+	font-family: titleFont;
+	color: #DDCDBB;
+	text-align: center;
+	text-shadow: 0px 1px 8px black;
+	margin: 0px 12px;
+}
+
+.EventRoundPanel .EventRoundSubtext
+{
+	width: 100%;
+	font-size: 14px;
+	color: #DDCDBB;
+	text-align: center;
+	text-shadow: 0px 1px 8px black;
+	margin: 0px 12px;
+	font-style: italics;
+}
+
+.EventRoundPanel .EventRoundSectionTitleContainer
+{
+	width: 100%;
+	margin: 12px 0px;
+}
+
+.EventRoundPanel .EventRoundSectionTitleContainer .RopeTile
+{
+	width: 100%;
+	height: 4px;
+	background-image: url("s2r://panorama/images/events/dark_carnival/pve/hud/rope_tile_png.vtex");
+	background-size: 8px 16px;
+	vertical-align: center;
+	box-shadow: inset 0px 0px 3px rgba(255, 246, 233, 0.005);
+	brightness: 2;
+}
+
+.EventRoundPanel .EventRoundSectionTitleContainer .BannerGromment
+{
+	width: 16px;
+	height: 16px;
+	background-image: url("s2r://panorama/images/events/dark_carnival/pve/hud/banner_grommet_png.vtex");
+	background-size: cover;
+	vertical-align: center;
+}
+
+.EventRoundPanel .EventRoundSectionTitleContainer .BannerGromment.Left
+{
+	margin-left: -4px;
+}
+
+.EventRoundPanel .EventRoundSectionTitleContainer .BannerGromment.Right
+{
+	horizontal-align: right;
+	margin-right: -4px;
+}
+
+.EventRoundPanel .EventRoundSectionTitleContainer .EventRoundSectionTitle
+{
+	horizontal-align: center;
+	vertical-align: center;
+	padding: 2px 10px 1px;
+	background-color: #131321;
+	border-radius: 16px;
+	border: 2px solid white;
+	border-brush: gradient( linear, 0% 00%, 0% 100%, from( #665033 ), to( #4A2F2B ) );
+	box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.6);
+	font-size: 14px;
+	text-transform: uppercase;
+	letter-spacing: 1px;
+	color: gradient( linear, 0% 00%, 0% 100%, from( #FFDFB7 ), to( #977656 ) );
+}
+
+.EventRoundPanel .EventRoundSection
+{
+	width: 100%;
+	flow-children: down;
+	margin: 0px 16px;
+}
+
+.EventRoundPanel #EventRoundScoreRows,.EventRoundPanel #EventRoundPlayerList
+{
+	width: 100%;
+	flow-children: down;
+}
+
+.EventRoundPanel .EventRoundGold
+{
+	width: 64px;
+	text-align: right;
+	vertical-align: center;
+	color: goldGradient;
+	letter-spacing: 0.5px;
+	font-family: monospaceNumbersFont;
+}
+
+.EventRoundPanel .EventRoundGold.ShowGoldIcon
+{
+	padding-right: 20px;
+	background-image: url("s2r://panorama/images/hud/reborn/gold_large_png.vtex");
+	background-size: contain;
+	background-repeat: no-repeat;
+	background-position: 100% 0%;
+}
+
+.EventRoundPanel .EventRoundTeamTotal
+{
+	width: 100%;
+	flow-children: right;
+	margin: 8px 0px 16px;
+}
+
+.EventRoundPanel .EventRoundTeamTotal .EventRoundTeamTotalLabel
+{
+	width: fill-parent-flow( 1.0 );
+	font-weight: semi-bold;
+	color: goldGradient;
+}
+
+.EventRoundPanel .EventRoundTeamTotal .EventRoundGold
+{
+	font-weight: semi-bold;
+	padding-right: 26px;
+	background-size: 22px;
+	width: fill-parent-flow( 1.0 );
+	height: 25px;
+	text-overflow: shrink;
+}
+
+.EventRoundPanel .EventRoundScoreRow
+{
+	width: 100%;
+	flow-children: right;
+}
+
+.EventRoundPanel .EventRoundScoreRow .EventRoundScoreItem
+{
+	width: fill-parent-flow( 1.0 );
+	font-size: 14px;
+	color: #d5bfa5e4;
+}
+
+.EventRoundPanel .EventRoundScoreRow .EventRoundGold
+{
+	font-size: 14px;
+}
+
+.EventRoundPanel .EventRoundScoreboardHeader
+{
+	width: 100%;
+	flow-children: right;
+	margin-bottom: 2px;
+}
+
+.EventRoundPanel .EventRoundScoreboardHeader .EventRoundGoldHeader
+{
+	width: fill-parent-flow( 1.0 );
+	text-align: right;
+	font-size: 14px;
+	color: #ffc870;
+}
+
+.EventRoundPanel .EventRoundPlayerRow
+{
+	width: 100%;
+	height: 32px;
+	flow-children: right;
+	background-color: gradient( linear, 0% 0%, 100% 0%, from( #ffe0bd02 ), to( #00000000 ) );
+	margin-bottom: 1px;
+	padding: 0px 4px;
+}
+
+.EventRoundPanel .EventRoundPlayerRow.LocalPlayer
+{
+	background-color: gradient( linear, 0% 0%, 100% 0%, from( #ffe0bd12 ), color-stop( 0.5, #ffe0bd09 ), to( #00000000 ) );
+}
+
+.EventRoundPanel .EventRoundPlayerRow .EventRoundPlayerFlag
+{
+	width: 24px;
+	height: 24px;
+	ignore-parent-flow: true;
+	background-size: contain;
+	vertical-align: middle;
+}
+
+.EventRoundPanel .EventRoundPlayerRow.FirstPlace .EventRoundPlayerFlag
+{
+	background-image: url("s2r://panorama/images/events/dark_carnival/pve/icons/leaderboard_flag_gold_png.vtex");
+}
+
+.EventRoundPanel .EventRoundPlayerRow.SecondPlace .EventRoundPlayerFlag
+{
+	background-image: url("s2r://panorama/images/events/dark_carnival/pve/icons/leaderboard_flag_silver_png.vtex");
+}
+
+.EventRoundPanel .EventRoundPlayerRow.ThirdPlace .EventRoundPlayerFlag
+{
+	background-image: url("s2r://panorama/images/events/dark_carnival/pve/icons/leaderboard_flag_bronze_png.vtex");
+}
+
+.EventRoundPanel .EventRoundPlayerRow.ForthPlace .EventRoundPlayerFlag
+{
+	background-image: url("s2r://panorama/images/events/dark_carnival/pve/icons/leaderboard_flag_red_png.vtex");
+}
+
+.EventRoundPanel .EventRoundPlayerRow .EventRoundPlayerRank
+{
+	width: 24px;
+	color: white;
+	text-shadow: 0px 1px 6px black;
+	vertical-align: center;
+	text-align: center;
+	font-size: 14px;
+	font-weight: semi-bold;
+}
+
+.EventRoundPanel .EventRoundPlayerRow #HeroIcon
+{
+	width: 24px;
+	height: 24px;
+	vertical-align: center;
+	texture-sampling: point;
+	margin-left: 4px;
+}
+
+.EventRoundPanel .EventRoundPlayerRow .EventRoundPlayerName
+{
+	width: fill-parent-flow( 1.0 );
+	margin-left: 4px;
+	vertical-align: center;
+	font-size: 16px;
+	text-overflow: ellipsis;
+	color: #DDCDBB;
+	text-shadow: 0px 1px 8px black;
+}
+
+#AscensionLevelEntry
+{
+	width: 50px;
+}
+
+.RoundSummaryOuterContainer
+{
+	flow-children: right;
+	margin-left: 18px;
+	vertical-align: center;
+	horizontal-align: left;
+	margin-bottom: 120px;
+	transform: translateX(-500px);
+	transition-property: transform;
+	transition-duration: 0.2s;
+	transition-timing-function: ease-in-out;
+}
+
+.HUDFlipped .RoundSummaryOuterContainer
+{
+	horizontal-align: right;
+	flow-children: left;
+	margin-left: 0px;
+	margin-right: 18px;
+	transform: translateX(500px);
+}
+
+.RoundSummaryOuterContainer.Show
+{
+	transform: translateX(0px);
+}
+
+.RoundSummaryOuterContainer #RoundSummary .RoundSummaryContainer
+{
+	width: 480px;
+	padding-top: 18px;
+	padding-bottom: 24px;
+	vertical-align: center;
+	flow-children: down;
+}
+
+.RoundSummaryOuterContainer #RoundSummary .RoundSummaryContainer .RoundSummaryBackground
+{
+	width: 100%;
+	height: 100%;
+	ignore-parent-flow: true;
+	z-index: -1;
+	margin: 68px 0px;
+}
+
+.RoundSummaryOuterContainer #RoundSummary .RoundSummaryContainer .RoundSummaryBackground .RoundSummaryBackgroundImage
+{
+	width: 100%;
+	height: 100%;
+	background-color: #2C2233;
+	opacity-mask: url("s2r://panorama/images/events/dark_carnival/pve/hud/round_summary_background_mask_png.vtex");
+}
+
+.RoundSummaryOuterContainer #RoundSummary .RoundSummaryContainer .RoundSummaryBackground .RoundSummaryBackgroundTexture
+{
+	width: 100%;
+	height: 100%;
+	background-image: url("s2r://panorama/images/events/dark_carnival/textures/texture_woodgrain_png.vtex");
+	opacity-mask: url("s2r://panorama/images/events/dark_carnival/pve/hud/round_summary_background_mask_png.vtex");
+	background-size: 400px;
+	-s2-mix-blend-mode: overlay;
+}
+
+.RoundSummaryOuterContainer #RoundSummary .RoundSummaryContainer .RoundSummaryBackground .RoundSummaryBorder
+{
+	width: 100%;
+	height: 100%;
+	border-image-source: url("s2r://panorama/images/events/dark_carnival/pve/hud/round_summary_border_png.vtex");
+	border-width: 60px;
+	border-image-slice: 120px;
+}
+
+.RoundSummaryOuterContainer #RoundSummary .RoundSummaryContainer .RoundSummaryBackground .BackgroundPatternContainer
+{
+	vertical-align: bottom;
+	width: 100%;
+	height: 100%;
+	ignore-parent-flow: true;
+	opacity-brush: gradient( radial, 50% 100%, 0% 0%, 75% 100%, from( #ffffff ), color-stop( 0.5, #ffffff68 ), to( #ffffff00 ) );
+	opacity: 0.1;
+}
+
+.RoundSummaryOuterContainer #RoundSummary .RoundSummaryContainer .RoundSummaryBackground .BackgroundPatternContainer .BackgroundPattern
+{
+	horizontal-align: center;
+	overflow: noclip;
+	width: 220%;
+	height: 220%;
+	y: 10%;
+	wash-color: #755e8f;
+	animation-name: none;
+	animation-duration: 120s;
+	animation-timing-function: linear;
+	animation-iteration-count: infinite;
+}
+
+.Show.RoundSummaryOuterContainer #RoundSummary .RoundSummaryContainer .RoundSummaryBackground .BackgroundPatternContainer .BackgroundPattern
+{
+	animation-name: SpinBackgroundPattern;
+}
+
+.RoundSummaryOuterContainer #RoundSummary .RoundSummaryContainer .RoundSummaryGears
+{
+	width: 300px;
+	horizontal-align: center;
+}
+
+.RoundSummaryOuterContainer #RoundSummary .RoundSummaryContainer .RoundSummaryGears.Bottom
+{
+	transform: scaleY( -1 );
+}
+
+.RoundSummaryOuterContainer #RoundSummary .RoundSummaryContainer .SmallCog
+{
+	horizontal-align: center;
+	vertical-align: bottom;
+	ignore-parent-flow: true;
+	z-index: 1;
+	width: 56px;
+	margin-bottom: 44px;
+}
+
+.RoundSummaryOuterContainer #RoundSummary .RoundSummaryContainer .RoundSummaryTitleComtainer
+{
+	overflow: noclip;
+	horizontal-align: center;
+	margin-top: 44px;
+	ignore-parent-flow: true;
+}
+
+.RoundSummaryOuterContainer #RoundSummary .RoundSummaryContainer .RoundSummaryTitleComtainer .RoundSummaryBannerImage
+{
+	width: 100%;
+	border-width: 68px 40px 0px 40px;
+	border-image-slice: 100% 100px 0px 100px;
+	border-image-repeat: stretch;
+	border-image-source: url("s2r://panorama/images/events/dark_carnival/pve/hud/title_banner_dark_png.vtex");
+}
+
+.RoundSummaryOuterContainer #RoundSummary .RoundSummaryContainer .RoundSummaryTitleComtainer .RoundSummaryStage
+{
+	horizontal-align: center;
+	vertical-align: center;
+	y: -7px;
+	margin: 0px 56px;
+	color: gradient( linear, 0% 00%, 0% 100%, from( #FFDFB7 ), to( #977656 ) );
+	font-size: 18px;
+	letter-spacing: 1.5px;
+	font-weight: semi-bold;
+	text-transform: uppercase;
+	text-shadow: 0px 2px 12px 4 black;
+}
+
+.RoundSummaryOuterContainer #RoundSummary .RoundSummaryContainer .RoundSummaryContents
+{
+	width: 100%;
+	flow-children: down;
+	padding: 48px 32px;
+}
+
+.RoundSummaryOuterContainer #RoundSummary .RoundSummaryContainer .RoundSummaryTitle
+{
+	horizontal-align: center;
+	width: 100%;
+	line-height: 1.1;
+	text-transform: uppercase;
+	horizontal-align: center;
+	vertical-align: center;
+	color: gradient( linear, 0% 10%, 0% 100%, from( #FFF2DF ), color-stop( 0.5, #CCBF9D ), to( #8c9cb4 ) );
+	text-shadow: 0px 2px 12px rgba(0, 0, 0, 0.8);
+	text-align: center;
+	font-weight: semi-bold;
+	font-size: 36px;
+	text-overflow: shrink;
+	font-family: titleFont;
+}
+
+.RoundSummaryOuterContainer #RoundSummary .RoundSummaryContainer .RewardContainerTitle
+{
+	color: rgba(255, 255, 255, 0.8);
+	text-transform: uppercase;
+	text-shadow: 0px 0px 12px 0 #ffd98c3f;
+	horizontal-align: center;
+	text-align: center;
+	font-size: 24px;
+	text-overflow: shrink;
+	font-family: titleFont;
+	letter-spacing: 1.5px;
+}
+
+.RoundSummaryOuterContainer #RoundSummary .RoundSummaryContainer #BonusSection
+{
+	width: 100%;
+	flow-children: down;
+}
+
+.RoundSummaryOuterContainer #RoundSummary .RoundSummaryContainer #BonusSection .InnerPanelBackground
+{
+	margin-top: 14px;
+}
+
+.RoundSummaryOuterContainer #RoundSummary .RoundSummaryContainer #BonusSection .BonusRewardsTitle
+{
+	horizontal-align: center;
+	padding: 2px 16px 3px;
+	background-color: #131321;
+	border-radius: 16px;
+	border: 2px solid white;
+	border-brush: gradient( linear, 0% 00%, 0% 100%, from( #665033 ), to( #4A2F2B ) );
+	box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.6);
+	color: gradient( linear, 0% 00%, 0% 100%, from( #FFDFB7 ), to( #977656 ) );
+}
+
+.RoundSummaryOuterContainer #RoundSummary .RoundSummaryContainer.NoBonusRows #BonusSection
+{
+	visibility: collapse;
+}
+
+.RoundSummaryOuterContainer #RoundSummary .RoundSummaryContainer .SummaryRowsContainer
+{
+	flow-children: down;
+	horizontal-align: center;
+	margin: 8px 32px 12px;
+	width: 100%;
+}
+
+.RoundSummaryOuterContainer #RoundSummary .RoundSummaryContainer .SummaryRowsContainer .SummaryRow
+{
+	width: 100%;
+	padding: 4px;
+	flow-children: right;
+}
+
+.RoundSummaryOuterContainer #RoundSummary .RoundSummaryContainer .SummaryRowsContainer .SummaryRow Label
+{
+	text-shadow: 0px 2px 12px rgba(0, 0, 0, 0.8);
+	text-overflow: shrink;
+	vertical-align: center;
+}
+
+.RoundSummaryOuterContainer #RoundSummary .RoundSummaryContainer .SummaryRowsContainer .SummaryRow .SummaryRowTitle
+{
+	width: fill-parent-flow(1);
+	color: #DDCDBB;
+}
+
+.RoundSummaryOuterContainer #RoundSummary .RoundSummaryContainer .SummaryRowsContainer .SummaryRow .SummaryRowQuantity
+{
+	min-width: 60px;
+	text-align: right;
+	font-weight: semi-bold;
+	visibility: collapse;
+}
+
+.RoundSummaryOuterContainer #RoundSummary .RoundSummaryContainer .SummaryRowsContainer .SummaryRow.HasQuantity .SummaryRowQuantity
+{
+	visibility: visible;
+}
+
+.RoundSummaryOuterContainer #RoundSummary .RoundSummaryContainer .SummaryRowsContainer .SummaryRow .SummaryRowStars
+{
+	flow-children: right;
+	vertical-align: center;
+}
+
+.RoundSummaryOuterContainer #RoundSummary .RoundSummaryContainer .SummaryRowsContainer .SummaryRow .SummaryRowStars .SummaryStar
+{
+	width: 28px;
+	height: 28px;
+	margin-right: 4px;
+	background-image: url("s2r://panorama/images/events/dark_carnival/pve/hud/completion_star_off_png.vtex");
+	background-size: contain;
+	background-repeat: no-repeat;
+	background-position: center;
+	brightness: 1.5;
+}
+
+.RoundSummaryOuterContainer #RoundSummary .RoundSummaryContainer .SummaryRowsContainer .SummaryRow .SummaryRowStars .SummaryStar.Achieved
+{
+	background-image: url("s2r://panorama/images/events/dark_carnival/pve/hud/completion_star_on_png.vtex");
+	animation-name: StarAppearAnimation;
+	animation-duration: 0.2s;
+	animation-iteration-count: 1;
+}
+
+.RoundSummaryOuterContainer #RoundSummary .RoundSummaryContainer .SummaryRowsContainer .SummaryRow .SummaryRowAmount
+{
+	flow-children: right;
+	margin-left: 16px;
+}
+
+.RoundSummaryOuterContainer #RoundSummary .RoundSummaryContainer .SummaryRowsContainer .SummaryRow .SummaryRowAmount .CurrencyIcon
+{
+	width: 28px;
+	height: 28px;
+	margin-right: 4px;
+	margin-bottom: -1px;
+	vertical-align: center;
+}
+
+.RoundSummaryOuterContainer #RoundSummary .RoundSummaryContainer .SummaryRowsContainer .SummaryRow .SummaryRowAmount .AmountText
+{
+	font-weight: semi-bold;
+}
+
+.RoundSummaryOuterContainer #RoundSummary .RoundSummaryContainer .SummaryRowsContainer .SummaryRow.NoAmount .SummaryRowAmount
+{
+	visibility: collapse;
+}
+
+.RoundSummaryOuterContainer #RoundSummary .RoundSummaryContainer .SummaryRowsContainer .SummaryRow.NegativeAmount .SummaryRowAmount
+{
+	wash-color: #808080;
+}
+
+.RoundSummaryOuterContainer #RoundSummary .RoundSummaryContainer .SummaryRowsContainer .SummaryRow.TotalRow
+{
+	margin-top: 4px;
+	padding: 12px 0px;
+	border-top: 1px solid rgba(255, 237, 205, 0.05);
+}
+
+.RoundSummaryOuterContainer #RoundSummary .RoundSummaryContainer .SummaryRowsContainer .SummaryRow.TotalRow Label
+{
+	font-size: 22px;
+	letter-spacing: 1px;
+	text-shadow: 0px 2px 8px black;
+	text-transform: uppercase;
+}
+
+.RoundSummaryOuterContainer #RoundSummary .RoundSummaryContainer .SummaryRowsContainer .SummaryRow.TotalRow .SummaryRowAmount .AmountText
+{
+	font-weight: bold;
+}
+
+.RoundSummaryOuterContainer #RoundSummary .RoundSummaryContainer #RewardsContainer
+{
+	horizontal-align: center;
+	width: 500px;
+	margin-top: 16px;
+	flow-children: down;
+}
+
+.RoundSummaryOuterContainer #RoundSummary .RoundSummaryContainer #RewardsContainer .RewardAmountsRow
+{
+	horizontal-align: center;
+	flow-children: right;
+	margin-top: 4px;
+}
+
+.RoundSummaryOuterContainer #RoundSummary .RoundSummaryContainer #RewardsContainer .RewardAmountsRow Label
+{
+	text-shadow: 0px 2px 12px black;
+}
+
+.RoundSummaryOuterContainer #RoundSummary .RoundSummaryContainer #RewardsContainer .GoldRewardsContainer
+{
+	horizontal-align: center;
+	flow-children: right;
+	height: 40px;
+}
+
+.RoundSummaryOuterContainer #RoundSummary .RoundSummaryContainer #RewardsContainer .GoldRewardsContainer .GoldText
+{
+	vertical-align: center;
+	font-size: 28px;
+	font-weight: semi-bold;
+	margin-left: 4px;
+}
+
+.RoundSummaryOuterContainer #RoundSummary .RoundSummaryContainer #RewardsContainer .GoldRewardsContainer .CurrencyIcon
+{
+	img-shadow: 0px 2px 12px black;
+}
+
+.RoundSummaryOuterContainer #RoundSummary .RoundSummaryContainer #RewardsContainer .GoldRewardsContainer .TicketText
+{
+	color: obolsGradient;
+}
+
+.RoundSummaryOuterContainer #RoundSummary .RoundSummaryContainer #RewardsContainer .TicketRewardsContainer
+{
+	margin-left: 32px;
+}
+
+.RoundSummaryOuterContainer #RoundSummary .RoundSummaryContainer #RewardsContainer.NoTickets .TicketRewardsContainer
+{
+	visibility: collapse;
+}
+
+.SectionDivider
+{
+	width: 100%;
+	height: 1px;
+	background-color: gradient( linear, 0% 0%, 100% 0%, from( rgba(255, 255, 255, 0) ), color-stop( 0.3, rgb(255, 255, 255) ), color-stop( 0.7, rgb(255, 255, 255) ), to( rgba(255, 255, 255, 0) ) );
+	wash-color: rgb(255, 230, 193);
+	opacity: 0.05;
+	transition-property: opacity;
+	transition-duration: 0.15s;
+	transition-timing-function: ease-out;
+}
+
+.TitleAppearAnimation
+{
+	animation-name: TitleAppearAnimation;
+	animation-duration: 0.2s;
+	animation-iteration-count: 1;
+	animation-fill-mode: forwards;
+}
+
+@keyframes 'TitleAppearAnimation'
+{
+	0%
+	{
+		transform: scale3d(1.6, 1.6, 1);
+	}
+	
+	100%
+	{
+		transform: scale3d(1, 1, 1);
+	}
+	
+}
+
+@keyframes 'SpinBackgroundPattern'
+{
+	0%
+	{
+		transform: rotateZ( 0deg );
+	}
+	
+	50%
+	{
+		transform: rotateZ( -180deg );
+	}
+	
+	100%
+	{
+		transform: rotateZ( -360deg );
+	}
+	
+}
+
+.Hidden
+{
+	opacity: 0;
+}
+
+.ScoreRowAppearAnimation
+{
+	animation-name: ScoreRowAppearAnimation;
+	animation-duration: 0.2s;
+	animation-iteration-count: 1;
+	animation-fill-mode: forwards;
+}
+
+@keyframes 'ScoreRowAppearAnimation'
+{
+	0%
+	{
+		transform: translateX(-300px);
+	}
+	
+	100%
+	{
+		transform: translateX(0px);
+	}
+	
+}
+
+@keyframes 'LevelWonStarFilled'
+{
+	0%
+	{
+		transform: scale3d(1, 1, 1) rotateZ(0deg);
+		brightness: 1;
+	}
+	
+	50%
+	{
+		transform: scale3d(1.1, 1.1, 1) rotateZ(180deg);
+		brightness: 1.5;
+	}
+	
+	100%
+	{
+		transform: scale3d(1, 1, 1) rotateZ(360deg);
+		brightness: 2;
+	}
+	
+}
+
+@keyframes 'StarAppearAnimation'
+{
+	0%
+	{
+		transform: scale3d(1.3, 1.3, 1);
+	}
+	
+	100%
+	{
+		transform: scale3d(1, 1, 1);
+	}
+	
+}
+
+#ControlPanelSlideThumbContainer
+{
+	width: 40px;
+	height: 200px;
+	vertical-align: middle;
+}
+
+#ControlPanelSlideThumb
+{
+	width: 40px;
+	height: 120px;
+	vertical-align: middle;
+	transform: translateX( 0px );
+	background-color: gradient( linear, 0% 0%, 100% 0%, from( #1c1622 ), color-stop( 0.9, #383048 ), to( #110d19 ) );
+	border-top-right-radius: 8px;
+	border-bottom-right-radius: 8px;
+	border: 1px solid white;
+	border-left: 0px;
+	border-brush: gradient( linear, 0% 0%, 0% 100%, from( #d2c192 ), color-stop( 0.05, #67523e ), to( #8f7760 ) );
+	box-shadow: #000000AA 0px 2px 12px -1px;
+	transition-property: brightness;
+	transition-duration: 0.1s;
+}
+
+#ControlPanelSlideThumb:hover
+{
+	brightness: 2;
+}
+
+.Show #ControlPanelSlideThumb
+{
+	background-color: gradient( linear, 0% 0%, 100% 0%, from( #221c16 ), color-stop( 0.9, #483c30 ), to( #19130d ) );
+}
+
+.HUDFlipped #ControlPanelSlideThumbContainer
+{
+	transform: scaleX(-1);
+}
+
+.RightArrowButtonIcon
+{
+	width: 26px;
+	height: 26px;
+	vertical-align: middle;
+	horizontal-align: center;
+	background-image: url("s2r://panorama/images/control_icons/24px/chevron_fancy_left.vsvg");
+	background-size: contain;
+	background-repeat: no-repeat;
+	wash-color: #d9c5a8;
+	img-shadow: 0px 1px 8px rgba(0, 0, 0, 0.6);
+	transition-property: transform, wash-color;
+	transition-delay: 0.0s;
+	transition-duration: 0.1s;
+	transition-timing-function: ease-in-out;
+	transform: rotateZ(180deg);
+}
+
+.Show .RightArrowButtonIcon
+{
+	transform: none;
+}
+
+.Show .RightArrowButtonIcon:hover
+{
+	transform: none;
+}
+
+.InvalidDropTarget #DropTargetHighlight
+{
+	opacity: 0.3;
+	wash-color: #ff6b6b;
+}
+
+#OptionalObjective
+{
+	horizontal-align: center;
+}
+
+.BossOverheadMeterContainer
+{
+	width: 100%;
+	height: 100%;
+	flow-children: none;
+}
+
+.BossOverheadMeter .BossOverheadMeterLabel
+{
+	visibility: collapse;
+	horizontal-align: center;
+	vertical-align: middle;
+	font-size: 12px;
+	font-weight: bold;
+	text-transform: uppercase;
+	letter-spacing: 1px;
+	color: white;
+	text-shadow: 0px 0px 4px 2 #000000;
+}
+
+.BossOverheadMeter .BossOverheadMeterBarContainer
+{
+	width: 256px;
+	height: 15px;
+	horizontal-align: center;
+}
+
+.BossOverheadMeter #BossOverheadMeterBar,.BossOverheadMeter .BossOverheadMeterBackground,.BossOverheadMeter .BossOverheadMeterForground
+{
+	width: 100%;
+	height: 100%;
+}
+
+.BossOverheadMeter .BossOverheadMeterBackground
+{
+	background-image: url("s2r://panorama/images/events/dark_carnival/pve/hud/staggerbar_background_png.vtex");
+	background-size: 100% 100%;
+}
+
+.BossOverheadMeter #BossOverheadMeterBar
+{
+	background-color: none;
+	border-radius: 0px;
+	opacity-mask: url("s2r://panorama/images/events/dark_carnival/pve/hud/staggerbar_mask_png.vtex");
+}
+
+.BossOverheadMeter .BossOverheadMeterForground
+{
+	background-image: url("s2r://panorama/images/events/dark_carnival/pve/hud/staggerbar_forground_png.vtex");
+	background-size: 100% 100%;
+}
+
+.BossOverheadMeter.Hidden
+{
+	visibility: collapse;
+}
+
+.BossOverheadMeter.Stagger
+{
+	margin-top: -28px;
+}
+
+.BossOverheadMeter.Stagger .StaggerLabel,.BossOverheadMeter.Rage .RageLabel
+{
+	visibility: visible;
+}
+
+#BossOverheadMeterBar_Left
+{
+	background-image: url("s2r://panorama/images/events/dark_carnival/pve/hud/bosshealthbar_fill_png.vtex");
+	background-size: 4px 8px;
+	wash-color: #ffad32;
+	background-position: center;
+	brightness: 4;
+}
+
+.BossOverheadMeter.Full #BossOverheadMeterBar_Left
+{
+	wash-color: #ff3932;
+}
+
+.BossOverheadMeter.Rage .RageLabel
+{
+	color: #ff5a4a;
+	text-shadow: 0px 0px 6px 2 #6a0000;
+}
+
+.BossOverheadMeter.Rage .BossOverheadMeterBackground
+{
+	background-image: none;
+	background-color: gradient( linear, 0% 0%, 0% 100%, from( #0e0202 ), to( #320606 ) );
+	border-radius: 3px;
+	box-shadow: 0px 0px 6px 0px #000000cc;
+}
+
+.BossOverheadMeter.Rage #BossOverheadMeterBar
+{
+	opacity-mask: none;
+	border-radius: 3px;
+}
+
+.BossOverheadMeter.Rage #BossOverheadMeterBar_Left
+{
+	background-image: none;
+	background-color: gradient( linear, 0% 0%, 0% 100%, from( #e8402c ), to( #6e0606 ) );
+	wash-color: #ffffff;
+	brightness: 1;
+	border-radius: 3px;
+}
+
+.BossOverheadMeter.Rage .BossOverheadMeterForground
+{
+	background-image: none;
+	border: 1px solid #8c1a12;
+	border-radius: 3px;
+}
+
+.BossOverheadMeter.Rage.Full .RageLabel
+{
+	color: #fff4e8;
+	text-shadow: 0px 0px 4px 2 #000000;
+}
+
+.BossOverheadMeter.Rage.Full .BossOverheadMeterBackground
+{
+	background-color: gradient( linear, 0% 0%, 0% 100%, from( #050000 ), to( #1a0202 ) );
+}
+
+.BossOverheadMeter.Rage.Full #BossOverheadMeterBar_Left
+{
+	background-color: gradient( linear, 0% 0%, 0% 100%, from( #ffb070 ), color-stop( 0.35, #d8200f ), to( #380202 ) );
+}
+
+.BossOverheadMeter.Rage.Full .BossOverheadMeterForground
+{
+	border: 1px solid #ffb070;
+	animation-name: BossOverheadMeterRagePulse;
+	animation-duration: 0.6s;
+	animation-timing-function: ease-in-out;
+	animation-iteration-count: infinite;
+	animation-direction: alternate;
+}
+
+@keyframes 'BossOverheadMeterRagePulse'
+{
+	0%
+	{
+		box-shadow: 0px 0px 4px 0px #a0080040;
+	}
+	
+	100%
+	{
+		box-shadow: 0px 0px 12px 2px #c00a0060;
+	}
+	
+}
+
+.StolenItemContainer
+{
+	width: 100%;
+	height: 100%;
+	flow-children: none;
+}
+
+.StolenItemIndicator
+{
+	flow-children: down;
+	padding-bottom: 36px;
+}
+
+.StolenItemIndicator.Hidden
+{
+	visibility: collapse;
+}
+
+.StolenItems
+{
+	flow-children: right;
+	horizontal-align: center;
+}
+
+.StolenItemIcon
+{
+	width: 44px;
+	height: 32px;
+	margin: 0px 2px;
+	border: 1px solid #e8b33a;
+	border-radius: 3px;
+	background-color: #000000cc;
+	box-shadow: 0px 0px 8px #c0392bcc;
+}
+
+.StolenItemIcon #ItemImage
+{
+	width: 100%;
+	height: 100%;
+}
+
+.AscensionLevelContainer
+{
+	flow-children: right;
+	margin-top: 50px;
+	margin-left: -1px;
+}
+
+.AscensionLevelContainer .AscensionLevelBackground
+{
+	ignore-parent-flow: true;
+	width: 100%;
+	height: 28px;
+	margin-top: 4px;
+	vertical-align: center;
+	background-color: gradient( linear, 0% 0%, 100% 100%, from( #4e4435d6 ), color-stop( 0.7, #242018b5 ), to( #00000000 ) );
+	border: 1px solid black;
+	border-brush: gradient( linear, 0% 0%, 100% 0%, from( #000000 ), color-stop( 0.7, #000000b4 ), to( #00000000 ) );
+}
+
+.AscensionLevelContainer .AscensionLevelBadge
+{
+	vertical-align: center;
+	margin-left: 10px;
+	margin-right: 2px;
+	margin-top: 4px;
+}
+
+.AscensionLevelContainer .AscensionLabelContainer
+{
+	vertical-align: center;
+	padding-right: 48px;
+}
+
+.AscensionLevelContainer .AscensionLabelContainer .AscensionLabel
+{
+	color: gradient( linear, 0% 0%, 100% 0%, from( #ffd3c49c ), to( #c1965a80 ) );
+	text-shadow: 0px 0px 0px 3 rgba(0, 0, 0, 0.4);
+	font-size: 13px;
+}
+
+.AscensionLevelContainer .AscensionLabelContainer .AscensionLabel.Shadow
+{
+	text-shadow: 0px 2px 12px black;
+}
+
+.ObjectivesContainer
+{
+	vertical-align: top;
+	flow-children: down;
+	padding: 130px 100px 300px 16px;
+	background-color: gradient( radial, 0% 0%, 0% 0%, 100% 100%, from( #000000e1 ), color-stop( 0.6, #000000c9 ), color-stop( 0.8, #0000008d ), to( #00000000 ) );
+}
+
+.ObjectivesContainer.NoObjectives
+{
+	visibility: collapse;
+}
+
+.OptionalObjectivesContainer
+{
+	margin-top: 32px;
+}
+
+.StageObjectivesContainer,.OptionalObjectivesContainer
+{
+	width: 280px;
+	vertical-align: top;
+	flow-children: down;
+	visibility: collapse;
+}
+
+.StageObjectivesContainer.Visible,.OptionalObjectivesContainer.Visible
+{
+	visibility: visible;
+}
+
+.StageObjectivesContainer .StageObjectiveList,.OptionalObjectivesContainer .StageObjectiveList
+{
+	width: 100%;
+	flow-children: down;
+}
+
+.StageObjectivesContainer .StageObjectivesTitle,.OptionalObjectivesContainer .StageObjectivesTitle
+{
+	color: gradient( linear, 0% 00%, 0% 100%, from( #FFDFB7 ), to( #977656 ) );
+	font-weight: semi-bold;
+	margin-bottom: 2px;
+	text-shadow: 0px 2px 8px black;
+	margin-left: 6px;
+	letter-spacing: 1.5px;
+}
+
+.StageObjectivesContainer .StageObjective,.OptionalObjectivesContainer .StageObjective
+{
+	flow-children: right;
+	width: 100%;
+	margin-bottom: -10px;
+}
+
+.StageObjectivesContainer .StageObjective .StageObjectiveIconContainer,.OptionalObjectivesContainer .StageObjective .StageObjectiveIconContainer
+{
+	margin-right: -22px;
+	vertical-align: center;
+	z-index: 1;
+}
+
+.StageObjectivesContainer .StageObjective .StageObjectiveIconContainer .StageObjectiveIconBackground,.OptionalObjectivesContainer .StageObjective .StageObjectiveIconContainer .StageObjectiveIconBackground
+{
+	width: 50px;
+	height: width-percentage(100%);
+	background-image: url("s2r://panorama/images/events/dark_carnival/pve/hud/objective_icon_background_png.vtex");
+	background-size: cover;
+	img-shadow: 0px 4px 12px rgba(0, 0, 0, 0.6);
+	wash-color: #aa87ed;
+}
+
+.StageObjectivesContainer .StageObjective .StageObjectiveIconContainer .StageObjectiveIcon,.OptionalObjectivesContainer .StageObjective .StageObjectiveIconContainer .StageObjectiveIcon
+{
+	horizontal-align: center;
+	vertical-align: center;
+	width: 48px;
+	height: width-percentage(100%);
+	background-size: cover;
+	opacity-mask: url("s2r://panorama/images/events/dark_carnival/pve/hud/objective_icon_mask_png.vtex");
+}
+
+.StageObjectivesContainer .StageObjective.DarkCarnival_StageObjective_TalkToEventNPC .StageObjectiveIcon,.OptionalObjectivesContainer .StageObjective.DarkCarnival_StageObjective_TalkToEventNPC .StageObjectiveIcon
+{
+	background-image: url("s2r://panorama/images/events/dark_carnival/pve/icons/objective_icon_npc_png.vtex");
+}
+
+.StageObjectivesContainer .StageObjective.DarkCarnival_StageObjective_GoShopping .StageObjectiveIcon,.OptionalObjectivesContainer .StageObjective.DarkCarnival_StageObjective_GoShopping .StageObjectiveIcon
+{
+	background-image: url("s2r://panorama/images/events/dark_carnival/pve/icons/objective_icon_shop_png.vtex");
+}
+
+.StageObjectivesContainer .StageObjective.DarkCarnival_StageObjective_ClaimDoorPrize .StageObjectiveIcon,.OptionalObjectivesContainer .StageObjective.DarkCarnival_StageObjective_ClaimDoorPrize .StageObjectiveIcon
+{
+	background-image: url("s2r://panorama/images/events/dark_carnival/pve/icons/objective_icon_clown_png.vtex");
+}
+
+.StageObjectivesContainer .StageObjective.DarkCarnival_StageObjective_StandOnPressurePlate .StageObjectiveIcon,.OptionalObjectivesContainer .StageObjective.DarkCarnival_StageObjective_StandOnPressurePlate .StageObjectiveIcon
+{
+	background-image: url("s2r://panorama/images/events/dark_carnival/pve/icons/objective_icon_button_png.vtex");
+}
+
+.StageObjectivesContainer .StageObjective.DarkCarnival_StageObjective_Survive .StageObjectiveIcon,.OptionalObjectivesContainer .StageObjective.DarkCarnival_StageObjective_Survive .StageObjectiveIcon
+{
+	background-image: url("s2r://panorama/images/events/dark_carnival/pve/icons/objective_icon_survive_png.vtex");
+}
+
+.StageObjectivesContainer .StageObjective.DarkCarnival_StageObjective_DefeatBoss .StageObjectiveIcon,.OptionalObjectivesContainer .StageObjective.DarkCarnival_StageObjective_DefeatBoss .StageObjectiveIcon
+{
+	background-image: url("s2r://panorama/images/events/dark_carnival/pve/icons/objective_icon_boss_png.vtex");
+}
+
+.StageObjectivesContainer .StageObjective.DarkCarnival_StageObjective_GetBackstage .StageObjectiveIcon,.OptionalObjectivesContainer .StageObjective.DarkCarnival_StageObjective_GetBackstage .StageObjectiveIcon
+{
+	background-image: url("s2r://panorama/images/events/dark_carnival/pve/icons/objective_icon_backstage_png.vtex");
+}
+
+.StageObjectivesContainer .StageObjective .StageObjectiveLabel,.OptionalObjectivesContainer .StageObjective .StageObjectiveLabel
+{
+	width: fill-parent-flow(1);
+	padding: 5px 0px 5px;
+	padding-left: 26px;
+	vertical-align: center;
+	background-color: gradient( linear, 50% 0%, 100% 0%, from( #453778d8 ), to( #46358900 ) );
+	border: 1px solid black;
+	border-brush: gradient( linear, 50% 0%, 100% 0%, from( #000000 ), to( #00000000 ) );
+	font-family: titleFont;
+	color: white;
+	text-shadow: 0px 0px 12px 0 #ffd98c7d;
+	transition-property: background-color, color, text-shadow;
+	transition-duration: 0.1s;
+}
+
+.StageObjectivesContainer .StageObjective .StageObjectiveCompletedIcon,.OptionalObjectivesContainer .StageObjective .StageObjectiveCompletedIcon
+{
+	horizontal-align: center;
+	vertical-align: center;
+	width: 20px;
+	img-shadow: 0px 2px 8px black;
+	opacity-brush: gradient( linear, 0% 0%, 0% 100%, from( winnerGreen ), to( winnerGreenLow ) );
+	opacity: 0;
+}
+
+.StageObjectivesContainer .StageObjective .StageObjectiveFailedIcon,.OptionalObjectivesContainer .StageObjective .StageObjectiveFailedIcon
+{
+	horizontal-align: center;
+	vertical-align: center;
+	width: 18px;
+	img-shadow: 0px 2px 8px black;
+	opacity-brush: gradient( linear, 0% 0%, 0% 100%, from( loserRed ), to( rgb(155, 21, 21) ) );
+	opacity: 0;
+}
+
+.StageObjectivesContainer .StageObjective.Complete,.OptionalObjectivesContainer .StageObjective.Complete
+{
+	z-index: -1;
+}
+
+.StageObjectivesContainer .StageObjective.Complete .StageObjectiveIconBackground,.OptionalObjectivesContainer .StageObjective.Complete .StageObjectiveIconBackground
+{
+	wash-color: #29834f;
+}
+
+.StageObjectivesContainer .StageObjective.Complete .StageObjectiveLabel,.OptionalObjectivesContainer .StageObjective.Complete .StageObjectiveLabel
+{
+	background-color: gradient( linear, 50% 0%, 100% 0%, from( #1d3226d8 ), to( #1d322600 ) );
+	text-shadow: 0px 1px 8px rgba(0, 0, 0, 0.3);
+	color: #a9c1acc3;
+	text-decoration: line-through;
+}
+
+.StageObjectivesContainer .StageObjective.Complete .StageObjectiveIcon,.OptionalObjectivesContainer .StageObjective.Complete .StageObjectiveIcon
+{
+	opacity: 0;
+}
+
+.StageObjectivesContainer .StageObjective.Complete .StageObjectiveCompletedIcon,.OptionalObjectivesContainer .StageObjective.Complete .StageObjectiveCompletedIcon
+{
+	opacity: 1;
+}
+
+.StageObjectivesContainer .StageObjective.Unavailable,.OptionalObjectivesContainer .StageObjective.Unavailable
+{
+	z-index: -1;
+}
+
+.StageObjectivesContainer .StageObjective.Unavailable .StageObjectiveIconBackground,.OptionalObjectivesContainer .StageObjective.Unavailable .StageObjectiveIconBackground
+{
+	wash-color: #4f4f5d;
+}
+
+.StageObjectivesContainer .StageObjective.Unavailable .StageObjectiveLabel,.OptionalObjectivesContainer .StageObjective.Unavailable .StageObjectiveLabel
+{
+	background-color: gradient( linear, 50% 0%, 100% 0%, from( #1c1c20d8 ), to( #1c1c2000 ) );
+	text-shadow: 0px 1px 8px rgba(0, 0, 0, 0.3);
+	color: rgba(192, 194, 206, 0.477);
+}
+
+.StageObjectivesContainer .StageObjective.Unavailable .StageObjectiveIcon,.OptionalObjectivesContainer .StageObjective.Unavailable .StageObjectiveIcon
+{
+	brightness: 0.2;
+	saturation: 0.5;
+	wash-color: #c2c3ff;
+}
+
+.StageObjectivesContainer .StageObjective.Failed .StageObjectiveIconBackground,.OptionalObjectivesContainer .StageObjective.Failed .StageObjectiveIconBackground
+{
+	wash-color: #bb4246;
+}
+
+.StageObjectivesContainer .StageObjective.Failed .StageObjectiveIcon,.OptionalObjectivesContainer .StageObjective.Failed .StageObjectiveIcon
+{
+	opacity: 0;
+}
+
+.StageObjectivesContainer .StageObjective.Failed .StageObjectiveLabel,.OptionalObjectivesContainer .StageObjective.Failed .StageObjectiveLabel
+{
+	background-color: gradient( linear, 50% 0%, 100% 0%, from( #1c1c20d8 ), to( #1c1c2000 ) );
+	text-shadow: 0px 1px 8px rgba(0, 0, 0, 0.3);
+	color: rgba(192, 194, 206, 0.477);
+	text-decoration: line-through;
+}
+
+.StageObjectivesContainer .StageObjective.Failed .StageObjectiveFailedIcon,.OptionalObjectivesContainer .StageObjective.Failed .StageObjectiveFailedIcon
+{
+	opacity: 1;
+}
+
+.StageObjectivesContainer .StageObjective.FlashOutstanding,.OptionalObjectivesContainer .StageObjective.FlashOutstanding
+{
+	animation-name: StageObjectiveFlashOutstanding;
+	animation-duration: 0.4s;
+	animation-timing-function: ease-in-out;
+	animation-iteration-count: 3;
+}
+
+@keyframes 'StageObjectiveFlashOutstanding'
+{
+	0%
+	{
+		wash-color: #ff404000;
+		brightness: 1.0;
+		transform: translateX( 0px );
+	}
+	
+	50%
+	{
+		wash-color: #ff4040c0;
+		brightness: 1.8;
+		transform: translateX( 6px );
+	}
+	
+	100%
+	{
+		wash-color: #ff404000;
+		brightness: 1.0;
+		transform: translateX( 0px );
+	}
+	
+}
+
+.OptionalObjectivesContainer
+{
+	visibility: collapse;
+}
+
+.OptionalObjectivesContainer.Visible
+{
+	visibility: visible;
+}
+
+#AutoReviveNotice
+{
+	horizontal-align: center;
+	vertical-align: center;
+	margin-bottom: 8%;
+	transition-property: transform, opacity;
+	transition-duration: 0.2s;
+	transition-timing-function: cubic-bezier(0, 0.9, 0, 0.9);
+	opacity: 0;
+	transform: scale3d( 1.2, 1.2, 1 );
+}
+
+#AutoReviveNotice.Visible
+{
+	opacity: 1;
+	transform: none;
+}
+
+#AutoReviveNotice .AutoReviveBackground
+{
+	width: 100%;
+	height: 100%;
+	margin: 0px 0px 36px;
+	background-color: gradient( linear, 0% 0%, 0% 100%, from( #4d421f ), to( #271a0c ) );
+	opacity-brush: gradient( linear, 0% 0%, 100% 0%, from( #ffffff00 ), color-stop( 0.1, #ffffff33, color-stop( 0.2, #ffffffdd, color-stop( 0.5, #ffffffff, color-stop( 0.8, #ffffffdd, color-stop( 0.9, #ffffff33, to( #ffffff00 ) );
+}
+
+#AutoReviveNotice .AutoReviveBackground .AutoReviveBackgroundTexture
+{
+	width: 100%;
+	height: 100%;
+	background-image: url("s2r://panorama/images/events/dark_carnival/textures/texture_fabric_png.vtex");
+	-s2-mix-blend-mode: overlay;
+	background-size: 250px;
+}
+
+#AutoReviveNotice .AutoReviveBackground .RopeTile
+{
+	width: 100%;
+	height: 4px;
+	background-image: url("s2r://panorama/images/events/dark_carnival/pve/hud/rope_tile_horizontal_png.vtex");
+	background-size: 12px 6px;
+	brightness: 2;
+	contrast: 1.01;
+}
+
+#AutoReviveNotice .AutoReviveBackground .RopeTile.Bottom
+{
+	vertical-align: bottom;
+}
+
+#AutoReviveNotice .AutoReviveDismissButton
+{
+	horizontal-align: center;
+	vertical-align: bottom;
+}
+
+#AutoReviveNotice .AutoReviveBody
+{
+	width: 300px;
+	horizontal-align: center;
+	height: fit-children;
+	flow-children: down;
+	margin: 24px 160px 68px;
+}
+
+#AutoReviveNotice .AutoReviveBody .AutoReviveTitle
+{
+	horizontal-align: center;
+	text-transform: uppercase;
+	font-size: 20px;
+	color: #ffffff;
+	font-weight: semi-bold;
+	text-shadow: 0px 2px 12px 1 #000000;
+	letter-spacing: 1.5px;
+	margin-bottom: 2px;
+}
+
+#AutoReviveNotice .AutoReviveBody .HeartIcon
+{
+	vertical-align: middle;
+	height: 48px;
+	margin-right: 8px;
+}
+
+#AutoReviveNotice .AutoReviveBody .GoldLabel
+{
+	font-size: 24px;
+	color: goldGradient;
+	font-weight: semi-bold;
+	vertical-align: middle;
+	text-shadow: 0px 2px 12px 1 #000000;
+}
+
+#AutoReviveNotice .AutoReviveBody .CurrencyIcon
+{
+	width: 26px;
+	vertical-align: middle;
+	margin-left: 8px;
+	img-shadow: 0px 2px 12px 1 #000000;
+}
+
+#AutoReviveNotice .AutoReviveBody .AutoReviveLabel
+{
+	width: 100%;
+	font-size: 16px;
+	color: #c8c3bb;
+	text-align: center;
+	margin-top: 2px;
+	margin-bottom: 12px;
+	text-shadow: 0px 2px 12px 1 #000000;
+}
+
+#RevivePrompt
+{
+	horizontal-align: center;
+	vertical-align: bottom;
+	margin-bottom: 250px;
+	flow-children: down;
+	padding: 8px 20px;
+	border-radius: 6px;
+	background-color: #000000f1;
+	visibility: collapse;
+}
+
+#RevivePrompt.Visible
+{
+	visibility: visible;
+}
+
+.InShopPhase #RevivePrompt
+{
+	visibility: collapse;
+}
+
+#RevivePrompt .RevivePromptRow
+{
+	horizontal-align: center;
+	flow-children: right;
+}
+
+#RevivePrompt .RevivePromptText
+{
+	vertical-align: center;
+	font-size: 22px;
+	color: #ffffff;
+	text-shadow: 0px 0px 4px 3.0 #000000;
+}
+
+#RevivePrompt .Period
+{
+	margin-left: 2px;
+}
+
+#RevivePrompt .RevivePromptTimer
+{
+	horizontal-align: center;
+	margin-top: 2px;
+	font-size: 18px;
+	color: #ffffff;
+	text-shadow: 0px 0px 4px 3.0 #000000;
+}
+
+#RevivePrompt .KeyImage
+{
+	vertical-align: center;
+	min-width: 48px;
+	height: 48px;
+	margin-left: 8px;
+	padding: 4px 10px 10px 10px;
+	background-image: url("s2r://panorama/images/key_illustration_psd.vtex");
+	background-size: 100% 100%;
+	background-repeat: no-repeat;
+	transform-origin: 50% 100%;
+	animation-name: RevivePromptKeyPress;
+	animation-duration: 1.2s;
+	animation-timing-function: ease-in-out;
+	animation-iteration-count: infinite;
+}
+
+#RevivePrompt .KeyImage Label
+{
+	horizontal-align: center;
+	vertical-align: center;
+	font-size: 18px;
+	text-transform: uppercase;
+	color: #ffffff;
+}
+
+#RevivePrompt.NoHotkey .KeyImage
+{
+	visibility: collapse;
+}
+
+#RevivePrompt.LocationLocked .RevivePromptRow
+{
+	visibility: collapse;
+}
+
+#RevivePrompt.LocationLocked .RevivePromptTimer
+{
+	margin-top: 0px;
+	font-size: 22px;
+}
+
+@keyframes 'RevivePromptKeyPress'
+{
+	0%
+	{
+		transform: translateY( 0px ) scaleY( 1.0 );
+		brightness: 1.0;
+	}
+	
+	45%
+	{
+		transform: translateY( 0px ) scaleY( 1.0 );
+		brightness: 1.0;
+	}
+	
+	55%
+	{
+		transform: translateY( 3px ) scaleY( 0.92 );
+		brightness: 0.75;
+	}
+	
+	70%
+	{
+		transform: translateY( 3px ) scaleY( 0.92 );
+		brightness: 0.75;
+	}
+	
+	80%
+	{
+		transform: translateY( 0px ) scaleY( 1.0 );
+		brightness: 1.0;
+	}
+	
+	100%
+	{
+		transform: translateY( 0px ) scaleY( 1.0 );
+		brightness: 1.0;
+	}
+	
+}
+
+#DirectionHintArrows
+{
+	width: 100%;
+	height: 100%;
+}
+
+#GameStartFade
+{
+	width: 100%;
+	height: 100%;
+	background-color: #000000;
+	opacity: 1;
+	z-index: 100;
+	transition-property: opacity;
+	transition-duration: 0.5s;
+	transition-timing-function: linear;
+}
+
+DOTADarkCarnivalGameHud.GameStarted #GameStartFade
+{
+	opacity: 0;
+}
+
+.DarkCarnivalCompileRef_InventoryItemWell
+{
+	background-image: url("s2r://panorama/images/hud/reborn/inventory_item_well_psd.vtex");
+}
+
+DOTADarkCarnivalGameHud.NoHeroControl #TopBar,DOTADarkCarnivalGameHud.NoHeroControl #DarkCarnivalTopBar,DOTADarkCarnivalGameHud.NoHeroControl #EscapeFXClip,DOTADarkCarnivalGameHud.NoHeroControl .ObjectivesContainer,DOTADarkCarnivalGameHud.NoHeroControl #EventSnippetContainer,DOTADarkCarnivalGameHud.NoHeroControl #NotificationContainer,DOTADarkCarnivalGameHud.NoHeroControl #PlayerWarningContainer,DOTADarkCarnivalGameHud.NoHeroControl #RoundInfoContainer,DOTADarkCarnivalGameHud.NoHeroControl #RoundReward,DOTADarkCarnivalGameHud.NoHeroControl .SouvenirContainer,DOTADarkCarnivalGameHud.NoHeroControl #Currency,DOTADarkCarnivalGameHud.NoHeroControl #AutoReviveNotice,DOTADarkCarnivalGameHud.NoHeroControl #RevivePrompt,DOTADarkCarnivalGameHud.NoHeroControl .PlayerPortraitsContainer,DOTADarkCarnivalGameHud.NoHeroControl .AscensionLevelContainer,DOTADarkCarnivalGameHud.NoHeroControl #OverlayMapContainer,DOTADarkCarnivalGameHud.NoHeroControl #AirlockArrow,DOTADarkCarnivalGameHud.NoHeroControl #DirectionHintArrows,DOTADarkCarnivalGameHud.NoHeroControl #Tutorials
+{
+	opacity: 0;
+	transition-property: opacity;
+	transition-duration: 0.3s;
+	transition-timing-function: ease-in-out;
+}
+
+DOTADarkCarnivalGameHud.NoHeroControl.CinematicShowBossBar #RoundInfoContainer
+{
+	opacity: 1;
+}
+

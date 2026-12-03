@@ -217,9 +217,17 @@
 						</Panel>
 						<Label text="#DOTA_Hero_Selection_SkipStrategyTime" />
 					</Button>
+					<Button id="StrategyReadyButton" class="PickButton EnterGameButton" onactivate="DOTASkipIntoGame() AddStyle( StrategyReadyButton, Readied )">
+						<Panel class="EnterGameIconContainer">
+							<Panel class="SkipIcon" />
+						</Panel>
+						<Label text="#DOTA_ReadyCheck_Ready" />
+					</Button>
 					<Panel id="RightContainer">
 						<Panel id="RightContainerMain">
 							<Panel id="HeroLockedNav" class="LeftRightFlow">
+								<TextButton id="BlessingsTabButton" text="#DOTA_Hero_Selection_BlessingsTab" class="StrategyPhaseTab" onactivate="DOTASetSelectedStrategyTab( Blessings )" />
+								<Label id="BlessingsTabSeparator" text="/" class="StrategyPhaseTabSeparator" />
 								<TextButton id="StrategyTabButton" text="#DOTA_Hero_Selection_StrategyTab" class="StrategyPhaseTab" onactivate="DOTASetSelectedStrategyTab( Strategy )" />
 								<Label id="StrategyTabSeparator" text="/" class="StrategyPhaseTabSeparator" />
 								<TextButton id="HeroLoadoutTabButton" text="#DOTA_Hero_Selection_LoadoutTab" class="StrategyPhaseTab" onactivate="DOTASetSelectedStrategyTab( HeroLoadout )" />
@@ -357,6 +365,9 @@
 										</Panel>
 									</Panel>
 								</Panel>
+							</Panel>
+							<Panel id="BlessingsTab" class="StrategyTabContents">
+								<DOTADarkCarnivalBlessings id="StrategyBlessings" eventid="EVENT_ID_DARK_CARNIVAL" />
 							</Panel>
 							<Panel id="HeroLoadoutTab" class="StrategyTabContents">
 								<DOTACosmeticPicker id="HeroCosmeticPicker" />

@@ -4,7 +4,7 @@
 0  reserved
 0 0  P
 0 0 0 255
-0 0.#1
+0 00>#1
 0 0` @@PP
 0 >gM
 0 to $1
@@ -50,7 +50,7 @@
 04d_%02d_%02d_%02d_%02d_%02d
 04i_%02i_%02i_%02i%02i%02i
 059=@BEGIKLNPRUWY[\^`begiklnpruwy
-07:10:29
+09:06:57
 0: read from NULL
 0: run all send jobs on main thread; 1: send jobs run asynchronously (except on dedicated server); 2: send jobs asynchronously; 3: send jobs run in parallel but block to not overlap the next tick; 4: main server clients' send jobs run in parallel, then HLTV server jobs; this approximately matches pre-async profile for a single HLTV server configuration
 0;V@w;H
@@ -90,7 +90,6 @@
 0|t?L
 0|t?uj
 0|t?z7
-0逆1倉2适3
 1 = Pause the game when pressing ~ to open the console. CTRL+~ opens the console without pause
 1 = Unpause the game when pressing ~ to close the console. 0 = Leave the game paused
 1 fD9
@@ -138,7 +137,6 @@
 12CDelayedCallI16CHLTVServerAsyncNS0_29AppendSpawnGroupMessageCall_tEE
 12CDelayedCallI16CHLTVServerAsyncNS0_31OnStartedRecordingReverseCall_tEE
 12CDemoUserCmd
-12CGameUIFuncs
 12CMsgVector2D
 12CNETMsg_Tick
 12CRefCounted1I27CCompressedResourceManifest20CRefCountServiceBaseI6CRefMTEE
@@ -148,7 +146,6 @@
 12CToolService
 12IApplication
 12IDemoMessage
-12IGameUIFuncs
 12IToolService
 12IVProfExport
 12IVoiceTarget
@@ -273,6 +270,7 @@
 13CNetMessagePBILin1E22C2S_CONNECTION_MessageL13SignonGroup_t0EL19NetChannelBufType_t1ELb0EE
 13CNetMessagePBILin1E26NetMessageConnectionClosedL13SignonGroup_t11EL19NetChannelBufType_t1ELb0EE
 13CNetMessagePBILin1E27NetMessageConnectionCrashedL13SignonGroup_t11EL19NetChannelBufType_t1ELb0EE
+13CNetMessagePBILin1E28C2S_CONNECT_SameProcessCheckL13SignonGroup_t0EL19NetChannelBufType_t1ELb0EE
 13CNetMessagePBILin1E32NetMessageSplitscreenUserChangedL13SignonGroup_t11EL19NetChannelBufType_t1ELb0EE
 13CNullTypeInfo
 13CSVCMsg_Print
@@ -296,7 +294,6 @@
 14CBaseAppSystemI10IAppSystemE
 14CBaseAppSystemI11INetSupportE
 14CBaseAppSystemI12IApplicationE
-14CBaseAppSystemI12IGameUIFuncsE
 14CBaseAppSystemI12IToolServiceE
 14CBaseAppSystemI12IVProfExportE
 14CBaseAppSystemI13IEngineGameUIE
@@ -395,7 +392,6 @@
 15CStdFunctionJob
 15CThreadedLogger
 15CTier0AppSystemI12IApplicationLx0EE
-15CTier0AppSystemI12IGameUIFuncsLx0EE
 15CTier0AppSystemI12IToolServiceLx0EE
 15CTier0AppSystemI12IVProfExportLx0EE
 15CTier0AppSystemI13IEngineGameUILx0EE
@@ -423,7 +419,6 @@
 15CTier0AppSystemI28INetworkStringTableContainerLx0EE
 15CTier0AppSystemI31IClientServerSharedHandleSystemLx0EE
 15CTier1AppSystemI12IApplicationLx0EE
-15CTier1AppSystemI12IGameUIFuncsLx0EE
 15CTier1AppSystemI12IToolServiceLx0EE
 15CTier1AppSystemI12IVProfExportLx0EE
 15CTier1AppSystemI13IEngineGameUILx0EE
@@ -450,7 +445,6 @@
 15CTier1AppSystemI21INetworkServerServiceLx0EE
 15CTier1AppSystemI28INetworkStringTableContainerLx0EE
 15CTier1AppSystemI31IClientServerSharedHandleSystemLx0EE
-15CTier2AppSystemI12IGameUIFuncsLx0EE
 15CTier2AppSystemI12IToolServiceLx0EE
 15CTier2AppSystemI12IVProfExportLx0EE
 15CTier2AppSystemI13IEngineGameUILx0EE
@@ -477,7 +471,6 @@
 15CTier2AppSystemI21INetworkServerServiceLx0EE
 15CTier2AppSystemI28INetworkStringTableContainerLx0EE
 15CTier2AppSystemI31IClientServerSharedHandleSystemLx0EE
-15CTier3AppSystemI12IGameUIFuncsLx0EE
 15CTier3AppSystemI12IToolServiceLx0EE
 15CTier3AppSystemI12IVProfExportLx0EE
 15CTier3AppSystemI13IEngineGameUILx0EE
@@ -760,6 +753,7 @@
 21.CSVCMsg_PacketEntities.outofpvs_entity_updates_t
 210ToA
 21C2S_CONNECT_Message_t
+21CBaseVDataFileManager
 21CCLCMsg_BaselineAck_t
 21CEngineGotvSyncPacket
 21CEngineWatchdogThread
@@ -821,6 +815,7 @@
 22IServerConsoleRedirect
 22ISocketCreatorListener
 22IToolsResourceListener
+22IVDataResourceListener
 22ProtoCoordSizeParams_t
 23CBaseGameUIInputHandler
 23CCLCMsg_LoadingProgress
@@ -921,6 +916,7 @@
 26ProtoFlattenedSerializer_t
 27CBidirMsg_RebroadcastSource
 27CCompressedResourceManifest
+27CFramePerfSampleTagRegistry
 27CHLTVBuildFullFrameSplitJob
 27CMsgServerNetworkStats_Port
 27CNETMsg_SpawnGroup_Unload_t
@@ -1185,6 +1181,7 @@
 4d	%32s	%12s
 4d : %s matched to %s
 4d frame cache   = %12s bytes
+4ffff
 4fffff
 4ffffff
 4fffffffffffffff
@@ -1248,6 +1245,7 @@
 6uu?L
 6uu?uj
 7&F|If
+7ASBp
 7CP4File
 7ESbp
 7H;1u H
@@ -1275,12 +1273,10 @@
 83VhfA
 83VxfA
 8>0RF
-8@=yO
 8CMsgRGBA
 8CUtlSlot
 8GBRow
 8I9>u
-8I9E@H
 8IcF H
 8Icw$H
 8NETWORK_DISCONNECT_LOCALPROBLEM_HOSTEDSERVERPRIMARYRELAY
@@ -1325,6 +1321,7 @@
 9fffff
 9ffffff
 9g>Zk-?k
+9p@vYD
 9q||5H
 9wLvDH
 A command with the specified name already exists. Cannot create an alias with the same name
@@ -1438,11 +1435,10 @@ ARARARARARARARARA
 ARARARARARARARARARARARARARARARARARARARARARARARARARARARARARARARARARARARARARARARARARARARARARARARARARARARARARARARARARARARARARARARARARARARARARARARARARARARARARA
 ARARARARARARARARARASARA
 ARARARARARARARARARA\Jp
+ARARARARARARARARARA\KRBXA
 ARARARARARARARARARA\KRB]A`.Ap
-ARARARARARARARARARA\KRB`7ASBp
 ARARARARARARARARA\FZAp
 ARARARARARARARARA\GVAVAVAVAVAVAVAVAVAVAVAVAVAVAVAVAVAVAVAVAVAVAVAVAVAVAVAVAVAVBUEp
-ARARARARARARARA\H
 ARARAp
 ARASATAp
 ARASAV
@@ -1455,6 +1451,7 @@ ARATASSPAU
 ARATAp
 ARAUAV
 ARAVARARARARARARARARA
+ARAVBSB\A`FB`JBRARATARARATAp
 ARAXA
 ARAZAp
 ARA[Ap
@@ -1464,7 +1461,7 @@ ARA`"AYA
 ARA`-AUB
 ARA`1ARASA\ASAZASAVARAp
 ARA`RARARAXA
-ARA`|ARARARARARARARARA\Jp
+ARA`~ARARARARARARARARA\Jp
 ARBRAp
 ARB\ARA\ASAp
 ARGB1555ToARGB
@@ -1675,7 +1672,6 @@ AVASAR
 AVATSPA
 AVAUASAR
 AVAUPAR
-AVBSB\A`FB`JBRARATARARATAp
 AVI not supported on this platform
 AVPASAR
 AVSH9wX
@@ -1754,7 +1750,6 @@ AWAVSPL
 AWAVSPLc
 AWAVSPM
 AWRow
-AXARARARARARARARARAp
 AX}GA
 AYUVToNV12
 AYUVToNV21
@@ -1852,7 +1847,7 @@ Already recording
 Already recording movie
 Already saw decimal point or exponent; can't have another one
 Always force all engine & tools to render
-Amount of time after the talker starts talking we should keep listening regardless of how loud they are speaking
+Amount of time after the talker falls below threshold we should keep listening regardless of how loud they are speaking
 Amount of time the talker is silent before we infer that they are no longer talking
 Amount of time we buffer outgoing audio to detect an onset
 Analytics
@@ -1946,7 +1941,6 @@ B#b%R&2'r)J+j-Z.:/z1F3f5V7v9N;n=^?~CaEQGqKiMYOySeWu[m_}gso
 B22CRenderingWorldSession
 B8>Kg
 B9CDemoFile
-BASAp
 BGR565
 BGR888
 BGRA1010102
@@ -2019,7 +2013,6 @@ Bench started at %f
 Benchmark run on %s
 BenchmarkService001
 BfA9q
-Bffff
 Bfffff
 Bidirectional_Messages
 Bilinear
@@ -2117,6 +2110,7 @@ Bypass secure challenge on TV port
 ByteToFloat
 ByteToFloatRow_C
 B~?Nd
+B态C适D者E
 B耀B耀B
 C D98
 C [A\A^A
@@ -2300,6 +2294,46 @@ CEntityMsg
 CEntityOutputTemplate
 CEntityResourceManifest::AddResourceInternal( %s
 CEntityResourceManifest::GetEntityLumpForTemplate
+CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::ReturnType_t CEvent_Dispatch<CEventIDManager_Default, EventAppShutdown_t, 1>::DispatchEvent(typename BaseClass::Param1Type_t, bool, CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::EventID_t) [EVENT_ID_MANAGER = CEventIDManager_Default, EVENT_DESCRIPTOR = EventAppShutdown_t, PARAMCOUNT = 1
+CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::ReturnType_t CEvent_Dispatch<CEventIDManager_Default, EventClientAdvanceNonRenderedFrame_t, 1>::DispatchEvent(typename BaseClass::Param1Type_t, bool, CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::EventID_t) [EVENT_ID_MANAGER = CEventIDManager_Default, EVENT_DESCRIPTOR = EventClientAdvanceNonRenderedFrame_t, PARAMCOUNT = 1
+CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::ReturnType_t CEvent_Dispatch<CEventIDManager_Default, EventClientAdvanceTick_t, 1>::DispatchEvent(typename BaseClass::Param1Type_t, bool, CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::EventID_t) [EVENT_ID_MANAGER = CEventIDManager_Default, EVENT_DESCRIPTOR = EventClientAdvanceTick_t, PARAMCOUNT = 1
+CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::ReturnType_t CEvent_Dispatch<CEventIDManager_Default, EventClientFrameSimulate_t, 1>::DispatchEvent(typename BaseClass::Param1Type_t, bool, CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::EventID_t) [EVENT_ID_MANAGER = CEventIDManager_Default, EVENT_DESCRIPTOR = EventClientFrameSimulate_t, PARAMCOUNT = 1
+CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::ReturnType_t CEvent_Dispatch<CEventIDManager_Default, EventClientOutput_t, 1>::DispatchEvent(typename BaseClass::Param1Type_t, bool, CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::EventID_t) [EVENT_ID_MANAGER = CEventIDManager_Default, EVENT_DESCRIPTOR = EventClientOutput_t, PARAMCOUNT = 1
+CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::ReturnType_t CEvent_Dispatch<CEventIDManager_Default, EventClientPauseSimulate_t, 1>::DispatchEvent(typename BaseClass::Param1Type_t, bool, CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::EventID_t) [EVENT_ID_MANAGER = CEventIDManager_Default, EVENT_DESCRIPTOR = EventClientPauseSimulate_t, PARAMCOUNT = 1
+CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::ReturnType_t CEvent_Dispatch<CEventIDManager_Default, EventClientPollInput_t, 1>::DispatchEvent(typename BaseClass::Param1Type_t, bool, CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::EventID_t) [EVENT_ID_MANAGER = CEventIDManager_Default, EVENT_DESCRIPTOR = EventClientPollInput_t, PARAMCOUNT = 1
+CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::ReturnType_t CEvent_Dispatch<CEventIDManager_Default, EventClientPollNetworking_t, 1>::DispatchEvent(typename BaseClass::Param1Type_t, bool, CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::EventID_t) [EVENT_ID_MANAGER = CEventIDManager_Default, EVENT_DESCRIPTOR = EventClientPollNetworking_t, PARAMCOUNT = 1
+CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::ReturnType_t CEvent_Dispatch<CEventIDManager_Default, EventClientPostAdvanceTick_t, 1>::DispatchEvent(typename BaseClass::Param1Type_t, bool, CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::EventID_t) [EVENT_ID_MANAGER = CEventIDManager_Default, EVENT_DESCRIPTOR = EventClientPostAdvanceTick_t, PARAMCOUNT = 1
+CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::ReturnType_t CEvent_Dispatch<CEventIDManager_Default, EventClientPostOutput_t, 1>::DispatchEvent(typename BaseClass::Param1Type_t, bool, CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::EventID_t) [EVENT_ID_MANAGER = CEventIDManager_Default, EVENT_DESCRIPTOR = EventClientPostOutput_t, PARAMCOUNT = 1
+CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::ReturnType_t CEvent_Dispatch<CEventIDManager_Default, EventClientPostSimulate_t, 1>::DispatchEvent(typename BaseClass::Param1Type_t, bool, CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::EventID_t) [EVENT_ID_MANAGER = CEventIDManager_Default, EVENT_DESCRIPTOR = EventClientPostSimulate_t, PARAMCOUNT = 1
+CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::ReturnType_t CEvent_Dispatch<CEventIDManager_Default, EventClientPreOutputParallelWithServer_t, 1>::DispatchEvent(typename BaseClass::Param1Type_t, bool, CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::EventID_t) [EVENT_ID_MANAGER = CEventIDManager_Default, EVENT_DESCRIPTOR = EventClientPreOutputParallelWithServer_t, PARAMCOUNT = 1
+CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::ReturnType_t CEvent_Dispatch<CEventIDManager_Default, EventClientPreOutput_t, 1>::DispatchEvent(typename BaseClass::Param1Type_t, bool, CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::EventID_t) [EVENT_ID_MANAGER = CEventIDManager_Default, EVENT_DESCRIPTOR = EventClientPreOutput_t, PARAMCOUNT = 1
+CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::ReturnType_t CEvent_Dispatch<CEventIDManager_Default, EventClientPreSimulate_t, 1>::DispatchEvent(typename BaseClass::Param1Type_t, bool, CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::EventID_t) [EVENT_ID_MANAGER = CEventIDManager_Default, EVENT_DESCRIPTOR = EventClientPreSimulate_t, PARAMCOUNT = 1
+CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::ReturnType_t CEvent_Dispatch<CEventIDManager_Default, EventClientProcessGameInput_t, 1>::DispatchEvent(typename BaseClass::Param1Type_t, bool, CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::EventID_t) [EVENT_ID_MANAGER = CEventIDManager_Default, EVENT_DESCRIPTOR = EventClientProcessGameInput_t, PARAMCOUNT = 1
+CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::ReturnType_t CEvent_Dispatch<CEventIDManager_Default, EventClientProcessInput_t, 1>::DispatchEvent(typename BaseClass::Param1Type_t, bool, CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::EventID_t) [EVENT_ID_MANAGER = CEventIDManager_Default, EVENT_DESCRIPTOR = EventClientProcessInput_t, PARAMCOUNT = 1
+CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::ReturnType_t CEvent_Dispatch<CEventIDManager_Default, EventClientProcessNetworking_t, 1>::DispatchEvent(typename BaseClass::Param1Type_t, bool, CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::EventID_t) [EVENT_ID_MANAGER = CEventIDManager_Default, EVENT_DESCRIPTOR = EventClientProcessNetworking_t, PARAMCOUNT = 1
+CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::ReturnType_t CEvent_Dispatch<CEventIDManager_Default, EventClientSceneSystemThreadStateChange_t, 1>::DispatchEvent(typename BaseClass::Param1Type_t, bool, CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::EventID_t) [EVENT_ID_MANAGER = CEventIDManager_Default, EVENT_DESCRIPTOR = EventClientSceneSystemThreadStateChange_t, PARAMCOUNT = 1
+CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::ReturnType_t CEvent_Dispatch<CEventIDManager_Default, EventClientSimulate_t, 1>::DispatchEvent(typename BaseClass::Param1Type_t, bool, CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::EventID_t) [EVENT_ID_MANAGER = CEventIDManager_Default, EVENT_DESCRIPTOR = EventClientSimulate_t, PARAMCOUNT = 1
+CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::ReturnType_t CEvent_Dispatch<CEventIDManager_Default, EventFrameBoundary_t, 1>::DispatchEvent(typename BaseClass::Param1Type_t, bool, CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::EventID_t) [EVENT_ID_MANAGER = CEventIDManager_Default, EVENT_DESCRIPTOR = EventFrameBoundary_t, PARAMCOUNT = 1
+CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::ReturnType_t CEvent_Dispatch<CEventIDManager_Default, EventModInitialized_t, 1>::DispatchEvent(typename BaseClass::Param1Type_t, bool, CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::EventID_t) [EVENT_ID_MANAGER = CEventIDManager_Default, EVENT_DESCRIPTOR = EventModInitialized_t, PARAMCOUNT = 1
+CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::ReturnType_t CEvent_Dispatch<CEventIDManager_Default, EventPlayerConsoleCommand_t, 1>::DispatchEvent(typename BaseClass::Param1Type_t, bool, CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::EventID_t) [EVENT_ID_MANAGER = CEventIDManager_Default, EVENT_DESCRIPTOR = EventPlayerConsoleCommand_t, PARAMCOUNT = 1
+CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::ReturnType_t CEvent_Dispatch<CEventIDManager_Default, EventPostDataUpdate_t, 1>::DispatchEvent(typename BaseClass::Param1Type_t, bool, CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::EventID_t) [EVENT_ID_MANAGER = CEventIDManager_Default, EVENT_DESCRIPTOR = EventPostDataUpdate_t, PARAMCOUNT = 1
+CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::ReturnType_t CEvent_Dispatch<CEventIDManager_Default, EventPreDataUpdate_t, 1>::DispatchEvent(typename BaseClass::Param1Type_t, bool, CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::EventID_t) [EVENT_ID_MANAGER = CEventIDManager_Default, EVENT_DESCRIPTOR = EventPreDataUpdate_t, PARAMCOUNT = 1
+CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::ReturnType_t CEvent_Dispatch<CEventIDManager_Default, EventProfileStorageAvailable_t, 1>::DispatchEvent(typename BaseClass::Param1Type_t, bool, CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::EventID_t) [EVENT_ID_MANAGER = CEventIDManager_Default, EVENT_DESCRIPTOR = EventProfileStorageAvailable_t, PARAMCOUNT = 1
+CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::ReturnType_t CEvent_Dispatch<CEventIDManager_Default, EventServerAdvanceTick_t, 1>::DispatchEvent(typename BaseClass::Param1Type_t, bool, CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::EventID_t) [EVENT_ID_MANAGER = CEventIDManager_Default, EVENT_DESCRIPTOR = EventServerAdvanceTick_t, PARAMCOUNT = 1
+CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::ReturnType_t CEvent_Dispatch<CEventIDManager_Default, EventServerBeginAsyncPostTickWork_t, 1>::DispatchEvent(typename BaseClass::Param1Type_t, bool, CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::EventID_t) [EVENT_ID_MANAGER = CEventIDManager_Default, EVENT_DESCRIPTOR = EventServerBeginAsyncPostTickWork_t, PARAMCOUNT = 1
+CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::ReturnType_t CEvent_Dispatch<CEventIDManager_Default, EventServerBeginSimulate_t, 1>::DispatchEvent(typename BaseClass::Param1Type_t, bool, CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::EventID_t) [EVENT_ID_MANAGER = CEventIDManager_Default, EVENT_DESCRIPTOR = EventServerBeginSimulate_t, PARAMCOUNT = 1
+CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::ReturnType_t CEvent_Dispatch<CEventIDManager_Default, EventServerEndAsyncPostTickWork_t, 1>::DispatchEvent(typename BaseClass::Param1Type_t, bool, CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::EventID_t) [EVENT_ID_MANAGER = CEventIDManager_Default, EVENT_DESCRIPTOR = EventServerEndAsyncPostTickWork_t, PARAMCOUNT = 1
+CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::ReturnType_t CEvent_Dispatch<CEventIDManager_Default, EventServerEndSimulate_t, 1>::DispatchEvent(typename BaseClass::Param1Type_t, bool, CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::EventID_t) [EVENT_ID_MANAGER = CEventIDManager_Default, EVENT_DESCRIPTOR = EventServerEndSimulate_t, PARAMCOUNT = 1
+CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::ReturnType_t CEvent_Dispatch<CEventIDManager_Default, EventServerPollNetworking_t, 1>::DispatchEvent(typename BaseClass::Param1Type_t, bool, CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::EventID_t) [EVENT_ID_MANAGER = CEventIDManager_Default, EVENT_DESCRIPTOR = EventServerPollNetworking_t, PARAMCOUNT = 1
+CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::ReturnType_t CEvent_Dispatch<CEventIDManager_Default, EventServerPostAdvanceTick_t, 1>::DispatchEvent(typename BaseClass::Param1Type_t, bool, CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::EventID_t) [EVENT_ID_MANAGER = CEventIDManager_Default, EVENT_DESCRIPTOR = EventServerPostAdvanceTick_t, PARAMCOUNT = 1
+CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::ReturnType_t CEvent_Dispatch<CEventIDManager_Default, EventServerPostSimulate_t, 1>::DispatchEvent(typename BaseClass::Param1Type_t, bool, CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::EventID_t) [EVENT_ID_MANAGER = CEventIDManager_Default, EVENT_DESCRIPTOR = EventServerPostSimulate_t, PARAMCOUNT = 1
+CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::ReturnType_t CEvent_Dispatch<CEventIDManager_Default, EventServerProcessNetworking_t, 1>::DispatchEvent(typename BaseClass::Param1Type_t, bool, CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::EventID_t) [EVENT_ID_MANAGER = CEventIDManager_Default, EVENT_DESCRIPTOR = EventServerProcessNetworking_t, PARAMCOUNT = 1
+CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::ReturnType_t CEvent_Dispatch<CEventIDManager_Default, EventSetTime_t, 1>::DispatchEvent(typename BaseClass::Param1Type_t, bool, CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::EventID_t) [EVENT_ID_MANAGER = CEventIDManager_Default, EVENT_DESCRIPTOR = EventSetTime_t, PARAMCOUNT = 1
+CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::ReturnType_t CEvent_Dispatch<CEventIDManager_Default, EventSimpleLoopFrameUpdate_t, 1>::DispatchEvent(typename BaseClass::Param1Type_t, bool, CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::EventID_t) [EVENT_ID_MANAGER = CEventIDManager_Default, EVENT_DESCRIPTOR = EventSimpleLoopFrameUpdate_t, PARAMCOUNT = 1
+CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::ReturnType_t CEvent_Dispatch<CEventIDManager_Default, EventSplitScreenStateChanged_t, 1>::DispatchEvent(typename BaseClass::Param1Type_t, bool, CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::EventID_t) [EVENT_ID_MANAGER = CEventIDManager_Default, EVENT_DESCRIPTOR = EventSplitScreenStateChanged_t, PARAMCOUNT = 1
+CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::ReturnType_t CEvent_Dispatch<CEventIDManager_NetMessage, CNetMessage, 1>::DispatchEvent(typename BaseClass::Param1Type_t, bool, CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 1>::EventID_t) [EVENT_ID_MANAGER = CEventIDManager_NetMessage, EVENT_DESCRIPTOR = CNetMessage, PARAMCOUNT = 1
+CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 3>::ReturnType_t CEvent_Dispatch<INetworkClientService::CEventIDManager_RelayedClientMessage, BogusType_t, 3>::DispatchEvent(typename BaseClass::Param1Type_t, typename BaseClass::Param2Type_t, typename BaseClass::Param3Type_t, bool, CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 3>::EventID_t) [EVENT_ID_MANAGER = INetworkClientService::CEventIDManager_RelayedClientMessage, EVENT_DESCRIPTOR = BogusType_t, PARAMCOUNT = 3
+CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 4>::ReturnType_t CEvent_Dispatch<IPeerGroupHandler::CEventIDManager_IPeerGroupHandler, BogusType_t, 4>::DispatchEvent(typename BaseClass::Param1Type_t, typename BaseClass::Param2Type_t, typename BaseClass::Param3Type_t, typename BaseClass::Param4Type_t, bool, CEvent_Dispatch<type-parameter-0-0, type-parameter-0-1, 4>::EventID_t) [EVENT_ID_MANAGER = IPeerGroupHandler::CEventIDManager_IPeerGroupHandler, EVENT_DESCRIPTOR = BogusType_t, PARAMCOUNT = 4
 CFBundleGetIdentifier
 CFBundleGetMainBundle
 CFConstantStringClassReference
@@ -3030,6 +3064,7 @@ CUtlDict::IndexType_t CUtlDict<CNetworkSerializerClassInfo *>::Insert(const char
 CUtlDict::IndexType_t CUtlDict<CPrerequisiteDescriptionHelper::Analysis_t>::Insert(const char *, const T &) [T = CPrerequisiteDescriptionHelper::Analysis_t, L = CDefFastCaselessStringLess
 CUtlDict::IndexType_t CUtlDict<Entry_t>::Insert(const char *, const T &) [T = Entry_t, L = CDefFastCaselessStringLess
 CUtlDict::IndexType_t CUtlDict<FieldMatch_t>::Insert(const char *) [T = FieldMatch_t, L = CDefFastCaselessStringLess
+CUtlDict::IndexType_t CUtlDict<FramePerfSampleTag_t>::Insert(const char *) [T = FramePerfSampleTag_t, L = CDefFastCaselessStringLess
 CUtlDict::IndexType_t CUtlDict<bool>::Insert(const char *) [T = bool, L = CDefFastCaselessStringLess
 CUtlDict::IndexType_t CUtlDict<empty_t>::Insert(const char *) [T = empty_t, L = CDefFastCaselessStringLess
 CUtlDict::IndexType_t CUtlDict<int>::Insert(const char *, const T &) [T = int, L = CDefFastCaselessStringLess
@@ -3067,6 +3102,7 @@ Calling Steam to write a minidump for the assert
 Calloc
 Camera settings can't be changed during a live broadcast
 Can't
+Can't %s the primary slot %d
 Can't %s, no game running
 Can't %s, no more split screen player slots
 Can't %s, no splitscreen users
@@ -3193,6 +3229,7 @@ Client %d '%s' setting rate to %d
 Client %d '%s' signon state %s -> %s
 Client %d (eidx %d, user id %d) %s - aborting wait for ack for tick %d, stopping replay at %d>=%d
 Client %d(%s) tried to send a RebroadcastSourceId msg
+Client %s sent split player disconnect for invalid slot %d
 Client %s(%d) tried to execute command "%s" before being fully connected
 Client %s(%d) tried to execute command "%s" but it is not marked FCVAR_CLIENT_CAN_EXECUTE
 Client GameSessionManifest
@@ -3343,7 +3380,6 @@ Could not create an instance of
 Could not decode alpha data
 Could not establish connection to Steam servers
 Could not find type
-Could not get ILegacyGameUI interface from client %s
 Couldn't allocate memory in AlignedMalloc
 Couldn't open %s
 Couldn't parse default value
@@ -3403,11 +3439,12 @@ D9h@wdH
 D9p0~rH
 D9pXtkH
 D9s }FH
-D;cPtY
-D;k(tH
+D;cPtV
+D;k(tE
 D;sxu%H
 D>B<HuUZv
 D>\Hcq
+DASAp
 DATA_CONST
 DCT coefficient out of range
 DCT scaled block size %dx%d not supported
@@ -3465,6 +3502,7 @@ DebugUI
 DebugVisualizerMgr
 DebugVisualizerMgr2D
 Debugger
+Dec  2 2026
 DecBuffer
 DeclareCurrentThreadIsMainThread
 DeclareCurrentThreadIsSecondaryMainThread
@@ -4169,6 +4207,7 @@ Frame rate warnings ENABLED after %d+%d frames (%.1fms), most recent amnesty was
 Frame samples
 Frame setup failed
 FrameBoundary
+FramePerfSampleTagsManifest
 FrameRateSpikeDump
 Framerate spike report
 Frames: %u
@@ -4531,11 +4570,13 @@ H422ToARGB
 H444ToABGR
 H444ToARGB
 H709Constants
+H95X>I
+H95xpb
 H97t4M
-H9C(u
-H9C8u$f
 H9D$@H
 H9OXu
+H9w(u
+H9w8u$f
 H9y t
 H9z t
 H;B8u
@@ -4564,7 +4605,6 @@ HP_variable_cutoff
 HSR_GAME_REMOTE_CHANGELEVEL_RECONNECT
 HSSSE3
 HUYVYRow
-HXv	A
 H[A\A]A^A
 H[A\A^A
 H[A^A
@@ -4598,13 +4638,10 @@ HammerMapLoader001
 Handle Return Values
 HardCancel
 HasField
-HasLegacyGameUI
 HasModAppSystems
 Hc8H;4
 Hc@8H9
-HcA D9
 HcA H9
-HcA(D9
 HcA0I9
 HcA4I9
 HcC4H9
@@ -4882,13 +4919,12 @@ I444ToNV21
 I601Constants
 I96v`A
 I98t	H
-I9D$(u
-I9D$8u
-I9E8u fA
 I9F(u!I
 I9F(u?I
 I9F8u
 I9F8u!I
+I9t$`H
+I9u8u fA
 I;A s H
 I;D$ s
 I;D$PtjH
@@ -4935,6 +4971,7 @@ IcD$ I
 IcD$ I9
 IcD$(H
 IcD$(I
+IcD$4H9
 IcD$4I
 IcD$8H
 IcD$8H9
@@ -5102,6 +5139,7 @@ Invalid splitscreen slot %d specified for convar in '%s
 Invalid strings::Substitute() format string
 Invalid symbol name
 Invalid value for boolean field
+Invalid value passed to switch statement
 Invalid weak dependency index
 Invalid wire type for CPPTYPE_INT32
 Invalid wire type for CPPTYPE_INT64
@@ -5159,12 +5197,12 @@ K09K4
 K9D5Pw
 K@A;M
 KP;ADu3
-KRARAp
 KRDZARAp
 KRE`]ARARARARARARARARARA\KR0
-KRK`*ASARARARARARARARARA
+KRJSB`*ASARARARARARARARARA
 KRNZARAp
 KSSSE3
+KUASASASASASASASASASASASASASASASASASASASASASASASASASASASASASASASASASASASASASASASASASASASASASASASASASASASASASASASBRAp
 K]ÐUH
 Kb/sec. . . . . . . . : Avg:%.1f
 Keep a history of all instructions run on a per cursor basis
@@ -5209,6 +5247,7 @@ L;8t"I
 L;N8sTL
 L;T$XuIA
 L;sxtKL
+L=33s
 LABEL_OPTIONAL
 LABEL_REPEATED
 LABEL_REQUIRED
@@ -5241,8 +5280,18 @@ Late registration of demo custom data callback
 Latest:%6.2f   Excess:%6.2f   Actual:%6.2f..%6.2f (@%d,%d)   Est:%6.2f..%6.2f (@%d,%d)   cmd:%d   Samples:%d   Target:%.2f
 Launch path: %s
 LayeredOnMod
-Lc5O|b
 Lc6Lc
+Lc=	Sa
+Lc=!Ua
+Lc=!da
+Lc=9Wa
+Lc=EXa
+Lc=QYa
+Lc=]Za
+Lc=aIa
+Lc=i[a
+Lc=u\a
+Lc=yKa
 Lc@$E1
 LcP$E1
 LcX$E1
@@ -5252,7 +5301,6 @@ Lcw0E9
 Lc{(A
 Leaf Type
 LeavePVS
-LegacyGameUI001
 LegacyUserSettingsPathID
 Let demo playback and the game rules start, dump and stop the vprof lite profiler on their own.  The vprof_lite_start, vprof_lite_stop and vprof_lite_dump commands set this to 0 so that a script can drive the profiler itself
 LevelLoad
@@ -5359,6 +5407,7 @@ LoopModeRemoteConnect
 LoopTypeInit
 Lost RCON connection, please retry command
 Lost RCON connection, please retry command (%s
+LowLatencySleep
 LumaColorTable
 M+O(L9
 M9&v`A
@@ -5488,7 +5537,6 @@ Maximum supported image dimension is %u pixels
 Mc<$E9
 McL$ H
 McX$M
-Mc_(A
 Mcg A
 Mct$ M
 Mct$8L
@@ -6141,7 +6189,6 @@ Not supported
 Note that enum values use C++ scoping rules, meaning that enum values are siblings of their type, not children of it.  Therefore
 Note that the exact same class is required; not just the same descriptor
 Note: should use "addip" instead of "banip
-Nov 18 2026
 Now recording to "%s", immediate mode, recorded length so far is %s
 Now recording to "%s", recorded length so far is %s
 NstallSchemaBindings
@@ -6268,6 +6315,7 @@ OverrideQuantizedFloatEncoderAlias
 Overrides the SourceTV master root address
 Overrides the max players reported to prospective clients
 O稀D稀D稀D稀D
+O送R态T老V
 P IcD
 P ffffff
 P(H+P H
@@ -6321,7 +6369,6 @@ PCRE does not support \L, \l, \N{name}, \U, or \u
 PC_FLP
 PFT_SOUND
 PFvPKcE
-PH;C$u\D9{(uVD8c,uPL
 PLACEHOLDER_VALUE
 PLATFORM
 PLAYBACK: At end of data
@@ -6402,6 +6449,7 @@ Packet Entities has a larger spawn group creation sequence (%u) than we received
 Packet Entities has a larger spawn group creation sequence (%u) than we received, forcing to max %u
 PacketEntities @%d
 PacketEntities tick not set
+PacketEntities with baseline=%d
 PacketEntities with delta_from=%d, tick=%d
 Packets
 Panorama Anim Update
@@ -6488,7 +6536,6 @@ Plat_GetModuleFilename
 Plat_GetModuleInterfaceFactory
 Plat_GetModuleProcAddress
 Plat_GetMonitorBounds
-Plat_GetMonitorResolution
 Plat_GetNumberCpusOnline
 Plat_GetOSType
 Plat_GetPeakRSS
@@ -6758,7 +6805,7 @@ RARARASARA
 RARARATATARARARATATARARARATATARARARATATARARARATATARARARATATARARARATAXA
 RARARAXA
 RARARAZARAp
-RARARERBRCR0
+RARARERBR0
 RARASBp
 RARATAp
 RARAUASASASASBVAp
@@ -6770,11 +6817,13 @@ RASAVARAp
 RASBRAWAp
 RATARARARARAVAp
 RATARARARA]Ap
+RATASASA
 RAUARA[Ap
 RAUASBRAZBRB
 RAVARARAp
 RAVARATAp
 RAVARAYAp
+RAWARARA
 RAWARA\KR0
 RAWToARGB
 RAWToARGBRow_Any_SSSE3
@@ -6813,6 +6862,7 @@ RA`3Ap
 RA`uATASA
 RAp p(p
 RBRBRAp(p
+RBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRB`DASASAWAWAp
 RBRBRBRBRCp
 RBRBRBp
 RBSDp(p(p
@@ -6838,7 +6888,7 @@ RESOURCE_TYPE_POST_PROCESSING
 RES_FATALIFMISSING
 RES_PRELOAD
 RE`)Bp
-REp(SCSASASASASCp p
+REp(SCSBp0SASASASCp p
 RG11_EAC
 RG1616
 RG1616F
@@ -7116,6 +7166,7 @@ Running SteamAPI_RunCallbacks for first time
 Running [%s
 Runs the final server tick of the frame in parallel with client work
 Russian
+RuwM9
 S3: Client GetSteamIDForAuthSession doesn't match SteamID from auth blob
 S3: Client SteamID %s doesn't match SteamID %s from auth blob
 S3: Client connected doesn't match SteamID from auth blob
@@ -7129,7 +7180,11 @@ S3: Client reconnected with recent result: UserID: %x SteamID %s Previous Result
 S3: Duplicate client connection: UserID: %x SteamID %s
 SARARARAWAp
 SARASA
+SASASASASASASB`?ASARARARARARARARAp
 SASBTARASA
+SASBXA` Ap
+SASB`!AXARARARARARARARARAp
+SASB`#ARARARARARARARARAp
 SAUASFRGRGRGRBSASASASAXAXATBSBSBSBRBRC
 SAUBZARAZARASARA
 SAVE/%s.hl1
@@ -7137,13 +7192,11 @@ SAVE/%s.hl2
 SAVE/%s.hl3
 SAWASAR
 SAWAVASAR
-SAWAWAp
+SAWAWARAUCp
 SBSB]0
 SBUITCp
 SBXARATARATARATARAUAp
 SB`!ARAVASA
-SB`#ARARARARARARARARAp
-SB`>ASARARARARARARARAp
 SDL [%s]: %s
 SDL_Init( 0x%X ) failed: %s
 SDL_VIDEO_ALLOW_SCREENSAVER
@@ -8126,7 +8179,6 @@ T?SHX
 TARATARATARATARATARATAp
 TARAXA
 TARA\AZA\ARARARARARATAp
-TATARBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRB`DASASAWAWAp
 TATCpHTATEp
 TAWARA
 TA]ARA\KR0
@@ -8161,6 +8213,7 @@ Take a jpeg screenshot: jpeg_screenshot [filename] [quality 1-100
 Take a screenshot: screenshot [filename
 Takes a snapshot of a particular frame in a time demo
 Target
+Tbm-Tbm-Tbm-Tbm
 Tearing off console log, will continue using suffix '%s
 Telling clients to connect (%d maxclients
 Terminate every broadcast with a stop command
@@ -8203,7 +8256,6 @@ This server is password protected for console access. Must send PASS command
 This soundevent is called to stop the desired soundevents when the game is disconnected
 This value, multiplied by the tick interval, is added to cl_tickpacket_recvmargin_desired to obtain the effective desired recv margin
 Thread pool option
-ThreadGetCurrentId
 ThreadGetCurrentProcessHandle
 ThreadGetCurrentProcessId
 ThreadGetMainThreadId
@@ -8343,7 +8395,9 @@ U422ToARGB
 U444ToABGR
 U444ToARGB
 UARARA
+UASASASASB
 UASBTARATARATARATARATARATARATARATARATARATARA`RARA\ARARARARA\ARARA\ARARA\ARARAXA
+UASBUA
 UAWAVATS1
 UAWAVATSI
 UAWAVAUATSH
@@ -8553,7 +8607,7 @@ V4IcV8H
 V64Row
 VAD_iCDF
 VARAVARAVARAVARAVARAVARA^C\A]Dp
-VARAVARAVARAVARAVARAVARA`WATATASA
+VARAVARAVARAVARAVARAVARA`WATATAVB
 VARAVARA`AASA
 VARAWARA
 VApplication001
@@ -8563,7 +8617,6 @@ VBik001
 VConComm.IsVConsoleForeground() = %d
 VConComm001
 VData Choice
-VENGINE_GAMEUIFUNCS_VERSION005
 VERB) not recognized or malformed
 VEngineCvar007
 VFileSystem017
@@ -8571,6 +8624,7 @@ VM snapshot captured at %.2f
 VMaterialSystem2_001
 VMediaFoundation001
 VModEnable
+VNotify
 VOICEDATA_FORMAT_ENGINE
 VOICEDATA_FORMAT_OPUS
 VOICEDATA_FORMAT_STEAM
@@ -8698,7 +8752,6 @@ V_fwrite
 V_hextobinary
 V_isdigit_str
 V_isnand
-V_log10f
 V_log2_uint
 V_logf
 V_modff
@@ -8709,7 +8762,6 @@ V_qsort_s
 V_roundd
 V_roundf
 V_setvbuf
-V_sincosf
 V_sinf
 V_snprintf
 V_sscanf
@@ -8797,7 +8849,6 @@ Virtual array controller messed up
 VisBuilder_001
 VisSystemDebug
 Visibility %s
-Vny_AVX2
 Voice payload
 Voice/WebRTC: ERL %.1f dB  ERLE %.1f dB  delay %d ms  voice %d  frames capture %u render %u
 Voice: WebRTC audio processing could not be initialized; microphone audio will not be echo cancelled
@@ -9113,8 +9164,6 @@ XARAXARAXARARAUBp
 XARAXARAXARAXARARA[ARA[ARARAUB`3BWA
 XARAXARAXARAXARAXARAXARASARA
 XARAYARA
-XA` Ap
-XI9D$`H
 XM9]PH
 XRGBRow
 X[A\A]A^A
@@ -9687,6 +9736,7 @@ ZnwmRKSt9nothrow_t
 ZnwmSt11align_val_t
 ZnwmSt11align_val_tRKSt9nothrow_t
 Z最2最2最2最2
+a	b〃b
 a % b == 0
 a numbered reference must not be zero
 a protocol buffer. Use the 'bytes' type if you intend to send raw bytes
@@ -9991,6 +10041,7 @@ celt_lpc
 celt_pitch_xcorr
 celt_pitch_xcorr_c
 celt_preemphasis
+cffffff
 cfg %s
 cfg/%s
 cfg/%s%s
@@ -10215,6 +10266,7 @@ connect %s
 connect0x%08X
 connect_address
 connect_hltv
+connected_secs
 connecting
 connection problem
 connectionless_netmessages.proto
@@ -10667,7 +10719,6 @@ extendee
 extension
 extension_range
 eye_angles
-eကf	hဆi
 f %f %f
 f -> %f
 f == nullptr || dynamic_cast<To>(f) != nullptr
@@ -10683,7 +10734,6 @@ f0[A\A^A
 f5J5J5J5J5J5J5J5J5J5J5J5J5J5J5J5Jx
 fA+4IfA
 fA9E v
-fA9E v1
 fA9E w
 fA9E`L
 fD96v{H
@@ -11484,7 +11534,9 @@ loopback:%d
 loopkeys
 loss_in
 loss_out
+low_cardinality_string
 low_cardinality_string_vals
+low_latency_sleep_ms
 low_priority
 low_value
 low_violence
@@ -11574,7 +11626,6 @@ m_pBaseClassComponentHelper
 m_pCPPClassname
 m_pEntity
 m_pFrameSnapshotManager->Reset
-m_pGameUIFuncs->Start
 m_pInfo
 m_pName
 m_pNetworkDataReferencedDescription
@@ -11710,6 +11761,7 @@ missing
 missing ) after comment
 missing opening brace after \o
 missing terminating ] for character class
+missing wait times
 mj>zjZ
 mkdir
 mobile_mode
@@ -12014,6 +12066,7 @@ opt/buildbot/buildworker/source2_dota_rel_osx64/build/src/thirdparty/webrtc/webr
 opt/buildbot/buildworker/source2_dota_rel_osx64/build/src/thirdparty/webrtc/webrtc/modules/audio_processing/vad/voice_activity_detector.cc
 opt/buildbot/buildworker/source2_dota_rel_osx64/build/src/thirdparty/webrtc/webrtc/rtc_base/experiments/field_trial_parser.cc
 opt/buildbot/buildworker/source2_dota_rel_osx64/build/src/thirdparty/webrtc/webrtc/rtc_base/memory/aligned_malloc.cc
+opt/buildbot/buildworker/source2_dota_rel_osx64/build/src/tier0_perproject/pipeutils.cpp
 opt/buildbot/buildworker/source2_dota_rel_osx64/build/src/tier2/fieldpathpacker.cpp
 opt/buildbot/buildworker/source2_dota_rel_osx64/build/src/tier2/utlstreambuffer.cpp
 optimize_for
@@ -12125,11 +12178,10 @@ p(p(RDp p0RDp
 p(p(RDp p0RDp p0RDp p0p
 p(p(pXppppp8RARARARARARARA^DWARAZARAZARAp
 p/ugH
-p0UARAp
+p0UARA
 p0]ÐUH
 p0p RCp
 p0pXRBp
-p0pXp(RCp
 p2p_listpeers
 p2p_ping "%s
 p4edit
@@ -12137,6 +12189,8 @@ p8H+p0H
 p?PUu
 p@+0r
 p@@PPP
+p@@PP`0
+p@pXp(RCp
 pB15CMapListService
 pClass
 pClass->m_ClassID(%i) >= %i
@@ -12335,6 +12389,7 @@ pu_info
 public
 public %s:%i
 public/appframework/tier2app.h
+public/tier0/eventdispatcher.h
 public/tier0/quantizedfloatencoder.h
 public/tier0/threadtoolstypes.h
 public/tier0/tslist.h
@@ -12720,10 +12775,8 @@ s/console%04d.txt
 s/s%llut%llu
 s/screenshot%04d.jpg
 s0D9s }sH
-s0H9C8u
 s1_mapname
 s5J5J5J5J5J5J5J5J5J5J5J5J5J5J5J5Jx
-s8H9C@u
 s9+G(y
 s:  AsyncLoadSpawnGroup -- spawn group already in the loading queue
 s:  AsyncLoadSpawnGroup -- spawn group already loaded
@@ -12888,6 +12941,8 @@ screenshot_width
 screenshots
 script
 scripts/cheatcodes.txt
+scripts/frame_perf_sample_tags_core.vdata
+scripts/frame_perf_sample_tags_game.vdata
 scripts/mod_cheatcodes.txt
 scripts/vscripts
 scripts/vscripts/%s
@@ -12905,6 +12960,7 @@ seems to be defined in
 select$DARWIN_EXTSN
 send_node_sym
 send_table_crc
+sender_name_internal_only
 sendnode
 sendprop_t
 sendtables.bin
@@ -13533,6 +13589,7 @@ t#IcN8
 t#fff
 t#fffff
 t#ffffff
+t$ H;5
 t$ HcD
 t$0HcD
 t$4Lc
@@ -13557,7 +13614,6 @@ t%ffffff
 t&IcD
 t&fffff
 t&ffffff
-t'D9=%lO
 t'HcD3
 t'HcD7
 t'IcD
@@ -13580,6 +13636,7 @@ t-fffff
 t.fffff
 t/H9D
 t/fffff
+t0<uu
 t0fff
 t1A9]0
 t3Ai^8
@@ -13638,6 +13695,13 @@ table_id
 table_name
 table_t
 tables
+tag '%s' appears more than once
+tag '%s' has unsupported value case %d
+tag '%s' not declared
+tag '%s' sent as string but declared as type %d
+tag '%s' sent as uint16 but declared as type %d
+tag '%s' value %u outside declared range [%d,%d
+tag '%s' value '%s' not in the declared list
 tanhf
 target
 target_entity
@@ -14026,10 +14090,8 @@ utlstringtoken
 utocorrelation_FLP
 u{ffff
 űUȋM
-uً=Dkk
 v3fffff
 v8H;5
-v8H;58y
 v8IcV0H
 v:fff
 v:fffff
@@ -14052,7 +14114,9 @@ valid  : %s
 validate
 value
 value_override
+value_string
 value_uint16
+values
 valve_demo_1
 valve_demo_2
 valve_map_field
@@ -14165,8 +14229,10 @@ void CNetworkGameClientBase::BuildClientClassDictionary(CUtlDict<CGameNetworkabl
 void CNetworkGameClientBase::ConstructFakeClientClassesListFromServerClasses() const
 void CNetworkGameClientBase::CopyEntityBaseline(int, int
 void CNetworkGameServer::PrepareSendClientMessages(bool
+void CNetworkGameServerBase::NotifyNetChannelConnectionListeners(CPlayerSlot, INetChannel *, NetChannelNotificationType_t
 void CNetworkServerService::AwaitAsyncJobs
 void CNetworkStringTableContainer::WriteBaselines(bf_write &, int, CServerSideClientBase
+void CPipeInstance::ClearPairedEndData
 void CScreenshotService::Con_PNG_Screenshot_f(const CCommandContext &, const CCommand
 void CScreenshotService::Con_Screenshot_f(const CCommandContext &, const CCommand
 void CSemiAutoRWLockT<CThreadRWLock_FastRead>::Unlock(const char *, int
@@ -14234,7 +14300,6 @@ vtune "pause" | "resume" : Suspend or resume VTune's sampling
 vuffff
 vulkan
 vvffffff
-w I9G(u
 w IcWlH
 w IcWlL
 w#fffff
@@ -14252,6 +14317,9 @@ wXA9w
 wXD+w
 w`A9w
 w`IcWXH
+wait time %g ms out of range
+wait_for_present_ms
+wait_for_rendering_ms
 wait_time
 waiting
 waiting for IsServerRunning

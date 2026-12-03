@@ -107,11 +107,9 @@
 4GBRow
 4SSSE3
 4ffff
-4fffff
 4fffffffffffffff
 4u %4u %4u %4u %4u %4u %4u %4u
 5&YA1A
-5,¸YAiO
 5,¸YiN
 5;FJ$,XEK4
 5J5J5J5J5J5J5J5J5J5J5J5J5J5J5J5Jx
@@ -447,7 +445,7 @@ AYUVToVURow_C
 AYUVToYRow_C
 A\A]A^A
 A\A^A
-A`"BZHTC\BUASCp
+A`)BZHTC^BUASCp
 Adapter: %d
 Adobe APP14 marker: version %d, flags 0x%04x 0x%04x, transform %d
 Affff
@@ -1077,7 +1075,8 @@ I444ToI420
 I444ToNV12
 I444ToNV21
 I601Constants
-I9D$`u
+I9t$`u
+I;4$t
 I;A s H
 I;D$ s
 I;I sSH
@@ -1525,7 +1524,6 @@ Premature end-of-partition0 encountered
 Print Vertex/Index/GPU buffers
 PropertyEditorSystem_001
 Q64Row
-QD;SDty
 QD;SDu
 Qkkbal
 Qny_AVX2
@@ -1587,13 +1585,14 @@ RAWToYJRow_C
 RAWToYJRow_SSSE3
 RAWToYRowMatrix_C
 RAWToYRow_C
-RA`+ARA[A`2ASARARARAp
+RA`*ARA[A`2ASARARBRAp
 RENDER_BUFFER_ACCELERATION_STRUCTURE
 RENDER_BUFFER_BYTEADDRESS_BUFFER
 RENDER_BUFFER_DYNAMIC_ZERO_COPY
 RENDER_BUFFER_IMMOVABLE_ALLOCATION
 RENDER_BUFFER_POOL_ALLOCATED
 RENDER_BUFFER_SHADER_BINDING_TABLE
+RENDER_BUFFER_SPARSE_RESIDENCY
 RENDER_BUFFER_STRUCTURED_BUFFER
 RENDER_BUFFER_UAV_DRAW_INDIRECT_ARGS
 RENDER_BUFFER_USAGE_CONDITIONAL_RENDERING
@@ -1758,6 +1757,7 @@ RenderUtils_001
 Rendersystem/SheetCacheTextureCols
 Rendersystem/SheetCacheTextureRows
 Requested feature was omitted at compile time
+Reserve the VB/IBPool as a sparse buffer and commit memory to it as it grows, rather than reallocating and copying it.  Can be toggled live, which moves each pool into a new buffer
 Resizing IBPool from %s -> %s
 Resizing VBPool from %s -> %s
 ResourceCompilerSystem001
@@ -1780,7 +1780,7 @@ RsRasterizerStateDesc_t
 RsStencilStateDesc_t
 SAWAVASAR
 SBZARAp
-SB\HRA
+SB\FRA
 SNSt3__11
 SSE and SSE2 are required
 SSSE3
@@ -2011,6 +2011,7 @@ Sfffff
 SheetSequenceIntegerId_t
 Show RenderDoc overlay
 Shuffle
+Size in MB of each block of memory committed to a sparse VB/IBPool
 SmartPropsSystem_001
 Smoothing not supported with nonstandard sampling ratios
 SobelRow_Any_SSE2
@@ -2099,6 +2100,8 @@ SwapUVRow_Any_AVX2
 SwapUVRow_Any_SSSE3
 SwapUVRow_C
 SwapUVRow_SSSE3
+Switching IBPool to %s (%s
+Switching VBPool to %s (%s
 System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices
 System/Library/Frameworks/Foundation.framework/Versions/C/Foundation
 TEX: %u textures, %.2fmb
@@ -2109,7 +2112,7 @@ TEXMAN: %s MarkTextureBitsLoaded (%s
 TEXMAN: %s TextureBecameEvicted (%s
 TEXMAN: %s has %d tiles, too few for mip %d, can't sample it as an ordinary texture
 TEXMAN: %s has no tile layout block, it needs recompiling
-TEXMAN: %s is sampled as an ordinary texture, but the virtual texture manager has no tiles for it
+TEXMAN: %s is sampled as an ordinary texture, but the virtual texture manager never set it up ( see its VT: warnings ), so it samples its 1x1 fallback
 TEXMAN: %s is sampled as an ordinary texture, streaming its mips detiled from its %s
 TEXMAN: %s loaded %s %i/%i mips (%ix%i / %ix%i) of %s (%i bytes
 TEXMAN: %s stores its tiled mips out of order, every load of it as an ordinary texture reads all of them
@@ -2134,7 +2137,6 @@ Texture memory:  %s
 Texture streaming validation OK (%d texture loads in flight
 The minimum amount of GPU memory for streaming textures is set to %d MB
 This convar is being accessed prior to ConVar_Register being called
-ThreadGetCurrentId
 ThreadYield
 ToPlane
 ToPlaneRow
@@ -2348,6 +2350,7 @@ Vrad3_001
 VsInputSignatureElement_t
 VsInputSignature_t
 Vulkan
+W [A^A
 W4HcW8H
 W@H;W8u
 W@McGx
@@ -2939,6 +2942,7 @@ nffff
 no composite (not saved with Maximize Compatibility
 no failure reason set
 no memory during frame initialization
+non-sparse
 null VP8Io passed to VP8GetHeaders
 nvert
 ny_AVX2
@@ -2949,25 +2953,25 @@ of channels is zero
 opt/buildbot/buildworker/source2_dota_rel_osx64/build/src/bitmap/floatbitmap.cpp
 opt/buildbot/buildworker/source2_dota_rel_osx64/build/src/bitmap/floatbitmap.cpp(515): Conversion not supported yet
 opt/buildbot/buildworker/source2_dota_rel_osx64/build/src/rendersystem/renderdevicebase.cpp
-opt/buildbot/buildworker/source2_dota_rel_osx64/build/src/rendersystem/renderdevicebase.cpp(1815
+opt/buildbot/buildworker/source2_dota_rel_osx64/build/src/rendersystem/renderdevicebase.cpp(1826
 opt/buildbot/buildworker/source2_dota_rel_osx64/build/src/rendersystem/texturebase.cpp
-opt/buildbot/buildworker/source2_dota_rel_osx64/build/src/rendersystem/texturebase.cpp(3285):Error loading texture: %s
-opt/buildbot/buildworker/source2_dota_rel_osx64/build/src/rendersystem/texturebase.cpp(4151):ResourceHandleToData( %s ) failed! Falling back to error texture
-opt/buildbot/buildworker/source2_dota_rel_osx64/build/src/rendersystem/texturebase.cpp(4154):ResourceHandleToData( %s ) failed! Falling back to error texture
-opt/buildbot/buildworker/source2_dota_rel_osx64/build/src/rendersystem/texturebase.cpp(4187):ResourceHandleToData( %s ) failed! Falling back to error texture
-opt/buildbot/buildworker/source2_dota_rel_osx64/build/src/rendersystem/texturebase.cpp(4190):ResourceHandleToData( %s ) failed! Falling back to error texture
-opt/buildbot/buildworker/source2_dota_rel_osx64/build/src/rendersystem/texturebase.cpp(4212):ResourceHandleToData( %s ) failed! Falling back to error texture
-opt/buildbot/buildworker/source2_dota_rel_osx64/build/src/rendersystem/texturebase.cpp(4215):ResourceHandleToData( %s ) failed! Falling back to error texture
-opt/buildbot/buildworker/source2_dota_rel_osx64/build/src/rendersystem/texturebase.cpp(4235):ResourceHandleToData( %s ) failed! Falling back to error texture
-opt/buildbot/buildworker/source2_dota_rel_osx64/build/src/rendersystem/texturebase.cpp(4238):ResourceHandleToData( %s ) failed! Falling back to error texture
-opt/buildbot/buildworker/source2_dota_rel_osx64/build/src/rendersystem/texturebase.cpp(4258):ResourceHandleToData( %s ) failed! Falling back to error texture
-opt/buildbot/buildworker/source2_dota_rel_osx64/build/src/rendersystem/texturebase.cpp(4261):ResourceHandleToData( %s ) failed! Falling back to error texture
-opt/buildbot/buildworker/source2_dota_rel_osx64/build/src/rendersystem/texturebase.cpp(4283):ResourceHandleToData( %s ) failed! Falling back to error texture
-opt/buildbot/buildworker/source2_dota_rel_osx64/build/src/rendersystem/texturebase.cpp(4286):ResourceHandleToData( %s ) failed! Falling back to error texture
-opt/buildbot/buildworker/source2_dota_rel_osx64/build/src/rendersystem/texturebase.cpp(4298):ResourceHandleToData( %s ) failed! Falling back to error texture
-opt/buildbot/buildworker/source2_dota_rel_osx64/build/src/rendersystem/texturebase.cpp(4301):ResourceHandleToData( %s ) failed! Falling back to error texture
-opt/buildbot/buildworker/source2_dota_rel_osx64/build/src/rendersystem/texturebase.cpp(4313):ResourceHandleToData( %s ) failed! Falling back to error texture
-opt/buildbot/buildworker/source2_dota_rel_osx64/build/src/rendersystem/texturebase.cpp(4316):ResourceHandleToData( %s ) failed! Falling back to error texture
+opt/buildbot/buildworker/source2_dota_rel_osx64/build/src/rendersystem/texturebase.cpp(3284):Error loading texture: %s
+opt/buildbot/buildworker/source2_dota_rel_osx64/build/src/rendersystem/texturebase.cpp(4150):ResourceHandleToData( %s ) failed! Falling back to error texture
+opt/buildbot/buildworker/source2_dota_rel_osx64/build/src/rendersystem/texturebase.cpp(4153):ResourceHandleToData( %s ) failed! Falling back to error texture
+opt/buildbot/buildworker/source2_dota_rel_osx64/build/src/rendersystem/texturebase.cpp(4186):ResourceHandleToData( %s ) failed! Falling back to error texture
+opt/buildbot/buildworker/source2_dota_rel_osx64/build/src/rendersystem/texturebase.cpp(4189):ResourceHandleToData( %s ) failed! Falling back to error texture
+opt/buildbot/buildworker/source2_dota_rel_osx64/build/src/rendersystem/texturebase.cpp(4211):ResourceHandleToData( %s ) failed! Falling back to error texture
+opt/buildbot/buildworker/source2_dota_rel_osx64/build/src/rendersystem/texturebase.cpp(4214):ResourceHandleToData( %s ) failed! Falling back to error texture
+opt/buildbot/buildworker/source2_dota_rel_osx64/build/src/rendersystem/texturebase.cpp(4234):ResourceHandleToData( %s ) failed! Falling back to error texture
+opt/buildbot/buildworker/source2_dota_rel_osx64/build/src/rendersystem/texturebase.cpp(4237):ResourceHandleToData( %s ) failed! Falling back to error texture
+opt/buildbot/buildworker/source2_dota_rel_osx64/build/src/rendersystem/texturebase.cpp(4257):ResourceHandleToData( %s ) failed! Falling back to error texture
+opt/buildbot/buildworker/source2_dota_rel_osx64/build/src/rendersystem/texturebase.cpp(4260):ResourceHandleToData( %s ) failed! Falling back to error texture
+opt/buildbot/buildworker/source2_dota_rel_osx64/build/src/rendersystem/texturebase.cpp(4282):ResourceHandleToData( %s ) failed! Falling back to error texture
+opt/buildbot/buildworker/source2_dota_rel_osx64/build/src/rendersystem/texturebase.cpp(4285):ResourceHandleToData( %s ) failed! Falling back to error texture
+opt/buildbot/buildworker/source2_dota_rel_osx64/build/src/rendersystem/texturebase.cpp(4297):ResourceHandleToData( %s ) failed! Falling back to error texture
+opt/buildbot/buildworker/source2_dota_rel_osx64/build/src/rendersystem/texturebase.cpp(4300):ResourceHandleToData( %s ) failed! Falling back to error texture
+opt/buildbot/buildworker/source2_dota_rel_osx64/build/src/rendersystem/texturebase.cpp(4312):ResourceHandleToData( %s ) failed! Falling back to error texture
+opt/buildbot/buildworker/source2_dota_rel_osx64/build/src/rendersystem/texturebase.cpp(4315):ResourceHandleToData( %s ) failed! Falling back to error texture
 otate
 otateUV
 p    0
@@ -3025,6 +3029,8 @@ r_async_shader_compile_notify_frequency
 r_fullscreen_gamma
 r_gpu_mem_stats
 r_max_texture_pool_size
+r_pooled_buffer_sparse
+r_pooled_buffer_sparse_block_mb
 r_print_buffers
 r_renderdoc_auto_shader_pdbs
 r_renderdoc_capture_frame
@@ -3114,6 +3120,7 @@ sheetcachetexture_.vtex
 solid color
 source_file
 source_line
+sparse
 src_height != 0
 src_height == ((dst_height + 1) / 2
 src_width != 0
@@ -3138,7 +3145,6 @@ t	L9+u
 t	L93u
 t ffffff
 t table
-t!ffffff
 t"ffffff
 t#fff
 t#fffff
@@ -3150,8 +3156,8 @@ t$8HcD
 t$8HcD$4H
 t$8kD
 t$fff
+t$ffff
 t%IcE<I
-t%fffff
 t&fffff
 t&ffffff
 t)fffff
