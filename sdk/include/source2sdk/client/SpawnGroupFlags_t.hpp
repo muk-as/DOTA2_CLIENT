@@ -13,7 +13,7 @@ namespace source2sdk
 {
     namespace client
     {
-        // Enumerator count: 8
+        // Enumerator count: 9
         // Alignment: 4
         // Size: 0x_
         enum class SpawnGroupFlags_t : std::uint32_t
@@ -26,6 +26,7 @@ namespace source2sdk
             SPAWN_GROUP_BLOCK_UNTIL_LOADED = 0x40,
             SPAWN_GROUP_LOAD_STREAMING_DATA = 0x80,
             SPAWN_GROUP_CREATE_NEW_SCENE_WORLD = 0x100,
+            SPAWN_GROUP_DONT_SAVE_RESTORE = 0x200,
         };
     };
 };

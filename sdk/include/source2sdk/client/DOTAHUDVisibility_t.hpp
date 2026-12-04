@@ -13,7 +13,7 @@ namespace source2sdk
 {
     namespace client
     {
-        // Enumerator count: 38
+        // Enumerator count: 39
         // Alignment: 4
         // Size: 0x_
         enum class DOTAHUDVisibility_t : std::uint32_t
@@ -55,7 +55,8 @@ namespace source2sdk
             DOTA_HUD_VISIBILITY_INVENTORY_NEUTRAL_CRAFT = 0x21,
             DOTA_HUD_VISIBILITY_INVENTORY_NEUTRAL_SLOT = 0x22,
             DOTA_HUD_VISIBILITY_INVENTORY_TPSCROLL = 0x23,
-            DOTA_HUD_VISIBILITY_COUNT = 0x24,
+            DOTA_HUD_VISIBILITY_TALENTS = 0x24,
+            DOTA_HUD_VISIBILITY_COUNT = 0x25,
         };
     };
 };
