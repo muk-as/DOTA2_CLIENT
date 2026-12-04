@@ -7185,6 +7185,7 @@
 16CModifierFactoryI50CDOTA_Modifier_VoidSpirit_AetherRemnantCreepDamageE
 16CModifierFactoryI50CDOTA_Modifier_VoidSpirit_AstralStep_ChargeCounterE
 16CModifierFactoryI50CDOTA_Modifier_Warlock_Rain_Of_Chaos_Death_TriggerE
+16CModifierFactoryI50CDOTA_Modifier_Windrunner_ShackleShot_DamageAmp_DCE
 16CModifierFactoryI50CDOTA_Modifier_Windrunner_Windrun_ChargeCounter_DCE
 16CModifierFactoryI50CDOTA_Modifier_Windrunner_Windrun_Invis_Thinker_DCE
 16CModifierFactoryI50CDOTA_Modifier_WitchDoctor_Voodoo_Restoration_AuraE
@@ -7475,6 +7476,7 @@
 16CModifierFactoryI53CDOTA_Modifier_VengefulSpirit_Restitution_EnemyDebuffE
 16CModifierFactoryI53CDOTA_Modifier_Visage_SummonFamiliars_StoneForm_TimerE
 16CModifierFactoryI53CDOTA_Modifier_VoidSpirit_AetherRemnantUnit_TruesightE
+16CModifierFactoryI53CDOTA_Modifier_VoidSpirit_ResonantPulse_AstralMark_DCE
 16CModifierFactoryI53CDOTA_Modifier_Windrunner_BladedFletchettes_Damage_DCE
 16CModifierFactoryI53CDOTA_Modifier_Winter_Wyvern_Arctic_Burn_Frost_AttackE
 16CModifierFactoryI53CDOTA_Modifier_Winter_Wyvern_Essence_Of_The_BlueheartE
@@ -17603,6 +17605,7 @@
 3\n.k_EMsgClientToGCUnderDraftRedeemRewardResponse
 3\n.k_EMsgGCToClientAutomatedTournamentStateChange
 3\n.k_EMsgGCToGCGrantPlusHeroChallengeMatchResults
+3\n.k_EMsgGCToGCUpdateMatchManagementStatsInternal
 3\n.k_EMsgServerToGCGetDarkCarnivalActiveBlessings
 3\n.k_EMsgServerToGCMatchPlayerItemPurchaseHistory
 3\n/CHAT_MESSAGE_LOW_PRIORITY_COMPLETED_EXPLANATION
@@ -20780,6 +20783,7 @@
 50CDOTA_Modifier_VoidSpirit_AetherRemnantCreepDamage
 50CDOTA_Modifier_VoidSpirit_AstralStep_ChargeCounter
 50CDOTA_Modifier_Warlock_Rain_Of_Chaos_Death_Trigger
+50CDOTA_Modifier_Windrunner_ShackleShot_DamageAmp_DC
 50CDOTA_Modifier_Windrunner_Windrun_ChargeCounter_DC
 50CDOTA_Modifier_Windrunner_Windrun_Invis_Thinker_DC
 50CDOTA_Modifier_WitchDoctor_Voodoo_Restoration_Aura
@@ -21178,6 +21182,7 @@
 53CDOTA_Modifier_VengefulSpirit_Restitution_EnemyDebuff
 53CDOTA_Modifier_Visage_SummonFamiliars_StoneForm_Timer
 53CDOTA_Modifier_VoidSpirit_AetherRemnantUnit_Truesight
+53CDOTA_Modifier_VoidSpirit_ResonantPulse_AstralMark_DC
 53CDOTA_Modifier_Windrunner_BladedFletchettes_Damage_DC
 53CDOTA_Modifier_Winter_Wyvern_Arctic_Burn_Frost_Attack
 53CDOTA_Modifier_Winter_Wyvern_Essence_Of_The_Blueheart
@@ -25674,6 +25679,7 @@ Boolean default must be true or false
 Border Erosion
 Border erosion in voxel units ( -1 to use default value based on agent radius
 Boss
+Boss %s is speaking a line. Criteria
 Boss Defeated bonus gold, as a percentage of the boss round gold pool
 BossIntroCameraBlendDuration
 BossIntroMatchVoiceLine
@@ -26623,7 +26629,6 @@ CDOTAGameEvents
 CDOTAGameEvents_API
 CDOTAGameEvents_API::SetTimeOfDay
 CDOTAGameManager
-CDOTAGameManager::InitAddOnSchema
 CDOTAGameManager::SetupUnitSchema took %f msecs\n
 CDOTAGameManagerProxy
 CDOTAGameRules
@@ -35175,6 +35180,7 @@ CDOTA_Modifier_VoidSpirit_Dissimilate_Invis
 CDOTA_Modifier_VoidSpirit_Dissimilate_Phase
 CDOTA_Modifier_VoidSpirit_IntrinsicEdge
 CDOTA_Modifier_VoidSpirit_IntrinsicEdge_DC
+CDOTA_Modifier_VoidSpirit_ResonantPulse_AstralMark_DC
 CDOTA_Modifier_VoidSpirit_ResonantPulse_PhysicalBuff
 CDOTA_Modifier_VoidSpirit_ResonantPulse_Ring
 CDOTA_Modifier_VoidSpirit_ResonantPulse_Ring_DC
@@ -35234,6 +35240,7 @@ CDOTA_Modifier_Windrunner_Powershot_Slow
 CDOTA_Modifier_Windrunner_Powershot_Slow_DC
 CDOTA_Modifier_Windrunner_ShackleShot
 CDOTA_Modifier_Windrunner_ShackleShot_DC
+CDOTA_Modifier_Windrunner_ShackleShot_DamageAmp_DC
 CDOTA_Modifier_Windrunner_ShackleShot_SelfDamageBuff
 CDOTA_Modifier_Windrunner_ShackleShot_SelfDamageBuff_DC
 CDOTA_Modifier_Windrunner_Tailwind
@@ -43456,7 +43463,6 @@ DarkCarnivalGameMode - Skipping the elite roll in boss encounter %s\n
 DarkCarnivalGameModeID_t
 DarkCarnivalGameModeModifierID_t
 DarkCarnivalGameModeModifier_t
-DarkCarnivalGameModeStartup
 DarkCarnivalItemAffix_t
 DarkCarnivalItemPool_t
 DarkCarnivalItemRarityID_t
@@ -43591,7 +43597,7 @@ DebugWeeklyQuestChallenge: Query completed for %s but hero id does not match sel
 Debugger connected\n
 Debugging helper to try out different autostyle configurations\n\tArguments:   \t<{entity_name} / {class_name} / {entity_index} / {no argument = pick what player is looking at}> <var name> <value>\n
 Debugging stopped\n
-Dec  2 2026
+Dec  3 2026
 Decal to use when this explosion occurs
 DecalEmitterSystem
 DecalFlags_t
@@ -53379,6 +53385,7 @@ MultipleGameInstances
 Multiplied by the square of the paid re-rolls made this game and added to the re-roll cost
 Multiplier applied to the attack range bonus while the owner is a melee attacker
 Multiplier on Roshan's move speed growth per second once m_flRoshanFinalMoveSpeedGrowthDelay has passed
+Multiplier on Roshan's move speed growth per second once m_flRoshanFlyingMoveSpeedGrowthDelay has passed
 Multiplier on Roshan's move speed growth per second once m_flRoshanLateMoveSpeedGrowthDelay has passed
 Multiplier on the number of groups each holdout trash refill is split into. Each group picks its own random spawner, so higher values spread a refill out as more, smaller groups
 Multiplier on the per-level ascension bonus damage and health for each level at or above m_nAscensionReducedScalingStartLevel
@@ -53533,6 +53540,7 @@ N23CNmBoneMaskSelectorNode11CDefinitionE
 N23CNmCurrentSyncEventNode11CDefinitionE
 N23CNmIDEventConditionNode11CDefinitionE
 N24CBaseAnimatingController22NetworkVar_m_baseLayerE
+N24CDOTA_BaseNPC_CreatureDC27CDarkCarnivalSpeechCallbackE
 N24CFieldPathHuffmanEncoder12InternalNodeE
 N24CFieldPathHuffmanEncoder5INodeE
 N24CFieldPathHuffmanEncoder8LeafNodeE
@@ -59123,6 +59131,7 @@ Seconds between each experimental stat update
 Seconds between each graph update and tranmission
 Seconds between inventory snapshots
 Seconds into a combat round before its optional objective spawns
+Seconds into the chase after which Roshan flies and his move speed growth per second is multiplied by m_flRoshanFlyingMoveSpeedGrowthMultiplier
 Seconds into the chase after which Roshan's move speed growth per second is multiplied by m_flRoshanFinalMoveSpeedGrowthMultiplier
 Seconds into the chase after which Roshan's move speed growth per second is multiplied by m_flRoshanLateMoveSpeedGrowthMultiplier
 Seconds into the holdout each heavy enemy spawns. Each picks a heavy type seen this run, avoiding repeats until every type has been used
@@ -65957,6 +65966,7 @@ bonus_duration_per_creep_killed
 bonus_duration_per_hero
 bonus_duration_per_hero_killed
 bonus_evasion
+bonus_explosion_radius
 bonus_factor
 bonus_gold
 bonus_gold_cap
@@ -71718,6 +71728,7 @@ explicit_image_layout
 explode
 explode_delay
 explode_fire
+explode_on_expire
 explode_radius
 explodeonspawn
 explodevector
@@ -78168,6 +78179,7 @@ k_EMsgGCToGCSubtractEventPointsFromUser
 k_EMsgGCToGCUpdateAccountChatBan
 k_EMsgGCToGCUpdateAccountInfo
 k_EMsgGCToGCUpdateMatchManagementStats
+k_EMsgGCToGCUpdateMatchManagementStatsInternal
 k_EMsgGCToGCUpdateMatchmakingStats
 k_EMsgGCToGCUpdatePlayerPennantCounts
 k_EMsgGCToGCUpdatePlayerPredictions
@@ -79238,11 +79250,13 @@ launchHeight
 launch_command
 launch_daggers_count
 launch_daggers_range
+launch_delay
 launch_distance
 launch_duration
 launch_event
 launch_global
 launch_height
+launch_interval
 launch_missiles
 launch_radius
 launch_speed
@@ -79395,6 +79409,7 @@ life_break_heal_radius
 life_count
 life_drain
 life_extension
+life_fall_speed_multiplier
 life_model_scale
 life_stealer_assimilate
 life_stealer_assimilate_eject
@@ -81432,6 +81447,7 @@ m_bFloodFillAttribute
 m_bFlutter
 m_bFlying
 m_bFlyingCourier
+m_bFlyingRoared
 m_bFocusFireProcessProcs
 m_bFogEnable
 m_bFogOfWarDisabled
@@ -82152,6 +82168,7 @@ m_bOverrideWithEvent
 m_bOwesLifeForRevive
 m_bOwnerModelChanged
 m_bOwnerRestricted
+m_bPVEOverheadNumbers
 m_bPadding
 m_bPadding2
 m_bParryBonus
@@ -82248,6 +82265,7 @@ m_bProvidedByAura
 m_bPseudoQueueOrders
 m_bPullComplete
 m_bPullFailure
+m_bPulling
 m_bPurchasable
 m_bPurchasedWhileDead
 m_bPurgedDestroy
@@ -84668,6 +84686,7 @@ m_flProgressRate
 m_flProjectileCollisionSize
 m_flProjectileRadius
 m_flProjectileWidth
+m_flPullEndTime
 m_flPullSpeed
 m_flPulseBonusIntensity
 m_flPulseDamage
@@ -84749,6 +84768,8 @@ m_flRootBoneOffset_z
 m_flRopeForceScale
 m_flRoshanFinalMoveSpeedGrowthDelay
 m_flRoshanFinalMoveSpeedGrowthMultiplier
+m_flRoshanFlyingMoveSpeedGrowthDelay
+m_flRoshanFlyingMoveSpeedGrowthMultiplier
 m_flRoshanLateMoveSpeedGrowthDelay
 m_flRoshanLateMoveSpeedGrowthMultiplier
 m_flRoshanMoveSpeedGrowthPerSecond
@@ -85036,6 +85057,7 @@ m_flTormentorPhaseEndTime
 m_flTormentorPhaseStartTime
 m_flTorqueScale
 m_flTorrentStartTime
+m_flTossDuration
 m_flTotalAppliedDamage
 m_flTotalAttributes
 m_flTotalBonusTime
@@ -85152,6 +85174,7 @@ m_flWindMapMax
 m_flWindMapMin
 m_flWindMax
 m_flWindMin
+m_flWindScale
 m_flWindStartTime
 m_flWindowUIScale
 m_flWorldUnitsPerPx
@@ -85303,6 +85326,7 @@ m_hCarriedItem
 m_hCarrier
 m_hCart
 m_hCaster
+m_hCaughtUnits
 m_hCenter
 m_hChainTarget
 m_hChakram
@@ -87030,6 +87054,7 @@ m_nChannelCount
 m_nChannelFX
 m_nChannelFXIndex
 m_nChannelFXIndex2
+m_nChannelFigureFXIndex
 m_nChannelParticle
 m_nChargeFXIndex
 m_nChargesUsed
@@ -89847,6 +89872,7 @@ m_vProjectileLocation
 m_vProjectilePosition
 m_vProjectileVelocity
 m_vPull
+m_vPullCatchCenter
 m_vPullLoc
 m_vPullLocation
 m_vPullPosition
@@ -90409,6 +90435,7 @@ m_vecTradeRecipes
 m_vecTransitionHistory
 m_vecTreeCircleCenter
 m_vecTreeFires
+m_vecTriggeredBeamFX
 m_vecTriggers
 m_vecTrinketChoices
 m_vecTurretActivationTimes
@@ -95949,6 +95976,7 @@ modifier_void_spirit_dissimilate_phase
 modifier_void_spirit_dissimilate_stun
 modifier_void_spirit_intrinsic_edge
 modifier_void_spirit_intrinsic_edge_dc
+modifier_void_spirit_resonant_pulse_astral_mark_dc
 modifier_void_spirit_resonant_pulse_physical_buff
 modifier_void_spirit_resonant_pulse_ring
 modifier_void_spirit_resonant_pulse_ring_dc
@@ -96009,6 +96037,7 @@ modifier_windrunner_powershot_slow
 modifier_windrunner_powershot_slow_dc
 modifier_windrunner_shackle_shot
 modifier_windrunner_shackle_shot_dc
+modifier_windrunner_shackleshot_damage_amp_dc
 modifier_windrunner_shackleshot_self_damage_buff
 modifier_windrunner_shackleshot_self_damage_buff_dc
 modifier_windrunner_tailwind
@@ -102889,6 +102918,7 @@ particles/events/crownfall/survivors/imperia_portal_projectile.vpcf
 particles/events/dark_carnival/channel_outpost/dark_carnival_channel_outpost_link.vpcf
 particles/events/dark_carnival/event_npc_arrow.vpcf
 particles/events/dark_carnival/exit_threshold.vpcf
+particles/events/dark_carnival_pve/overhead_numbers_pve.vpcf
 particles/events/frostivus/frostivus_hat_steal/frostivus_hat_steal_channelled_spell.vpcf
 particles/events/monster_hunter/hunt_complete_fail.vpcf
 particles/events/monster_hunter/hunt_complete_victory.vpcf
@@ -105274,6 +105304,14 @@ particles/units/heroes/hero_void_spirit/aether_remnant/void_spirit_aether_remnan
 particles/units/heroes/hero_void_spirit/aether_remnant/void_spirit_aether_remnant_run_ad.vpcf
 particles/units/heroes/hero_void_spirit/aether_remnant/void_spirit_aether_remnant_watch.vpcf
 particles/units/heroes/hero_void_spirit/aether_remnant/void_spirit_aether_remnant_watch_ad.vpcf
+particles/units/heroes/hero_void_spirit/aether_remnant/void_spirit_aether_remnant_watch_beam.vpcf
+particles/units/heroes/hero_void_spirit/aether_remnant/void_spirit_aether_remnant_watch_core.vpcf
+particles/units/heroes/hero_void_spirit/aether_remnant/void_spirit_aether_remnant_watch_ember.vpcf
+particles/units/heroes/hero_void_spirit/aether_remnant/void_spirit_aether_remnant_watch_ray_beam.vpcf
+particles/units/heroes/hero_void_spirit/aether_remnant/void_spirit_aether_remnant_watch_speckle.vpcf
+particles/units/heroes/hero_void_spirit/aether_remnant/void_spirit_aether_remnant_watch_trail.vpcf
+particles/units/heroes/hero_void_spirit/aether_remnant/void_spirit_aether_remnant_watch_trail_b.vpcf
+particles/units/heroes/hero_void_spirit/aether_remnant/void_spirit_aether_remnant_watch_wisp.vpcf
 particles/units/heroes/hero_void_spirit/astral_step/void_spirit_astral_step.vpcf
 particles/units/heroes/hero_void_spirit/astral_step/void_spirit_astral_step_debuff.vpcf
 particles/units/heroes/hero_void_spirit/astral_step/void_spirit_astral_step_dmg.vpcf
@@ -108651,6 +108689,7 @@ scepter_magic_immune_per_hero
 scepter_mana
 scepter_mana_cost
 scepter_manacost_reduction
+scepter_mark_pct
 scepter_max_charges
 scepter_max_entangle_duration
 scepter_meta_duration
@@ -110004,7 +110043,6 @@ soundevents/game_sounds_roshan_halloween.vsndevts
 soundevents/game_sounds_ui_imported.vsndevts
 soundevents/soundevents_dark_carnival.vsndevts
 soundevents/soundevents_frostivus.vsndevts
-soundevents/voscripts/game_sounds_vo_aghanim.vsndevts
 soundevents/voscripts/game_sounds_vo_announcer.vsndevts
 soundevents/voscripts/game_sounds_vo_announcer_diretide_2012.vsndevts
 soundevents/voscripts/game_sounds_vo_announcer_killing_spree.vsndevts
@@ -111639,6 +111677,8 @@ structure_damage_mod
 stump
 stun_chance
 stun_damage
+stun_damage_amp_duration
+stun_damage_amp_pct
 stun_delay
 stun_duration
 stun_duration_bonus
@@ -115721,6 +115761,7 @@ whirling_death_pct
 whirling_radius
 whirling_tick
 whirlpool_damage
+whirlwind_duration_multiplier
 whitelist_enable
 whitelist_entries
 whitelist_state
@@ -115767,6 +115808,8 @@ wind_map_max
 wind_map_min
 wind_max
 wind_min
+wind_scale_max
+wind_scale_min
 wind_speed
 wind_strength
 window_bucket_count
