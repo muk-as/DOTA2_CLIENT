@@ -13,14 +13,13 @@ namespace source2sdk
 {
     namespace client
     {
-        // Enumerator count: 3
+        // Enumerator count: 2
         // Alignment: 1
         // Size: 0x_
         enum class ExternalAnimGraphInactiveBehavior_t : std::uint8_t
         {
             eNone = 0x0,
-            eUnbind = 0x1,
-            eUnbindAndDelete = 0x2,
+            eDisconnectAndDelete = 0x1,
         };
     };
 };

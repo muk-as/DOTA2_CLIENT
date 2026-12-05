@@ -13,7 +13,7 @@ namespace source2sdk
 {
     namespace client
     {
-        // Enumerator count: 25
+        // Enumerator count: 27
         // Alignment: 4
         // Size: 0x_
         enum class EOverworldFortuneReward : std::uint32_t
@@ -43,6 +43,8 @@ namespace source2sdk
             k_eOverworldFortuneReward_CandyworksReroll = 0x16,
             k_eOverworldFortuneReward_BlessingsCurrencySmall = 0x17,
             k_eOverworldFortuneReward_BlessingsCurrencyLarge = 0x18,
+            k_eOverworldFortuneReward_BlessingsCurrencyAct1Small = 0x19,
+            k_eOverworldFortuneReward_BlessingsCurrencyAct1Large = 0x1a,
         };
     };
 };

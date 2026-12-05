@@ -13,7 +13,7 @@ namespace source2sdk
 {
     namespace client
     {
-        // Enumerator count: 1011
+        // Enumerator count: 1029
         // Alignment: 4
         // Size: 0x_
         enum class EDOTAGCMsg : std::uint32_t
@@ -176,6 +176,7 @@ namespace source2sdk
             k_EMsgGCToServerEvaluateToxicChat = 0x1cfa,
             k_EMsgServerToGCEvaluateToxicChat = 0x1cfb,
             k_EMsgServerToGCEvaluateToxicChatResponse = 0x1cfc,
+            k_EMsgGCToGCUpdateMatchManagementStatsInternal = 0x1cfd,
             k_EMsgGCToGCProcessMatchLeaver = 0x1d02,
             k_EMsgGCNotificationsRequest = 0x1d03,
             k_EMsgGCNotificationsResponse = 0x1d04,
@@ -1029,6 +1030,23 @@ namespace source2sdk
             k_EMsgClientToGCOverworldClaimFortunePermanentRewardResponse = 0x23a8,
             k_EMsgClientToGCOverworldClaimFortuneTellerStoryNode = 0x23a9,
             k_EMsgClientToGCOverworldClaimFortuneTellerStoryNodeResponse = 0x23aa,
+            k_EMsgClientToGCDarkCarnivalPurchaseBlessingLevel = 0x23ab,
+            k_EMsgClientToGCDarkCarnivalPurchaseBlessingLevelResponse = 0x23ac,
+            k_EMsgClientToGCDarkCarnivalSaveActivatedBlessings = 0x23ad,
+            k_EMsgClientToGCDarkCarnivalSaveActivatedBlessingsResponse = 0x23ae,
+            k_EMsgServerToGCGetDarkCarnivalActiveBlessings = 0x23b1,
+            k_EMsgServerToGCGetDarkCarnivalActiveBlessingsResponse = 0x23b2,
+            k_EMsgClientToGCDarkCarnivalPurchaseHeroUnlock = 0x23b3,
+            k_EMsgClientToGCDarkCarnivalPurchaseHeroUnlockResponse = 0x23b4,
+            k_EMsgServerToGCGetDarkCarnivalHeroUnlocks = 0x23b5,
+            k_EMsgServerToGCGetDarkCarnivalHeroUnlocksResponse = 0x23b6,
+            k_EMsgClientToGCDarkCarnivalGetPlayerStats = 0x23b7,
+            k_EMsgClientToGCDarkCarnivalGetPlayerStatsResponse = 0x23b8,
+            k_EMsgClientToGCDarkCarnivalDevResetPlayerStats = 0x23bb,
+            k_EMsgClientToGCDarkCarnivalDevResetPlayerStatsResponse = 0x23bc,
+            k_EMsgSignOutAbilityContributionDelta = 0x23bd,
+            k_EMsgClientToGCUpdatePartyEventGameLevel = 0x23be,
+            k_EMsgClientToGCUpdatePartyEventGameLevelResponse = 0x23bf,
         };
     };
 };
