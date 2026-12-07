@@ -13,7 +13,7 @@ namespace source2sdk
 {
     namespace client
     {
-        // Enumerator count: 34
+        // Enumerator count: 39
         // Alignment: 4
         // Size: 0x_
         enum class DotaDefaultUIElement_t : std::uint32_t
@@ -51,7 +51,12 @@ namespace source2sdk
             DOTA_DEFAULT_UI_TOP_BAR = 0x1d,
             DOTA_DEFAULT_UI_CUSTOMUI_BEHIND_HUD_ELEMENTS = 0x1e,
             DOTA_DEFAULT_UI_AGHANIMS_STATUS = 0x1f,
-            DOTA_DEFAULT_UI_ELEMENT_COUNT = 0x20,
+            DOTA_DEFAULT_UI_PREGAME_HERO_SELECTION = 0x20,
+            DOTA_DEFAULT_UI_INVENTORY_NEUTRAL_CRAFT = 0x21,
+            DOTA_DEFAULT_UI_INVENTORY_NEUTRAL_SLOT = 0x22,
+            DOTA_DEFAULT_UI_INVENTORY_TPSCROLL = 0x23,
+            DOTA_DEFAULT_UI_TALENTS = 0x24,
+            DOTA_DEFAULT_UI_ELEMENT_COUNT = 0x25,
         };
     };
 };
