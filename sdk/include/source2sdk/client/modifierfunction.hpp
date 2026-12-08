@@ -110,7 +110,7 @@ namespace source2sdk
             MODIFIER_PROPERTY_DAMAGEOUTGOING_PERCENTAGE_ILLUSION = 0x2c,
             // MScriptDescription "GetModifierTotalDamageOutgoing_Percentage GetModifierDamageOutgoing_Percentage_Illusion_Amplify"
             MODIFIER_PROPERTY_DAMAGEOUTGOING_PERCENTAGE_ILLUSION_AMPLIFY = 0x2d,
-            // MScriptDescription "P GetModifierTotalDamageOutgoing_Percentage"
+            // MScriptDescription " P GetModifierTotalDamageOutgoing_Percentage"
             MODIFIER_PROPERTY_TOTALDAMAGEOUTGOING_PERCENTAGE = 0x2e,
             // MScriptDescription "GetModifierSpellAmplify_PercentageUnique GetModifierSpellAmplify_Percentage"
             MODIFIER_PROPERTY_SPELL_AMPLIFY_PERCENTAGE = 0x2f,
@@ -188,7 +188,7 @@ namespace source2sdk
             MODIFIER_PROPERTY_MAGICAL_RESISTANCE_BASE_REDUCTION = 0x53,
             // MScriptDescription "GetModifierMagicalResistanceBonus GetModifierMagicalResistanceDirectModification"
             MODIFIER_PROPERTY_MAGICAL_RESISTANCE_DIRECT_MODIFICATION = 0x54,
-            // MScriptDescription "P GetModifierMagicalResistanceBonus"
+            // MScriptDescription "pP GetModifierMagicalResistanceBonus"
             MODIFIER_PROPERTY_MAGICAL_RESISTANCE_BONUS = 0x55,
             // MScriptDescription "GetModifierMagicalResistanceBonusUnique GetModifierMagicalResistanceBonusIllusions"
             MODIFIER_PROPERTY_MAGICAL_RESISTANCE_BONUS_ILLUSIONS = 0x56,
@@ -212,7 +212,7 @@ namespace source2sdk
             MODIFIER_PROPERTY_HEALTH_REGEN_PERCENTAGE_UNIQUE = 0x5f,
             // MScriptDescription "GetModifierManaBonus GetModifierHealthBonus"
             MODIFIER_PROPERTY_HEALTH_BONUS = 0x60,
-            // MScriptDescription "P GetModifierManaBonus"
+            // MScriptDescription "PP GetModifierManaBonus"
             MODIFIER_PROPERTY_MANA_BONUS = 0x61,
             // MScriptDescription "GetModifierExtraHealthBonus GetModifierExtraStrengthBonus"
             MODIFIER_PROPERTY_EXTRA_STRENGTH_BONUS = 0x62,
@@ -526,7 +526,7 @@ namespace source2sdk
             MODIFIER_PROPERTY_RADAR_COOLDOWN_REDUCTION = 0xfc,
             // MScriptDescription "GetAttackSound GetActivityTranslationModifiers"
             MODIFIER_PROPERTY_TRANSLATE_ACTIVITY_MODIFIERS = 0xfd,
-            // MScriptDescription "P0P GetAttackSound"
+            // MScriptDescription "0P GetAttackSound"
             MODIFIER_PROPERTY_TRANSLATE_ATTACK_SOUND = 0xfe,
             // MScriptDescription "GetModifierProvidesFOWVision GetUnitLifetimeFraction"
             MODIFIER_PROPERTY_LIFETIME_FRACTION = 0xff,
@@ -728,7 +728,7 @@ namespace source2sdk
             MODIFIER_PROPERTY_SKIP_ATTACK_REGULATOR = 0x161,
             // MScriptDescription "GetModifierAdditionalNutralItemDrops GetModifierMiss_Percentage_Target"
             MODIFIER_PROPERTY_MISS_PERCENTAGE_TARGET = 0x162,
-            // MScriptDescription " 8P GetModifierAdditionalNutralItemDrops"
+            // MScriptDescription "08P GetModifierAdditionalNutralItemDrops"
             MODIFIER_PROPERTY_ADDITIONAL_NEUTRAL_ITEM_DROPS = 0x163,
             // MScriptDescription "GetModifierHPRegenMultiplierPreAmplification GetModifierKillStreakBonusGoldPercentage"
             MODIFIER_PROPERTY_KILL_STREAK_BONUS_GOLD_PERCENTAGE = 0x164,
@@ -766,7 +766,7 @@ namespace source2sdk
             MODIFIER_PROPERTY_AVOID_ATTACK_PROCS = 0x174,
             // MScriptDescription "GetModifierProperty_PhysicalLifesteal OnRuneSpawn"
             MODIFIER_EVENT_ON_RUNE_SPAWN = 0x175,
-            // MScriptDescription "9P GetModifierProperty_PhysicalLifesteal"
+            // MScriptDescription " GetModifierProperty_PhysicalLifesteal"
             MODIFIER_PROPERTY_PHYSICAL_LIFESTEAL = 0x176,
             // MScriptDescription "GetModifierProperty_MagicalLifesteal"
             MODIFIER_PROPERTY_MAGICAL_LIFESTEAL = 0x177,
@@ -810,7 +810,7 @@ namespace source2sdk
             MODIFIER_PROPERTY_OVERRIDE_CREEP_BOUNTY = 0x18a,
             // MScriptDescription "GetModifierOverrideUntargetableFrom GetModifierOverrideBaseDamage"
             MODIFIER_PROPERTY_OVERRIDE_BASE_DAMAGE = 0x18b,
-            // MScriptDescription "P GetModifierOverrideUntargetableFrom"
+            // MScriptDescription "pP GetModifierOverrideUntargetableFrom"
             MODIFIER_PROPERTY_UNTARGETABLE_FROM = 0x18c,
             // MScriptDescription "GetModifierSuperIllusionWithItems GetModifierOverrideUntargetableTo"
             MODIFIER_PROPERTY_UNTARGETABLE_TO = 0x18d,
@@ -818,7 +818,7 @@ namespace source2sdk
             MODIFIER_PROPERTY_SUPER_ILLUSION_WITH_ITEMS = 0x18e,
             // MScriptDescription "OnIllusionCreated OnPurged"
             MODIFIER_EVENT_ON_PURGE = 0x18f,
-            // MScriptDescription " OnIllusionCreated"
+            // MScriptDescription "P OnIllusionCreated"
             MODIFIER_EVENT_ON_ILLUSION_CREATED = 0x190,
             // MScriptDescription "GetModifierReplaceAttack GetModifierHeroLevelScale"
             MODIFIER_PROPERTY_HEROLEVELSCALE = 0x191,
@@ -842,9 +842,9 @@ namespace source2sdk
             MODIFIER_EVENT_ON_TREE_PLANTED = 0x19a,
             // MScriptDescription "GetModifierHeroKillBountyBonus OnDamageHPLossSelf"
             MODIFIER_EVENT_ON_DAMAGE_HP_LOSS_SELF = 0x19b,
-            // MScriptDescription "jmO GetModifierHeroKillBountyBonus"
+            // MScriptDescription "kmO GetModifierHeroKillBountyBonus"
             MODIFIER_PROPERTY_HERO_KILL_BOUNTY_BONUS = 0x19c,
-            // MScriptDescription " GetModifierPropertyAttackPotency"
+            // MScriptDescription "P GetModifierPropertyAttackPotency"
             MODIFIER_PROPERTY_ATTACK_POTENCY = 0x19d,
             // MScriptDescription "GetModifierHealthDrainConstant"
             MODIFIER_PROPERTY_HEALTH_DRAIN_CONSTANT = 0x19e,

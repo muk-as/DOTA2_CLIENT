@@ -11454,6 +11454,7 @@
 25CMsgSteamLearnDataElement
 25CMsgSteamLearnMatchHeroV6
 25CMsgSteamLearnMatchHeroV8
+25CMsgSteamLearnTalentSkill
 25CNETMsg_SpawnGroup_Unload
 25CNavMeshGameEventListener
 25CNavObstacleConnectionMgr
@@ -37864,6 +37865,7 @@ CMsgSteamLearnMatchStateV5
 CMsgSteamLearnPlayerMatchState
 CMsgSteamLearnPlayerTimedStats
 CMsgSteamLearnServerInfo
+CMsgSteamLearnTalentSkill
 CMsgSteamLearn_BatchOperation_Request
 CMsgSteamLearn_BatchOperation_Response"W
 CMsgSteamLearn_CacheData_Request
@@ -40953,6 +40955,7 @@ CutDown
 CutDownRegrowAfter
 Cuts down this tree. Parameters: float flRegrowAfter (-1 = never regrow), int nTeamNumberKnownTo (-1 = invalid team
 Cuts down this tree. Parameters: int nTeamNumberKnownTo (-1 = invalid team
+Cv
 Cycle: %.5f (%.5f
 Cycles through different minimap debug modes
 Cycles through grid modes
@@ -43603,7 +43606,7 @@ DebugWeeklyQuestChallenge: Query completed for %s but hero id does not match sel
 Debugger connected\n
 Debugging helper to try out different autostyle configurations\n\tArguments:   \t<{entity_name} / {class_name} / {entity_index} / {no argument = pick what player is looking at}> <var name> <value>\n
 Debugging stopped\n
-Dec  3 2026
+Dec  7 2026
 Decal to use when this explosion occurs
 DecalEmitterSystem
 DecalFlags_t
@@ -43991,6 +43994,7 @@ DotaPreGameItemPurchases
 DotaPseudoRandomType
 DotaSpectatorGraphManager
 DotaStatTracker_global_server
+DotaTalentSkill
 DotaTime
 DotaTreeId_t
 DotaTrophies_global_server
@@ -49263,6 +49267,7 @@ Hero_Hoodwink.Boomerang.Slow
 Hero_Hoodwink.Boomerang.Slow.Creep
 Hero_Hoodwink.Boomerang.Target
 Hero_Hoodwink.Bushwhack.Cast
+Hero_Hoodwink.Bushwhack.Impact
 Hero_Hoodwink.Bushwhack.Target
 Hero_Hoodwink.Scurry.Cast
 Hero_Hoodwink.Scurry.End
@@ -50787,6 +50792,7 @@ InfoForResourceTypeIPulseGraphDef
 InfoPanel
 Information about a neutral item being selected
 Information about a pregame item purchase
+Information about a talent getting skilled up
 Information about a ward being placed
 Information about an ability getting skilled up
 Information about an item purchase
@@ -53747,6 +53753,7 @@ N5GCSDK17GCClientJobLambdaIZN18CSteamLearnManager15SnapshotProjectEjjRK10CUtlVec
 N5GCSDK17GCClientJobLambdaIZN18CSteamLearnManager18RegisterDataSourceI23CMsgSteamLearnMatchInfoEEvPKcS5_jjEUlvE_EE
 N5GCSDK17GCClientJobLambdaIZN18CSteamLearnManager18RegisterDataSourceI25CMsgSteamLearnMatchHeroV6EEvPKcS5_jjEUlvE_EE
 N5GCSDK17GCClientJobLambdaIZN18CSteamLearnManager18RegisterDataSourceI25CMsgSteamLearnMatchHeroV8EEvPKcS5_jjEUlvE_EE
+N5GCSDK17GCClientJobLambdaIZN18CSteamLearnManager18RegisterDataSourceI25CMsgSteamLearnTalentSkillEEvPKcS5_jjEUlvE_EE
 N5GCSDK17GCClientJobLambdaIZN18CSteamLearnManager18RegisterDataSourceI26CMsgSteamLearnAbilitySkillEEvPKcS5_jjEUlvE_EE
 N5GCSDK17GCClientJobLambdaIZN18CSteamLearnManager18RegisterDataSourceI26CMsgSteamLearnMatchStateV5EEvPKcS5_jjEUlvE_EE
 N5GCSDK17GCClientJobLambdaIZN18CSteamLearnManager18RegisterDataSourceI27CMsgSteamLearnMatchHeroesV3EEvPKcS5_jjEUlvE_EE
@@ -56323,6 +56330,7 @@ Pd
 Peak Iterations: %d\n
 Peak MS: %2.3f\n
 Peak Updates: %d\n
+Percent bonus to carnival tickets per ascension level, applied after the Cogliacci rewards and before the ascension unlock reward
 Percent bonus to currency gain per party member >1
 Percent chance a Limited Time Offer rolls a souvenir. Normal items take whatever percent souvenirs and shards do not use
 Percent chance a Limited Time Offer rolls an Aghanim's Shard. Skipped entirely if the player already has one
@@ -60856,6 +60864,7 @@ Stats Reporting: Updated: DarkCarnivalStatsPlayerRound_t Player %d, Round %d, De
 Stats Reporting: Updated: DarkCarnivalStatsPlayer_t Player %d,  Gold Spent on Consumables %d\n
 Stats Reporting: Updated: DarkCarnivalStatsPlayer_t Player %d, Active Blessings %d\n
 Stats Reporting: Updated: DarkCarnivalStatsPlayer_t Player %d, Death Count %d\n
+Stats Reporting: Updated: DarkCarnivalStatsPlayer_t Player %d, Hero %d\n
 Stats Reporting: Updated: DarkCarnivalStatsTeamRound_t Round %d, Duration %d\n
 Stats Reporting: Updated: DarkCarnivalStatsTeamRound_t Round %d, Elite Count %d\n
 Stats Reporting: Updated: DarkCarnivalStatsTeamRound_t Round %d, Exp Percent Earned %d (%d / %d), Exp Percent Carried Over %d (%d / %d)\n
@@ -67619,7 +67628,6 @@ cpu_num_efficiency
 cpu_num_logical
 cpu_num_performance
 cpu_num_physical
-cq
 cq_buffer_bloat_msecs_max
 cq_debug
 cq_dilation_percentage
@@ -80967,6 +80975,7 @@ m_bAreWeatherEffectsDisabled
 m_bArmed
 m_bArrived
 m_bAscensionLevelPicker
+m_bAscensionLevelTicketBonusGranted
 m_bAscensionUnlockTicketsGranted
 m_bAsynchronouslySpawnEntities
 m_bAtMaxLimit
@@ -81234,6 +81243,7 @@ m_bDefeated
 m_bDefendersFieldDisabled
 m_bDeferBreak
 m_bDelayed
+m_bDeleteNPCControllerAfterUpdate
 m_bDeliverWhileVisibleOnly
 m_bDeny
 m_bDeprecated
@@ -83607,6 +83617,7 @@ m_flCancelTime
 m_flCapsuleLength
 m_flCapsuleRadius
 m_flCaptureProgress
+m_flCarnivalTicketsBonusPctPerAscensionLevel
 m_flCastDistance
 m_flCastEscalationPct
 m_flCastRange
@@ -100044,6 +100055,7 @@ n\tsummaries
 n\tsurvey_id
 n\tsvc_dummy
 n\tsync_type
+n\ttalent_id
 n\ttarget_hp
 n\tteam_id_1
 n\tteam_id_2
@@ -107720,7 +107732,6 @@ river_damage_pct
 river_paint_duration
 river_paint_item_defs
 river_speed
-ro_Hoodwink.Bushwhack.Impact
 roaming_duration
 roaming_radius
 roaming_seconds_per_rotation
@@ -109635,6 +109646,7 @@ skill4_level
 skill5_level
 skill6_level
 skilled_abilities
+skilled_talents
 skills
 skin
 skin index
