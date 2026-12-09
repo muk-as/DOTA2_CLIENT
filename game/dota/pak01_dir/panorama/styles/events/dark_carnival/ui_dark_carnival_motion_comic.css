@@ -79,6 +79,8 @@ DOTAMotionComic.Initialized.Finished
 {
 	width: 100%;
 	height: 100%;
+	horizontal-align: center;
+	vertical-align: center;
 	transition-property: opacity;
 	transition-duration: 0.1s;
 	opacity: 0;
@@ -136,6 +138,27 @@ DOTAMotionComic.Initialized.Finished
 	animation-fill-mode: forwards;
 }
 
+.NoMotionComicVideoFade #MotionComicVideo1,.NoMotionComicVideoFade #MotionComicVideo2
+{
+	transition-duration: 0s;
+	transition-delay: 0s;
+}
+
+.FadeOutMotionComicImage #MotionComicImage1,.FadeOutMotionComicImage #MotionComicImage2
+{
+	visibility: visible;
+	opacity: 0;
+	z-index: 2;
+	transition-property: opacity;
+	transition-duration: 0.4s;
+	transition-timing-function: ease-out;
+}
+
+.FadeOutMotionComicImage .HasImage #MotionComicImage1,.FadeOutMotionComicImage .HasImage #MotionComicImage2
+{
+	opacity: 1;
+}
+
 @keyframes 'MotionComicFadeIn'
 {
 	0%
@@ -160,6 +183,143 @@ DOTAMotionComic.Initialized.Finished
 	100%
 	{
 		opacity: 0;
+	}
+	
+}
+
+.lc_hood_epilogue .MotionComicBackground
+{
+	width: 38.76%;
+	height: width-percentage( 95.07% );
+	horizontal-align: center;
+	vertical-align: center;
+	background-image: url("s2r://panorama/images/events/dark_carnival/visual_novel/motion_comics/lc_hood_epilogue_burst_png.vtex");
+	background-size: contain;
+	background-position: center;
+	background-repeat: no-repeat;
+	transform: translateX( -4% ) translateY( 4% );
+	opacity: 0;
+}
+
+.lc_hood_epilogue.Frame1 .MotionComicBackground
+{
+	opacity: 1;
+	animation-name: LcHoodBurstGrowFade;
+	animation-duration: 4s;
+	animation-timing-function: ease-out;
+	animation-iteration-count: 1;
+	animation-fill-mode: forwards;
+}
+
+.FadeInMotionComic .lc_hood_epilogue .MotionComicFrameContent,.FadeOutMotionComic .lc_hood_epilogue .MotionComicFrameContent
+{
+	animation-name: none;
+}
+
+.FadeInMotionComic .lc_hood_epilogue
+{
+	animation-name: MotionComicFadeIn;
+	animation-duration: 0.5s;
+	animation-timing-function: ease-in;
+}
+
+.FadeOutMotionComic .lc_hood_epilogue
+{
+	animation-name: MotionComicFadeOut;
+	animation-duration: 0.4s;
+	animation-timing-function: ease-out;
+	animation-fill-mode: forwards;
+}
+
+.ShakeMotionComicImage .MotionComicFrameContent
+{
+	animation-name: MotionComicImageShake;
+	animation-duration: 0.5s;
+}
+
+@keyframes 'LcHoodBurstGrowFade'
+{
+	0%
+	{
+		opacity: 0;
+		pre-transform-scale2d: .5;
+	}
+	
+	2%
+	{
+		opacity: 1;
+		pre-transform-scale2d: .5;
+	}
+	
+	30%
+	{
+		opacity: 0;
+		pre-transform-scale2d: 1.7;
+	}
+	
+	100%
+	{
+		opacity: 0;
+		pre-transform-scale2d: 5;
+	}
+	
+}
+
+@keyframes 'MotionComicImageShake'
+{
+	0%
+	{
+		transform: translateX( -20px );
+	}
+	
+	10%
+	{
+		transform: translateX( 20px );
+	}
+	
+	20%
+	{
+		transform: translateX( -18px );
+	}
+	
+	30%
+	{
+		transform: translateX( 18px );
+	}
+	
+	40%
+	{
+		transform: translateX( -16px );
+	}
+	
+	50%
+	{
+		transform: translateX( 16px );
+	}
+	
+	60%
+	{
+		transform: translateX( -13px );
+	}
+	
+	70%
+	{
+		transform: translateX( 13px );
+	}
+	
+	80%
+	{
+		transform: translateX( -10px );
+	}
+	
+	90%
+	{
+		transform: translateX( 10px );
+	}
+	
+	100%
+	{
+		transform: translateX( -10px );
 	}
 	
 }

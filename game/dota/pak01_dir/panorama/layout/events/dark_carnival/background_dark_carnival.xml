@@ -27,22 +27,21 @@
 			</Panel>
 			<Panel class="BackgroundSceneContainer">
 				<Panel class="BackgroundOcclude" />
-				<DOTAScenePanel id="DarkCarnivalDashboard2" class="DarkCarnivalDashboard" onload="RunPageAnimation( &apos;DarkCarnivalDashboard2&apos; );" map="maps/events/dark_carnival/dark_carnival_dashboard_act2" hittest="true" squarePixels="true" particleonly="false" renderdeferred="true" deferredalpha="false" camera="versus_camera" light="dashboard_light" antialias="true" pin-fov="vertical" rotateonmousemove="true" yawmin="0" yawmax="0" pitchmin="0" pitchmax="0" />
+				<DOTAScenePanel id="DarkCarnivalDashboard2" class="DarkCarnivalDashboard" onload="RunPageAnimation( &apos;DarkCarnivalDashboard2&apos; );" map="maps/events/dark_carnival/dark_carnival_dashboard_act2_part2_background" hittest="true" squarePixels="true" particleonly="false" renderdeferred="true" deferredalpha="false" camera="versus_camera" light="dashboard_light" antialias="true" pin-fov="vertical" rotateonmousemove="true" yawmin="0" yawmax="0" pitchmin="0" pitchmax="0" />
+				<DOTAScenePanel id="DarkCarnivalDashboard2Foreground" class="DarkCarnivalDashboard" onload="RunPageAnimation( &apos;DarkCarnivalDashboard2Foreground&apos; );" map="maps/events/dark_carnival/dark_carnival_dashboard_act2_part2_foreground" hittest="true" squarePixels="true" particleonly="false" renderdeferred="true" deferredalpha="true" camera="versus_camera" light="dashboard_light" antialias="true" pin-fov="vertical" rotateonmousemove="true" yawmin="0" yawmax="0" pitchmin="0" pitchmax="0" />
 			</Panel>
 		</Panel>
 		<Panel class="BackgroundSceneContainer">
-			<Panel class="DarkCarnivalDashboardHeroMiddle" onmouseover="OnHeroSceneFocus(&apos;oracle&apos;)" onmouseout="HeroLightReset(&apos;oracle&apos;);CancelPendingHeroGesture(&apos;oracle&apos;)" onactivate="OnHeroSceneActivated(&apos;oracle&apos;)" />
-			<Panel class="DarkCarnivalDashboardHeroRight" onmouseover="OnHeroSceneFocus(&apos;bristleback&apos;)" onmouseout="HeroLightReset(&apos;bristleback&apos;); CancelPendingHeroGesture(&apos;bristleback&apos;)" onactivate="OnHeroSceneActivated(&apos;bristleback&apos;)" />
-			<Panel class="DarkCarnivalDashboardHeroLeft" onmouseover="OnHeroSceneFocus(&apos;axe&apos;)" onmouseout="HeroLightReset(&apos;axe&apos;); CancelPendingHeroGesture(&apos;axe&apos;)" onactivate="OnHeroSceneActivated(&apos;axe&apos;)" />
 			<Panel class="DarkCarnivalDashboardFooter" />
+			<Panel class="DarkCarnivalDashboardHeroBex" onmouseover="OnHeroSceneFocus(&apos;bex&apos;);" onmouseout="HeroLightReset(&apos;bex&apos;); CancelPendingHeroGesture(&apos;bex&apos;);" onactivate="OnHeroSceneActivated(&apos;bex&apos;)" />
 			<DOTADarkCarnivalActSelector id="DarkCarnivalActSelector" class="Large" />
 		</Panel>
 		<Panel class="ActUIContainer" hittest="false">
 			<DOTADarkCarnivalReward class="FirstClaimReward RewardTypeIcon Large" reward-type="k_eDarkCarnivalRewardVisual_Chest" />
-			<Panel class="MainContainer">
+			<Panel class="MainContainer" hittest="false">
 				<Image class="BottomGears" src="s2r://panorama/images/events/dark_carnival/dashboard/bottom_gears_png.vtex" scaling="stretch-to-fit-preserve-aspect" />
 				<Label class="EventIntroduction DisplaySmall" text="#DOTA_DarkCarnival_FrontPage_SmallEventDescription" />
-				<Panel class="MainContents">
+				<Panel class="MainContents" hittest="false">
 					<Image class="EventProgressBackground" src="s2r://panorama/images/events/dark_carnival/dashboard/dashboard_ui_wood_background_png.vtex" scaling="stretch-to-fit-preserve-aspect" />
 					<Panel class="FirstTimeContainer Act1Intro">
 						<Label class="EventIntroductionFirstTime DisplaySmall" text="#DOTA_DarkCarnival_Splash_EventDescriptionShort" />
@@ -64,7 +63,7 @@
 						<Label text="#DOTA_Hero_Selection_Connecting" class="NoDataText" />
 						<Panel class="Spinner" />
 					</Panel>
-					<Panel class="EventProgressContainer">
+					<Panel class="EventProgressContainer" hittest="false">
 						<DOTADarkCarnivalCompletionProgress id="CompletionProgress" />
 						<Panel class="EventWidgets">
 							<Panel id="NextRewardContainer" class="Widget NextRewardWidget">
@@ -170,6 +169,12 @@
 					<Panel id="EventActionsAct2" class="EventActionsContainer Act2">
 						<Label class="LabelMedium VisitWebsiteLink" text="#DOTA_DarkCarnival_FrontPage_VisitWebsite" onactivate="ExternalBrowserGoToDOTAURL( cosmicchaos )" />
 						<DOTADarkCarnivalButton id="ViewEventButton" class="Wide" text="#DOTA_DarkCarnival_FrontPage_ViewEvent" onactivate="DOTAShowDarkCarnivalOverworldPage( 0 );" />
+						<Label class="LabelMedium ViewComicLink" text="#DOTA_DarkCarnival_FrontPage_ViewComic" onactivate="ShowComicPopup( cosmic_chaos ); DOTAAcknowledgeViolator( &apos;dark_carnival_cosmic_chaos_comic_violator&apos; );">
+							<DOTAViolator id="ViewComicViolator" class="DOTAViolator" name="dark_carnival_cosmic_chaos_comic_violator" hittest="false">
+								<Panel class="DOTAViolatorOuter" />
+								<Panel class="DOTAViolatorInner" />
+							</DOTAViolator>
+						</Label>
 					</Panel>
 				</Panel>
 			</Panel>

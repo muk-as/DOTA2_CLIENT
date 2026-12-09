@@ -16,6 +16,7 @@
 			<Panel class="HeroCard" onactivate="DOTADarkCarnivalHeroCardActivated()" onmouseover="DOTADarkCarnivalHeroCardMouseOver()" onmouseout="DOTADarkCarnivalHeroCardMouseOut()" hittestchildren="false">
 				<DOTAHeroImage id="HeroImage" class="HeroCardImage" heroimagestyle="portrait" scaling="stretch-to-cover-preserve-aspect" />
 				<Image class="HeroCardLockIcon" src="s2r://panorama/images/control_icons/24px/lock.vsvg" />
+				<Panel id="OverworldTokens" class="HeroCardTickets" />
 			</Panel>
 		</snippet>
 		<snippet name="DarkCarnivalHeroSelectPlayer">
@@ -37,7 +38,10 @@
 				<Panel class="SubtitleContainer">
 					<Label class="TitleSmall EventSubtitle" text="#DOTA_DarkCarnival_Act2GameModeTitle" />
 				</Panel>
-				<Label class="HeroSelectTimer" text="{s:time_remaining}" />
+				<Panel class="TimerContainer">
+					<Label class="HeroSelectTimer" text="{s:time_remaining}" />
+					<DOTADarkCarnivalAscensionBadge id="AscensionLevelBadge" class="AscensionLevelBadge" tooltiptype="none" />
+				</Panel>
 			</Panel>
 		</Panel>
 		<Image class="Curtain Left" src="s2r://panorama/images/events/dark_carnival/overworld/curtain_png.vtex" scaling="stretch-to-fit-preserve-aspect" hittest="false" />
@@ -79,6 +83,14 @@
 			</Panel>
 			<Panel class="HeroPickerContainer">
 				<Label class="HeroPickerTitle titleFont" text="#DarkCarnival_HeroSelect_Title" />
+				<Panel id="TicketFilter" class="TicketFilter">
+					<Label class="TicketFilterTitle" text="#DOTA_DarkCarnival_Filters_TicketsNeededShort" />
+					<Panel class="TicketFilterItems" onmouseover="DOTAShowDarkCarnivalHeroHighlighterTooltip()" onmouseout="DOTAHideDarkCarnivalHeroHighlighterTooltip()" onactivate="DOTADarkCarnivalToggleTicketFilter()">
+						<Button id="TicketFilterButton" class="TicketFilterButton" />
+						<Image class="TicketFilterLogo" src="s2r://panorama/images/events/dark_carnival/logos/dark_carnival_logo_png.vtex" scaling="stretch-to-fit-preserve-aspect" />
+						<Image class="TicketFilterLogoCN" src="s2r://panorama/images/events/dark_carnival/logos/dark_carnival_logo_cn_png.vtex" scaling="stretch-to-fit-preserve-aspect" />
+					</Panel>
+				</Panel>
 				<Panel id="HeroPicker" class="HeroPicker">
 					<Panel class="AttributeColumn StrengthColumn">
 						<Panel class="AttributeHeader">
@@ -144,6 +156,21 @@
 		<Panel class="LockInContainer" />
 		<Button id="DashboardButton" onactivate="DOTAHUDShowDashboard();" />
 		<Button id="SettingsRebornButton" onactivate="DOTAShowSettingsRebornPopup();" />
+		<Panel id="RecentChanges" class="RecentChanges" onactivate="DarkCarnivalToggleRecentChanges()" onmouseover="UIShowTextTooltip( #DarkCarnival_HeroSelect_RecentChanges_Tooltip );" onmouseout="UIHideTextTooltip();">
+			<Panel class="RecentChangesPing" hittest="false" />
+			<Label class="RecentChangesLabel" hittest="false" text="#DarkCarnival_HeroSelect_RecentChanges" />
+		</Panel>
+		<Panel id="RecentChangesPopup" class="RecentChangesPopup">
+			<Panel class="RecentChangesPopupHeader">
+				<Label class="RecentChangesPopupTitle" text="#DarkCarnival_HeroSelect_RecentChanges" />
+				<Panel class="RecentChangesCloseButton" onactivate="DarkCarnivalCloseRecentChanges()">
+					<Image class="CloseIcon" src="s2r://panorama/images/control_icons/24px/x_close.vsvg" scaling="stretch-to-fit-preserve-aspect" />
+				</Panel>
+			</Panel>
+			<Panel class="RecentChangesScroll">
+				<Panel id="RecentChangesNotes" class="RecentChangesNotes" />
+			</Panel>
+		</Panel>
 		<Panel id="BlessingsOverlay" class="BlessingsOverlay" acceptsfocus="true" oncancel="DOTADarkCarnivalCloseBlessings()">
 			<Panel class="BlessingsOverlayBody">
 				<Panel class="BlessingsOverlayBodyContents">

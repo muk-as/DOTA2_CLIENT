@@ -1,0 +1,76 @@
+<!-- xml reconstructed by Source 2 Viewer 0.0.0.0 - https://valveresourceformat.github.io -->
+<root>
+	<styles>
+		<include src="s2r://panorama/styles/dotastyles.vcss" />
+		<include src="s2r://panorama/styles/dashboard_page_shared.vcss" />
+		<include src="s2r://panorama/styles/leaf_pages/dashboard_page_debut_styles.vcss" />
+		<include src="s2r://panorama/styles/leaf_pages/dashboard_page_debut_bex.vcss" />
+	</styles>
+	<scripts>
+		<include src="s2r://panorama/scripts/util.vts" />
+		<include src="s2r://panorama/scripts/common/async.vts" />
+		<include src="s2r://panorama/scripts/sequence_actions.vts" />
+		<include src="s2r://panorama/scripts/dota_sequence_actions.vts" />
+		<include src="s2r://panorama/scripts/leaf_pages/dashboard_page_debut_bex.vts" />
+	</scripts>
+	<snippets>
+		<snippet name="ModelSnippet">
+			<Panel>
+				<DOTAScenePanel id="ModelBackground" map="backgrounds/hero_showcase_bex" camera="herocamera" light="light_hero" renderdeferred="true" squarePixels="true" pin-fov="vertical" rotateonmousemove="true" antialias="true" particleonly="false" hittest="false" />
+			</Panel>
+		</snippet>
+	</snippets>
+	<DOTAReferencePage class="DashboardPage" onnavigatedto="StartBexDebut()" onnavigatedaway="ResetBexDebut()" oncancel="SkipDebutVideo()">
+		<Panel id="MainContainer" hittest="false">
+			<Panel id="ModelContainer" hittest="false" />
+			<Panel id="BottomGradient" hittest="false" />
+			<Panel id="DebutInformation" hittest="false">
+				<Panel id="InformationBody" class="TopBottomFlow" hittest="false">
+					<Panel id="TitleContainer" hittest="false">
+						<Panel class="Title" hittest="false" />
+					</Panel>
+					<Panel id="ScrollPanel" class="TopBottomFlow">
+						<Panel id="HeroSubtitle">
+							<Label class="RoleLabel" id="Ranged" text="#DOTA_AttackCapability_Ranged" />
+							<Label class="RoleLabel" text="#DOTA_HeroRole_Disabler" onmouseover="UIShowTextTooltip( #DOTA_HeroRole_Description_Disabler )" onmouseout="UIHideTextTooltip()" />
+							<Label class="RoleLabel" text="#DOTA_HeroRole_Initiator" onmouseover="UIShowTextTooltip( #DOTA_HeroRole_Description_Initiator )" onmouseout="UIHideTextTooltip()" />
+						</Panel>
+						<Panel class="AttributeComplexityContainer">
+							<Panel class="Dash Left" />
+							<Image class="PrimaryAttribute" src="s2r://panorama/images/control_icons/24px/attribute_intelligence.vsvg" scaling="stretch-to-fit-preserve-aspect" />
+							<Panel class="HeroComplexity">
+								<Image class="HeroComplexityPip" src="s2r://panorama/images/control_icons/24px/hero_complexity_full.vsvg" scaling="stretch-to-fit-preserve-aspect" />
+								<Image class="HeroComplexityPip" src="s2r://panorama/images/control_icons/24px/hero_complexity_full.vsvg" scaling="stretch-to-fit-preserve-aspect" />
+								<Image class="HeroComplexityPip" src="s2r://panorama/images/control_icons/24px/hero_complexity_empty.vsvg" scaling="stretch-to-fit-preserve-aspect" />
+							</Panel>
+							<Panel class="Dash Right" />
+						</Panel>
+						<Panel id="AbilityIcons">
+							<Panel id="InnateAbility" class="InnateIcon" onmouseover="DOTAShowInnateTooltip( 150, 0 )" onmouseout="DOTAHideInnateTooltip()" />
+							<DOTAAbilityImage abilityname="bex_cosmic_horrors" showtooltip="true" />
+							<DOTAAbilityImage abilityname="bex_eldritch_grasp" showtooltip="true" />
+							<DOTAAbilityImage abilityname="bex_shriek" showtooltip="true" />
+							<DOTAAbilityImage abilityname="bex_howling_mass" showtooltip="true" />
+							<DOTAAbilityImage abilityname="bex_engorge" showtooltip="true" />
+							<Panel id="Talent" class="StatBranch" onmouseover="DOTAHUDShowHeroStatBranchTooltip( 150, 0 )" onmouseout="DOTAHUDHideStatBranchTooltip()" />
+							<Panel id="ScepterDetails" class="ScepterDetails" onmouseover="DOTAHUDShowAghsStatusTooltip( 150, 0 )" onmouseout="DOTAHUDHideAghsStatusTooltip()" />
+						</Panel>
+						<Label id="HeroLore" text="#npc_dota_hero_bex_lore" hittest="false" html="true" />
+					</Panel>
+					<Panel id="HeroButtons">
+						<Panel id="DemoButtons">
+							<DemoModeButton id="DemoHeroButton" category="#npc_dota_hero_bex" onactivate="DOTADemoHero( npc_dota_hero_bex, 0)" />
+							<TextButton class="DefaultButton FixedSize" onactivate="DOTAGoToHeroPage( 150 );" text="#DOTA_HeroDemo_Button_ToLoadout" />
+						</Panel>
+					</Panel>
+				</Panel>
+				<Panel id="LogoFull" hittest="none" />
+			</Panel>
+			<Panel id="BlackFade" hittest="false" />
+			<Panel id="MovieContainer">
+				<Movie id="BexDebutMovie" src="file://{resources}/videos/promo/bex_debut.webm" repeat="false" controls="none" hittest="false" />
+			</Panel>
+			<Button class="CloseButton" onactivate="SkipDebutVideo()" />
+		</Panel>
+	</DOTAReferencePage>
+</root>
