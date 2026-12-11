@@ -13,7 +13,7 @@ namespace source2sdk
 {
     namespace client
     {
-        // Enumerator count: 12
+        // Enumerator count: 22
         // Alignment: 4
         // Size: 0x_
         enum class EEnemyEliteType : std::uint32_t
@@ -29,7 +29,17 @@ namespace source2sdk
             EEnemyEliteType_Bulwark = 0x7,
             EEnemyEliteType_Shell = 0x8,
             EEnemyEliteType_Swarm = 0x9,
-            EEnemyEliteType_Count = 0xa,
+            EEnemyEliteType_Disable = 0xa,
+            EEnemyEliteType_Frenzy = 0xb,
+            EEnemyEliteType_Revival = 0xc,
+            EEnemyEliteType_Decay = 0xd,
+            EEnemyEliteType_Glimmer = 0xe,
+            EEnemyEliteType_Clumsy = 0xf,
+            EEnemyEliteType_Explosive = 0x10,
+            EEnemyEliteType_Drunk = 0x11,
+            EEnemyEliteType_Stone = 0x12,
+            EEnemyEliteType_Unstable = 0x13,
+            EEnemyEliteType_Count = 0x14,
         };
     };
 };
