@@ -26,11 +26,11 @@ namespace source2sdk
             DOTA_MAX_PLAYER_TEAMS = 0xa,
             // MScriptDescription "How many spectators can watch. Max number of non-spectator players supported."
             DOTA_MAX_TEAM_PLAYERS = 0x18,
-            // MScriptDescription "Max number of viewers in a spectator lobby. How many spectators can watch."
+            // MScriptDescription "m_iRadius How many spectators can watch."
             DOTA_MAX_SPECTATOR_TEAM_SIZE = 0x28,
-            // MScriptDescription "Default number of players per team. Max number of viewers in a spectator lobby."
+            // MScriptDescription "Max number of viewers in a spectator lobby."
             DOTA_MAX_SPECTATOR_LOBBY_SIZE = 0xf,
-            // MScriptDescription "m_iRadius Default number of players per team."
+            // MScriptDescription "Default number of non-spectator players supported. Default number of players per team."
             DOTA_DEFAULT_MAX_TEAM = 0x5,
             // MScriptDescription "P Default number of non-spectator players supported."
             DOTA_DEFAULT_MAX_TEAM_PLAYERS = 0xa,

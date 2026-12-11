@@ -13,7 +13,7 @@ namespace source2sdk
 {
     namespace client
     {
-        // Enumerator count: 9
+        // Enumerator count: 11
         // Alignment: 4
         // Size: 0x_
         enum class EDarkCarnivalAchievementCondition : std::uint32_t
@@ -27,6 +27,8 @@ namespace source2sdk
             EDarkCarnivalAchievementCondition_ReachAbilityLevel = 0x8,
             EDarkCarnivalAchievementCondition_WinEggKeeperDoubleOrNothing = 0x9,
             EDarkCarnivalAchievementCondition_LastStandingInBigTopBrawl = 0xa,
+            EDarkCarnivalAchievementCondition_BeatAghanim = 0xb,
+            EDarkCarnivalAchievementCondition_ReachAghanim = 0xc,
         };
     };
 };

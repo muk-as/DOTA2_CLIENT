@@ -13,7 +13,7 @@ namespace source2sdk
 {
     namespace client
     {
-        // Enumerator count: 6
+        // Enumerator count: 7
         // Alignment: 4
         // Size: 0x_
         enum class EPerformAttackFlags : std::uint32_t
@@ -24,6 +24,7 @@ namespace source2sdk
             k_PerformAttackFlags_UseProjectile = 0x4,
             k_PerformAttackFlags_SkipRangeCheck = 0x8,
             k_PerformAttackFlags_ForceDefaultProjectile = 0x10,
+            k_PerformAttackFlags_NoLifesteal = 0x20,
         };
     };
 };

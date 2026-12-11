@@ -2256,6 +2256,7 @@
 15CNetworkVarBaseIbN24DarkCarnivalPlayerData_t28NetworkVar_m_bReadyToAdvanceEE
 15CNetworkVarBaseIbN24DarkCarnivalPlayerData_t28NetworkVar_m_bShardPurchasedEE
 15CNetworkVarBaseIbN24DarkCarnivalPlayerData_t30NetworkVar_m_bScepterPurchasedEE
+15CNetworkVarBaseIbN24DarkCarnivalPlayerData_t31NetworkVar_m_bOwesLifeForReviveEE
 15CNetworkVarBaseIbN24DarkCarnivalPlayerData_t34NetworkVar_m_bReadyForStrategyTimeEE
 15CNetworkVarBaseIbN24DarkCarnivalPlayerData_t36NetworkVar_m_bLifePurchasedThisRoundEE
 15CNetworkVarBaseIbN24DarkCarnivalPlayerData_t36NetworkVar_m_bTomePurchasedThisRoundEE
@@ -7726,6 +7727,7 @@
 16CModifierFactoryI56CDOTA_Modifier_DarkCarnival_PugnaAutomaton_DecrepifyWaveE
 16CModifierFactoryI56CDOTA_Modifier_DarkCarnival_SvenAutomaton_Stormbolt_HideE
 16CModifierFactoryI56CDOTA_Modifier_DarkSeer_IonShell_IllusionInvulnerabilityE
+16CModifierFactoryI56CDOTA_Modifier_Dawnbreaker_SolarGuardian_DebuffImmune_DCE
 16CModifierFactoryI56CDOTA_Modifier_DrowRanger_FrostArrows_Hypothermia_ActiveE
 16CModifierFactoryI56CDOTA_Modifier_Elder_Titan_AncestralSpirit_InvincibilityE
 16CModifierFactoryI56CDOTA_Modifier_FacelessVoid_TimeDilation_Distortion_AuraE
@@ -7860,6 +7862,7 @@
 16CModifierFactoryI59CDOTA_Modifier_DarkCarnival_MorphlingAutomaton_ShrapnelSlowE
 16CModifierFactoryI59CDOTA_Modifier_DarkCarnival_Primal_Beast_Uproar_Roared_SelfE
 16CModifierFactoryI59CDOTA_Modifier_DarkCarnival_PugnaAutomaton_LifeDrainChannelE
+16CModifierFactoryI59CDOTA_Modifier_Dawnbreaker_FireWreath_IgnoreCelestialHammerE
 16CModifierFactoryI59CDOTA_Modifier_Item_DarkCarnival_Affix_ChangeItemAttributesE
 16CModifierFactoryI59CDOTA_Modifier_Item_DarkCarnival_Relic_BerserkersBlood_BurnE
 16CModifierFactoryI59CDOTA_Modifier_Item_DarkCarnival_Relic_CladdishCutlass_BuffE
@@ -21754,6 +21757,7 @@
 56CDOTA_Modifier_DarkCarnival_PugnaAutomaton_DecrepifyWave
 56CDOTA_Modifier_DarkCarnival_SvenAutomaton_Stormbolt_Hide
 56CDOTA_Modifier_DarkSeer_IonShell_IllusionInvulnerability
+56CDOTA_Modifier_Dawnbreaker_SolarGuardian_DebuffImmune_DC
 56CDOTA_Modifier_DrowRanger_FrostArrows_Hypothermia_Active
 56CDOTA_Modifier_Elder_Titan_AncestralSpirit_Invincibility
 56CDOTA_Modifier_FacelessVoid_TimeDilation_Distortion_Aura
@@ -21993,6 +21997,7 @@
 59CDOTA_Modifier_DarkCarnival_MorphlingAutomaton_ShrapnelSlow
 59CDOTA_Modifier_DarkCarnival_Primal_Beast_Uproar_Roared_Self
 59CDOTA_Modifier_DarkCarnival_PugnaAutomaton_LifeDrainChannel
+59CDOTA_Modifier_Dawnbreaker_FireWreath_IgnoreCelestialHammer
 59CDOTA_Modifier_Item_DarkCarnival_Affix_ChangeItemAttributes
 59CDOTA_Modifier_Item_DarkCarnival_Relic_BerserkersBlood_Burn
 59CDOTA_Modifier_Item_DarkCarnival_Relic_CladdishCutlass_Buff
@@ -25510,6 +25515,7 @@ Attempted to spawn a not-spawnable entity classname "%s"!\n
 Attempted to use non-precached material %s\n
 Attempting to ban already-banned hero: %s!\n
 Attempting to ban already-selected hero: %s!\n
+Attempting to ban protected hero: %s!\n
 Attempting to call GetNearbyHeroes() on enemies when filtering by bot mode
 Attempting to create a hero too early, GameRules has not been created yet!.\n
 Attempting to create a unit too early, GameRules has not been created yet!.\n
@@ -32321,6 +32327,7 @@ CDOTA_Modifier_Dawnbreaker_Celestial_Hammer_Movement
 CDOTA_Modifier_Dawnbreaker_Celestial_Hammer_Thinker
 CDOTA_Modifier_Dawnbreaker_Converge
 CDOTA_Modifier_Dawnbreaker_Converge_Thinker
+CDOTA_Modifier_Dawnbreaker_FireWreath_IgnoreCelestialHammer
 CDOTA_Modifier_Dawnbreaker_Fire_Wreath_Attack_Bonus
 CDOTA_Modifier_Dawnbreaker_Fire_Wreath_Caster
 CDOTA_Modifier_Dawnbreaker_Fire_Wreath_Magic_Immunity_Tooltip
@@ -32331,6 +32338,7 @@ CDOTA_Modifier_Dawnbreaker_Hearthfire_Thinker
 CDOTA_Modifier_Dawnbreaker_Luminosity
 CDOTA_Modifier_Dawnbreaker_Luminosity_Attack_Buff
 CDOTA_Modifier_Dawnbreaker_Luminosity_Blaze_Buff
+CDOTA_Modifier_Dawnbreaker_SolarGuardian_DebuffImmune_DC
 CDOTA_Modifier_Dawnbreaker_Solar_Guardian_After_Land
 CDOTA_Modifier_Dawnbreaker_Solar_Guardian_AirTime
 CDOTA_Modifier_Dawnbreaker_Solar_Guardian_Disable
@@ -44146,7 +44154,7 @@ DebugWeeklyQuestChallenge: Query completed for %s but hero id does not match sel
 Debugger connected\n
 Debugging helper to try out different autostyle configurations\n\tArguments:   \t<{entity_name} / {class_name} / {entity_index} / {no argument = pick what player is looking at}> <var name> <value>\n
 Debugging stopped\n
-Dec  9 2026
+Dec 10 2026
 Decal to use when this explosion occurs
 DecalEmitterSystem
 DecalFlags_t
@@ -49512,7 +49520,6 @@ Hero_Bex.Madness.Attack
 Hero_Bex.Madness.Target
 Hero_Bex.Madness.Trigger
 Hero_Bex.Madness.Trigger.FP
-Hero_Bex.Madness.Warning
 Hero_Bex.Shriek.Cast
 Hero_Bex.Shriek.End
 Hero_Bex.Shriek.Impact
@@ -57086,7 +57093,6 @@ Play Stop Reverse Sound [sound=%s
 Play VCD
 Play a VCD on the NPC
 Play an activity once, and then go back to idle
-Play an audio warning when this madness threshold is crossed
 Play footstep sound for players
 Play named sound for all players
 Play named sound on Entity
@@ -58796,7 +58802,6 @@ SVC_Messages
 SVC_Messages_LowFrequency
 SWISS
 SYNC_WAIT_FOR_COMPLETION
-S\a
 S\n!NETWORK_DISCONNECT_REMOTE_TIMEOUT
 S\n%NETWORK_DISCONNECT_CONNECTION_FAILURE
 S\n'NETWORK_DISCONNECT_DELTAENTMSG_OVERFLOW
@@ -67907,6 +67912,7 @@ clearing_wave_knockback_height
 clearing_wave_radius
 cleave
 cleave_angle
+cleave_attacks
 cleave_damage
 cleave_damage_pct
 cleave_damage_percent
@@ -70419,7 +70425,6 @@ dota_hero_bex_gib_color_default
 dota_hero_bex_gib_color_howling_mass
 dota_hero_blob_ball_radius
 dota_hero_blob_ball_vertical_offset
-dota_hero_blob_madness_audio_warning_threshold
 dota_hero_blob_madness_on_attack_override
 dota_hero_blob_radial_shriek_debug
 dota_hero_blob_tentacle_attach_point_debug
@@ -70594,6 +70599,7 @@ dota_hud_error_stronger_paint
 dota_hud_error_swap_source_no_gold
 dota_hud_error_swap_target_no_gold
 dota_hud_error_target_cannot_be_moved
+dota_hud_error_target_cant_take_items
 dota_hud_error_target_invulnerable
 dota_hud_error_target_magic_immune
 dota_hud_error_target_out_of_range
@@ -82404,7 +82410,6 @@ m_bForceDirectionIsInLocalSpace
 m_bForceExpired
 m_bForceIdle
 m_bForceInvisBonus
-m_bForceKillWhenThinkEnds
 m_bForceNavIgnore
 m_bForceNavObstacleCut
 m_bForceNewLevelUnit
@@ -83290,6 +83295,7 @@ m_bRemoveIllusionsOnDeath
 m_bRemoveOnCompletion
 m_bRemoveOnDeath
 m_bRemoveWhenOutOfScope
+m_bRemoveWhenThinkEnds
 m_bRemovedByEnemy
 m_bRenderBackface
 m_bRenderDiffuse
@@ -84832,6 +84838,7 @@ m_flDofNearBlurry
 m_flDofNearCrisp
 m_flDofTiltToGround
 m_flDotProductMax
+m_flDoubleMaxStacksEndTime
 m_flDraftingBanningTimeOverride
 m_flDraftingHeroPickSelectTimeOverride
 m_flDrain
@@ -86825,6 +86832,7 @@ m_hTransientCastItem
 m_hTransitionSourcePath
 m_hTrap
 m_hTrapConnection
+m_hTravelDamagedUnits
 m_hTree
 m_hTreeFireThinker
 m_hTreeTarget
@@ -91584,12 +91592,12 @@ madness_per_second
 madness_recovery_delay
 madness_recovery_rate
 madness_success
-madness_warning_threshold
 madstone_alert_type
 madstone_limits
 madstone_no_limit_time
 madstone_primary
 madstone_secondary
+mage_slayer_duration
 mage_teleport_position
 mage_teleport_position_main
 magic
@@ -93756,6 +93764,7 @@ modifier_dawnbreaker_converge
 modifier_dawnbreaker_converge_thinker
 modifier_dawnbreaker_fire_wreath_attack_bonus
 modifier_dawnbreaker_fire_wreath_caster
+modifier_dawnbreaker_fire_wreath_ignore_celestial_hammer
 modifier_dawnbreaker_fire_wreath_magic_immunity_tooltip
 modifier_dawnbreaker_fire_wreath_slow
 modifier_dawnbreaker_fire_wreath_smash_stun
@@ -93766,6 +93775,7 @@ modifier_dawnbreaker_luminosity_attack_buff
 modifier_dawnbreaker_luminosity_blaze_buff
 modifier_dawnbreaker_solar_guardian_after_land
 modifier_dawnbreaker_solar_guardian_air_time
+modifier_dawnbreaker_solar_guardian_debuff_immune_dc
 modifier_dawnbreaker_solar_guardian_disable
 modifier_dawnbreaker_solar_guardian_evasion
 modifier_dawnbreaker_solar_guardian_landing_stun
@@ -114404,6 +114414,7 @@ trap_fade_time
 trap_max_charge_duration
 trap_radius
 trap_target
+travel_damage_radius
 travel_distance
 travel_speed
 travel_speed_pct
