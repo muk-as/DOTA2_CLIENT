@@ -13,7 +13,7 @@ namespace source2sdk
 {
     namespace client
     {
-        // Enumerator count: 53
+        // Enumerator count: 54
         // Alignment: 4
         // Size: 0x_
         enum class EBaseUserMessages : std::uint32_t
@@ -70,6 +70,7 @@ namespace source2sdk
             UM_UsageReport = 0xa8,
             UM_RemoteServerCommand = 0xa9,
             UM_RemoteServerResponse = 0xaa,
+            UM_EntitySpawnGroupChanged = 0xab,
             UM_MAX_BASE = 0xc8,
         };
     };

@@ -3871,6 +3871,7 @@
 16CModifierFactoryI30CDOTA_Modifier_Hidden_NoDamageE
 16CModifierFactoryI30CDOTA_Modifier_Hide_On_MinimapE
 16CModifierFactoryI30CDOTA_Modifier_HillTroll_RallyE
+16CModifierFactoryI30CDOTA_Modifier_Illusion_DamageE
 16CModifierFactoryI30CDOTA_Modifier_Invoker_TornadoE
 16CModifierFactoryI30CDOTA_Modifier_Item_AsceticCapE
 16CModifierFactoryI30CDOTA_Modifier_Item_BattlefuryE
@@ -5788,6 +5789,7 @@
 16CModifierFactoryI41CDOTA_Modifier_Chen_Divine_Favor_TeleportE
 16CModifierFactoryI41CDOTA_Modifier_DarkCarnival_Bashy_PassiveE
 16CModifierFactoryI41CDOTA_Modifier_DarkCarnival_BossSpawnPoseE
+16CModifierFactoryI41CDOTA_Modifier_DarkCarnival_BossTrueSightE
 16CModifierFactoryI41CDOTA_Modifier_DarkCarnival_Elite_BulwarkE
 16CModifierFactoryI41CDOTA_Modifier_DarkCarnival_Elite_BurningE
 16CModifierFactoryI41CDOTA_Modifier_DarkCarnival_Elite_DisableE
@@ -8901,6 +8903,7 @@
 18CScriptTriggerHurt
 18CScriptTriggerOnce
 18CScriptTriggerPush
+18CSkinRemapModifier
 18CSoundOpGameSystem
 18CSteamLearnManager
 18CThreadedJobSource
@@ -13656,6 +13659,7 @@
 30CDOTA_Modifier_Hidden_NoDamage
 30CDOTA_Modifier_Hide_On_Minimap
 30CDOTA_Modifier_HillTroll_Rally
+30CDOTA_Modifier_Illusion_Damage
 30CDOTA_Modifier_Invoker_Tornado
 30CDOTA_Modifier_Item_AsceticCap
 30CDOTA_Modifier_Item_Battlefury
@@ -18395,6 +18399,7 @@
 41CDOTA_Modifier_Chen_Divine_Favor_Teleport
 41CDOTA_Modifier_DarkCarnival_Bashy_Passive
 41CDOTA_Modifier_DarkCarnival_BossSpawnPose
+41CDOTA_Modifier_DarkCarnival_BossTrueSight
 41CDOTA_Modifier_DarkCarnival_Elite_Bulwark
 41CDOTA_Modifier_DarkCarnival_Elite_Burning
 41CDOTA_Modifier_DarkCarnival_Elite_Disable
@@ -31910,6 +31915,7 @@ CDOTA_Modifier_DarkCarnival_BossIntro
 CDOTA_Modifier_DarkCarnival_BossIntroRecovery
 CDOTA_Modifier_DarkCarnival_BossSpawnAnimation
 CDOTA_Modifier_DarkCarnival_BossSpawnPose
+CDOTA_Modifier_DarkCarnival_BossTrueSight
 CDOTA_Modifier_DarkCarnival_Broodmother_Egg
 CDOTA_Modifier_DarkCarnival_Broodmother_IncapacitatingBite
 CDOTA_Modifier_DarkCarnival_Broodmother_IncapacitatingBite_Debuff
@@ -32809,6 +32815,7 @@ CDOTA_Modifier_IceShaman_IncendiaryBomb
 CDOTA_Modifier_IceSlide
 CDOTA_Modifier_IdolOfScreeauk
 CDOTA_Modifier_Illusion
+CDOTA_Modifier_Illusion_Damage
 CDOTA_Modifier_Illusionsts_Cape_Marker
 CDOTA_Modifier_Innate_Riki_Backstab
 CDOTA_Modifier_InvisibilityEdge_WindWalk
@@ -41915,7 +41922,6 @@ DOTA_CHAT_MESSAGE
 DOTA_CLICK_BEHAVIOR_ATTACK
 DOTA_CLICK_BEHAVIOR_CAST
 DOTA_CLICK_BEHAVIOR_DRAG
-DOTA_CLICK_BEHAVIOR_DROP_ITEM
 DOTA_CLICK_BEHAVIOR_DROP_SHOP_ITEM
 DOTA_CLICK_BEHAVIOR_LAST
 DOTA_CLICK_BEHAVIOR_LEARN_ABILITY
@@ -41924,6 +41930,7 @@ DOTA_CLICK_BEHAVIOR_NONE
 DOTA_CLICK_BEHAVIOR_PATROL
 DOTA_CLICK_BEHAVIOR_RADAR
 DOTA_CLICK_BEHAVIOR_UNUSED
+DOTA_CLICK_BEHAVIOR_UNUSED2
 DOTA_CLICK_BEHAVIOR_VECTOR_CAST
 DOTA_CLIENT_GCCLIENT
 DOTA_CM_AbilityAlert
@@ -44165,7 +44172,7 @@ DebugWeeklyQuestChallenge: Query completed for %s but hero id does not match sel
 Debugger connected\n
 Debugging helper to try out different autostyle configurations\n\tArguments:   \t<{entity_name} / {class_name} / {entity_index} / {no argument = pick what player is looking at}> <var name> <value>\n
 Debugging stopped\n
-Dec 11 2026
+Dec 14 2026
 Decal to use when this explosion occurs
 DecalEmitterSystem
 DecalFlags_t
@@ -57770,6 +57777,7 @@ Radius
 Radius damage
 Radius in world space to reveal around all viewers from unseen state, regardless of visibility
 Radius of navigating agent capsule
+Radius of the true sight aura every boss unit gets
 RadiusDmgOverride_t
 Ragdoll PreSolve
 Ragdoll is not allowed to physically sleep until this timer has elapsed
@@ -58814,6 +58822,7 @@ SVC_Messages
 SVC_Messages_LowFrequency
 SWISS
 SYNC_WAIT_FOR_COMPLETION
+S\n
 S\n!NETWORK_DISCONNECT_REMOTE_TIMEOUT
 S\n%NETWORK_DISCONNECT_CONNECTION_FAILURE
 S\n'NETWORK_DISCONNECT_DELTAENTMSG_OVERFLOW
@@ -66290,6 +66299,7 @@ bash_damage
 bash_duration
 bash_effectiveness_pct
 bash_index
+bash_lifesteal_pct
 bash_radius
 basher_tested
 basic
@@ -66802,6 +66812,7 @@ bonus_physical_damage
 bonus_potency
 bonus_primary_stat
 bonus_primary_stat_per_level_of_attributes
+bonus_proc_chance_pct
 bonus_projectile_speed
 bonus_projectile_speed_pct
 bonus_pure_damage_pct
@@ -74703,6 +74714,7 @@ head_persona_2
 header
 headless
 headshot_chance
+headshot_damage_multiplier
 headshot_multiplier
 heal
 heal_additive
@@ -82248,6 +82260,7 @@ m_bDispellable
 m_bDisplayAdditionalHeroes
 m_bDisplayOverheadAlertOnReceived
 m_bDisplayOwnership
+m_bDissimilateExitPending
 m_bDissimilating
 m_bDistributingPassiveGoldAndXp
 m_bDoDecalLightmapping
@@ -84561,6 +84574,7 @@ m_flBossIntroEndTime
 m_flBossIntroStartTime
 m_flBossModelScale
 m_flBossStartTimeout
+m_flBossTrueSightRadius
 m_flBounceRadius
 m_flBounceScale
 m_flBoundingRadius
@@ -85380,6 +85394,7 @@ m_flMaxEyeWeight
 m_flMaxFrame
 m_flMaxGustDelay
 m_flMaxHeadWeight
+m_flMaxHealthBeforeExtraHealthPercentage
 m_flMaxHeight
 m_flMaxInterval
 m_flMaxLinearImpulseX
@@ -90931,6 +90946,7 @@ m_vOriginalTarget
 m_vOriginalTargetLoc
 m_vOtherPos
 m_vOtherPreVelocity
+m_vOutOfGameStart
 m_vOutTangentLocal
 m_vOuterMaxs
 m_vOuterMins
@@ -92527,6 +92543,7 @@ model_scale_time
 model_scale_transition
 model_scale_up
 model_skin
+model_skin_remap
 modeldoc_preview_ent
 models/%s
 models/%s.vmdl
@@ -93366,6 +93383,7 @@ modifier_dark_carnival_boss_intro
 modifier_dark_carnival_boss_intro_recovery
 modifier_dark_carnival_boss_spawn_animation
 modifier_dark_carnival_boss_spawn_pose
+modifier_dark_carnival_boss_truesight
 modifier_dark_carnival_broodmother_egg
 modifier_dark_carnival_broodmother_incapacitating_bite
 modifier_dark_carnival_broodmother_incapacitating_bite_debuff
@@ -94290,6 +94308,7 @@ modifier_ice_slide
 modifier_ice_vortex
 modifier_idol_of_screeauk
 modifier_illusion
+modifier_illusion_damage
 modifier_illusionsts_cape_marker
 modifier_innate_riki_backstab
 modifier_invisible
@@ -111058,6 +111077,7 @@ skin
 skin index
 skin_cp
 skin_number
+skin_remap
 skip
 skipPrecache
 skip_add_stack
